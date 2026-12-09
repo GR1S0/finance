@@ -1,5 +1,5 @@
 // Kairos Finance: il guscio resta disponibile offline; i dati li tiene store.js (IndexedDB).
-const C = 'kairos-12-fin', ME = 'fin', OTHER = "https://kairos.francescogrisoni.com/";   // OTHER: l'indirizzo dell'altra app
+const C = 'kairos-13-fin', ME = 'fin', OTHER = "https://kairos.francescogrisoni.com/";   // OTHER: l'indirizzo dell'altra app
 const SHELL = ['/', '/index.html', '/icon-192.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
