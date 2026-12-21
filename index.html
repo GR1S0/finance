@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "fin"; window.KAIROS_OTHER = "https://kairos.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "b81a4de5893e";</script>
+<script>window.KAIROS_VER = "d10aed4a3669";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -168,6 +168,13 @@ main{min-width:0;display:flex;flex-direction:column;overflow:hidden;position:rel
 .ghost{display:block;width:100%;border:1px dashed #3C3C45;border-radius:12px;padding:11px 16px;color:var(--faint);font-size:13.5px;font-weight:600;transition:color .15s,border-color .15s}
 .ghost small{display:block;font-weight:400;font-size:12px;margin-top:1px}
 .ghost:hover{color:var(--ink);border-color:var(--faint)}
+/* 21 dicembre 2026 (chiesto da Francesco): Obiettivi, Progetti e Azioni vuote invitano a creare la prima voce, col pulsante tratteggiato di quello che nasce */
+.invito{padding:12px 0} .invito .why{margin:0 0 12px}
+.invito .ghost{display:flex;align-items:center;gap:12px;text-align:left;width:min(340px,100%);border-radius:14px;padding:15px 16px}
+.invito .ghost svg{flex:none}
+.az .invito{padding-bottom:20px} .az .invito .why{margin-left:5px}   /* allineata alle scritte sopra i riquadri */
+@media (max-width:720px){ .invito .ghost{width:100%} }
+.invito .ghost,body.light .invito .ghost{border-color:color-mix(in srgb,var(--faint) 60%,transparent)} .invito .ghost:hover,body.light .invito .ghost:hover{border-color:var(--faint)}
 .gbtn{flex:1;min-width:0;height:32px;border-radius:8px;border:1px dashed #3C3C45;color:var(--faint);padding:0 10px;font-size:13px;transition:color .15s,border-color .15s}
 .gbtn:hover{color:var(--ink);border-color:var(--faint)}
 .msr.gh .node,.msr.gh .ring{border-style:dashed}
@@ -187,7 +194,6 @@ main{min-width:0;display:flex;flex-direction:column;overflow:hidden;position:rel
 .board.cbar .pcm,.board.cbar .pch .bar,.board.cbar .pch .seg{margin-left:0}
 .pc .pch{padding:0 6px}
 .pc .act:hover{background:var(--card)}
-.pc.off{background:color-mix(in srgb,var(--col) 60%,var(--bg))}
 .pch h3{margin:0;font-size:14px;font-weight:600;display:flex;gap:9px;align-items:center;cursor:pointer;line-height:1.3}
 .pch h3:hover span,.board .pc.hov:hover .pch h3[data-go] span,#main .gc:hover .gt{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--ink) 45%,transparent);text-underline-offset:4px}
 .pcm{font-size:12px;color:var(--faint);margin:5px 0 8px 16px}
@@ -231,6 +237,7 @@ main{min-width:0;display:flex;flex-direction:column;overflow:hidden;position:rel
 .weeks span.past{background:var(--muted)} .weeks span.cur{background:var(--acc)}
 .tabs .tn{font-size:11px;color:var(--faint);margin-left:1px}
 .tabs button.on .tn{color:var(--muted)}
+.gh2 > span{color:var(--muted)} .gsetup{margin-bottom:26px} .gsetup .gc{min-height:0}
 .gh2{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);padding:22px 2px 10px;display:flex;gap:7px;align-items:center}
 .gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .gc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;background:var(--col);border-radius:14px;padding:15px 16px 14px 19px;border:1px solid transparent;min-height:150px}
@@ -589,6 +596,11 @@ body.light .capp :is(.wkb .tl.we,.wkb .tl.we.on,.wkad .adsep.we,.wkad .adsep.we.
 .fi.dur{flex:none;width:96px}
 .hint3{font-size:11.5px;color:var(--faint);padding:4px 0 2px 31px}
 /* timeline dei traguardi */
+/* le Grandi Rotte di un'area, sotto i suoi progetti (21 dicembre 2026, mockup/percorsi-lavoro.html) */
+.grotte{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 2px} .grotte .sect{flex:0 0 100%;margin:0 0 2px}
+.grotta{display:flex;align-items:center;gap:9px;max-width:100%;min-width:0;padding:9px 15px 9px 12px;border-radius:999px;background:var(--col);color:var(--ink);font-size:13.5px;border:1px solid transparent}
+.grotta:hover{background:var(--hover)} .grotta.on{border-color:var(--ink)} .grotta svg{flex:none;color:var(--acc)}
+.grotta b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .grotta small{flex:none;font-size:12px;color:var(--muted)}
 .sect.sh2{display:flex;align-items:center;justify-content:space-between}
 .tabs.mini{padding:2px}
 .tabs.mini button{padding:2px 9px;font-size:11px;letter-spacing:0;text-transform:none}
@@ -659,6 +671,8 @@ select.fi{appearance:none;background-image:linear-gradient(45deg,transparent 50%
 .btn:disabled{opacity:.4;cursor:default}
 .gcal{font-size:12.5px;color:var(--faint);margin:-10px 0 18px}
 .gcal b{color:var(--muted);font-weight:400}
+.gparte{display:flex;align-items:center;gap:12px;margin:0 0 18px} .gparte label{flex:none;font-size:12.5px;color:var(--muted)}
+@media (max-width:720px){ .gparte .fi{font-size:15px;height:40px} }
 
 /* calendario: numero della settimana, viste, navigazione */
 .wkn{font-size:12px;color:var(--muted);background:var(--col);border-radius:999px;padding:4px 11px;white-space:nowrap}
@@ -1185,9 +1199,11 @@ body .ev.k.cc.fatta[data-fam]{background:color-mix(in srgb,var(--c) 8%,transpare
 .capp .tl:not(.ro) .ev{cursor:pointer}
 /* 5 dicembre 2026: mentre disegni un evento la croce resta ovunque; a scheda aperta l'evento nuovo ha la manina e si sposta trascinandolo */
 body.kdraw,body.kdraw *{cursor:crosshair !important}
-.capp .ev.g.kdrag{z-index:103 !important;box-shadow:0 8px 22px rgba(0,0,0,.38) !important}   /* 7 dicembre 2026: l'evento che stai trascinando */
-body.light .capp :is(.ev.g.cc,.ev.g).kdrag:not(.ghost):not(.da_ripianificare):not(.fatta){box-shadow:0 4px 12px rgba(20,20,32,.16),0 1px 3px rgba(20,20,32,.10) !important}
+.capp .ev:is(.g,.k).kdrag{z-index:103 !important;box-shadow:0 8px 22px rgba(0,0,0,.38) !important}   /* 7 dicembre 2026: l'evento che stai trascinando; dal 21 dicembre anche il blocco che stai allungando */
+body.light .capp :is(.ev.g.cc,.ev.g,.ev.k.cc).kdrag:not(.ghost):not(.da_ripianificare):not(.fatta){box-shadow:0 4px 12px rgba(20,20,32,.16),0 1px 3px rgba(20,20,32,.10) !important}
 .ev.nev.nmov{pointer-events:auto} .capp .tl:not(.ro) .ev.nev.nmov,.capp .tl:not(.ro) .ev.nev.nmov *{cursor:grab} body.kmove,body.kmove *{cursor:grabbing !important}
+/* 21 dicembre 2026: sui bordi sopra e sotto di un evento la freccia doppia dice che lo allunghi o lo accorci (evBordi) */
+.capp .tl .ev.evrs.evrs,.capp .tl .ev.evrs.evrs *,body.kmove.krs.krs,body.kmove.krs.krs *{cursor:ns-resize !important}
 .ev.nev{z-index:103 !important;pointer-events:none;color:var(--ink);box-shadow:0 10px 26px rgba(10,10,14,.5),0 0 0 2px var(--lav)}
 .ev.nev[data-fam=P]{box-shadow:0 10px 26px rgba(10,10,14,.5),0 0 0 2px var(--pers)}
 .ev .n .ico{vertical-align:-1px;margin-right:4px;opacity:.85} .ev .tm .ico{vertical-align:-1px;margin-left:5px;opacity:.9}
@@ -1827,6 +1843,7 @@ body.light .wkad:not(.one) .adico{font-weight:600}
   .top{flex-wrap:nowrap}
   .top h1{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .top .hbtn + .hbtn{margin-left:-2px}
+  .top .sp:has(+ [data-darch]){margin-left:-10px}   /* un solo spazio tra titolo e pulsanti: a 360 px «Progetti e Rotte» ci sta intero */
   .arow.rdc .head{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 12px 10px 16px;min-height:0;gap:10px}
   .arow.rdc .head .hl{order:1} .arow.rdc .head .obj{order:2;margin:-12px -4px -12px 0}
   .arow.rdc .head .obj .aimg{width:72px;height:72px}
@@ -1841,7 +1858,7 @@ body.light .wkad:not(.one) .adico{font-weight:600}
   .capp > .cmain{flex:1;min-height:0}
   .wk.p3 .wkb{padding-bottom:90px}
 }
-/* Progetti: lo stato in alto a sinistra; il journey come il cliente */
+/* Progetti: lo stato in alto a sinistra; la Grande Rotta come il cliente */
 .gc .gtop.pj{height:18px;min-height:0;align-items:center;line-height:18px}
 .gc .gtop.pj .pst{font-style:normal;font-size:12px;font-weight:600;color:var(--sc)}
 /* Azioni: illustrazione sul bordo della bolla (Sul bordo) o appena fuori (Fuori); la riga resta l'unica cosa che si accende */
@@ -2009,9 +2026,13 @@ body.light .qpass{color:var(--ink)!important}   /* in chiaro il corallo non regg
 .az .aside .rw.pt{align-items:start} .az .aside .rw.pt > .ring{margin-top:3px} .az .aside .rw.pt .tt{padding-top:2px}
 .az .aside .rw.pt .du{display:inline-flex;align-items:center;gap:4px} .az .aside .rw.pt .du .ico{margin:0}
 .ring[data-pdone],.ring[data-pundo]{cursor:pointer}
-.darch{display:flex;align-items:center;justify-content:center;gap:4px;margin:22px auto 0;padding:10px 14px;background:none;color:var(--muted);font-size:15px}
+/* 21 dicembre 2026 (Francesco): «Archivio ›» sulla riga del titolo, a destra; prima era in fondo alla pagina, al centro */
+.darch{display:inline-flex;align-items:center;gap:2px;flex:none;height:36px;padding:0 2px 0 8px;background:none;color:var(--muted);font-size:13px;white-space:nowrap}
 .darch svg{flex:none} .darch:hover{color:var(--ink)}
 .dsq{display:block;width:100%;height:44px;margin:4px 0 6px;border:0;border-radius:14px;background:var(--col);color:var(--ink);font:inherit;font-size:15px;padding:0 14px;outline:none}
+.arkt{width:max-content;max-width:100%;margin:4px 0 10px;overflow-x:auto;scrollbar-width:none} .arkt::-webkit-scrollbar{display:none} .arkt button{flex:none}
+.drow[data-aopen],.ring[data-gundo]{cursor:pointer}
+@media (max-width:720px){ .arkt button{height:34px;padding:0 13px;font-size:13.5px} }
 .dsq:focus{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 60%,transparent)}
 header.top .ibtn.dbk{margin-left:-6px}
 /* 10 dicembre 2026 (Francesco): «Archivio ›» sulla riga dell'intestazione Promemoria, a destra, fuori dal riquadro; prima era l'ultima riga dentro */
@@ -2294,7 +2315,7 @@ body[data-ptr=anello] .kptr.press::before{width:12px;height:12px}
 .kfab svg{transition:transform 240ms cubic-bezier(.1,.75,.15,1)} .kfab.open svg{transform:rotate(45deg)} .kfabw.show .kfab svg{transform:rotate(45deg)}
 @media (max-width:720px){ .kfabw{display:none} }
 /* Mac: passando sopra il "+" si apre una finestra con tutto quello che si può aggiungere (scelta A, 3 dicembre 2026, prove in piu.html).
-   Progetto e Journey in alto, poi le cose della stagione; l'azione resta la più vicina al "+".
+   Progetto e Grande Rotta in alto, poi le cose della stagione; l'azione resta la più vicina al "+".
    Il padding sotto la finestra fa da ponte: il puntatore ci passa senza che si chiuda. */
 .kdial{position:absolute;right:0;bottom:100%;padding-bottom:12px;visibility:hidden;pointer-events:none;transition:visibility 0s linear 160ms}
 .kfabw.show .kdial{visibility:visible;pointer-events:auto;transition-delay:0s}
@@ -2310,7 +2331,7 @@ body[data-ptr=anello] .kptr.press::before{width:12px;height:12px}
 .kit:hover,.kit:focus-visible{background:#2D2D35;outline:0} .kit:hover .ic,.kit:focus-visible .ic{background:var(--acc);color:#17171B}
 .kit kbd{font:inherit;font-size:10px;font-weight:400;color:var(--muted);padding:0 5px;border-radius:5px;box-shadow:inset 0 0 0 1px #45454F}
 @media (prefers-reduced-motion:reduce){ .kpanel,.kfabw.show .kpanel{transition:opacity 120ms;transform:none} }
-/* journey: l'icona scelta, nel foglio e nel dettaglio */
+/* Grande Rotta: l'icona scelta, nel foglio e nel dettaglio */
 .qicons button{width:40px;height:36px;padding:0;display:grid;place-items:center} .qicons button.on{color:var(--acc)}
 .jh{display:flex;align-items:center;gap:10px} .jh .ico{color:var(--acc);flex:none}
 /* nel foglio: obiettivo e progetto, il minimo per crearli subito */
@@ -2323,7 +2344,7 @@ body[data-ptr=anello] .kptr.press::before{width:12px;height:12px}
   .qback{background:transparent}
   .qsheet{width:448px;border-radius:20px;padding:12px 16px 16px;box-shadow:0 26px 60px rgba(8,8,12,.6),0 0 0 1px rgba(255,255,255,.06)}
   .qsheet .qgrab{display:none}
-  .qsheet .qtypes{gap:2px} .qsheet .qtypes button{flex:1 1 auto;padding:7px 6px;font-size:12.5px;text-align:center}   /* sei tipi in una riga, senza scorrere (9 dicembre 2026, col promemoria; erano cinque, gap 4 e 8 px ai lati) */
+  .qsheet .qtypes{gap:2px} .qsheet .qtypes button{flex:1 1 auto;padding:7px 6px;font-size:12.5px;text-align:center}   /* i tipi in una riga, senza scorrere: cinque dal 21 dicembre 2026, senza il traguardo */
   .qsheet.dps{max-height:calc(100vh - 140px)}
 }
 /* puntatori come quelli del Mac (freccia, manina, testo, mirino), più grandi; due serie da provare (3 dicembre 2026) */
@@ -3059,8 +3080,10 @@ body.light #day .wstrip button.today b{color:#FFFFFF}
 /* la barra di sinistra coi colori di quella del Calendario: scritte chiare e ogni sezione con la sua tessera colorata
    (?rail=neutra: le scritte chiare, le icone senza colore) */
 .nci{display:grid;place-items:center;flex:none}
-.kapp.nb.ko{grid-template-columns:188px minmax(0,1fr)} .kapp.nb.ko.withday{grid-template-columns:188px minmax(0,1fr) 280px}
-.kapp.nb:not(.ko) > .rail{width:188px}
+/* 210 px dal 21 dicembre 2026 (era 188): «Azioni e Promemoria» sta su una riga, anche col pallino. Più larga no: su tablet i titoli delle azioni scenderebbero sotto i 160 px */
+.kapp.nb.ko{grid-template-columns:210px minmax(0,1fr)} .kapp.nb.ko.withday{grid-template-columns:210px minmax(0,1fr) 280px}
+.kapp.nb:not(.ko) > .rail{width:210px}
+.kapp.nb > .rail .nav .nl{white-space:nowrap;margin-right:-6px}
 .kapp.nb > .rail{gap:3px}
 .kapp.nb > .rail .nav,body[data-sfo] .kapp.nb > .rail .nav:not(.on){height:40px;padding:0 6px 0 5px;font-size:13.5px;color:color-mix(in srgb,var(--ink) 60%,var(--muted))}
 .kapp.nb > .rail .nav.on{color:var(--ink)}
@@ -4154,7 +4177,7 @@ const KS_MAKE = (FILE, KEY, COLL, ONE) => {
     return Object.keys({...x, ...y}).every(k => same(x[k], y[k])); };
   const senzaM = o => { const {_m, ...x} = o; return x; };
   // i campi che dicono una cosa sola insieme: si prendono tutti dalla stessa parte (il posto di un'azione, l'ora di un blocco e il suo giorno)
-  const INSIEME = {azioni: [['ms', 'goal', 'area', 'fase'], ['stato', 'fattaIl']], blocchi: [['date', 's'], ['gid', 'gcal', 'gsig']]};
+  const INSIEME = {azioni: [['ms', 'goal', 'area', 'fase'], ['stato', 'fattaIl']], obiettivi: [['progetto', 'journey'], ['stato', 'raggiuntoIl']], traguardi: [['stato', 'raggiuntoIl']], blocchi: [['date', 's'], ['gid', 'gcal', 'gsig']]};
   const conId = l => Array.isArray(l) && l.length > 0 && l.every(x => isObj(x) && x.id != null);
   /* un valore: a (dal file), b (di qui), o (in comune). bv: b è più recente. dentro: gli oggetti si uniscono chiave per chiave (le
      impostazioni, le revisioni); nelle cose no, perché una ripetizione o una misura presa metà e metà non vorrebbe dire niente */
@@ -6029,19 +6052,20 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     const fsel = `<div class="cvsel fsel" style="${SENZA_FILTRO.includes(S.sez) ? "visibility:hidden" : ""}"><button class="cvbtn" aria-haspopup="menu" aria-label="Filtro: ${esc(filName())}">${S.dom !== "tutto" ? `<span class="dot" style="background:${DOM[S.dom].c}"></span>` : ""}${esc(filName())}${H.FIC}</button><div class="pmenu cvmenu" role="menu">${FIL().map(([k, l]) => `<span role="menuitem" tabindex="0" data-dom="${k}" class="${S.dom === k ? "on" : ""}">${k === "tutto" ? `<span class="dot fall"></span>` : `<span class="dot" style="background:${DOM[k].c}"></span>`}${esc(l)}</span>`).join("")}</div></div>`;
     const nav = (k, n, ic, cls = "") => `<button class="nav ${cls} ${onSez(k) ? "on" : ""}" data-s="${k}"><span class="nci">${ic}</span><span class="nl">${n}</span></button>`;
     const tb = (k, n) => `<button class="${onSez(k) ? "on" : ""}" data-s="${k}">${IC[k]}${n}</button>`;
+    const sola = ["set", "prof"].includes(S.sez), pr = S.pr && !sola;   // 21 dicembre 2026 (Francesco): in Impostazioni e nel Profilo niente filtro né prossimi 30 giorni; S.pr non si tocca, uscendo torna com'era
     const ps = prossimi(), fine = new Date(TODAY); fine.setDate(fine.getDate() + 29);
-    face.innerHTML = `<div class="fapp nb ${S.pl ? "ko" : ""} ${S.pr ? "withday" : ""}">
+    face.innerHTML = `<div class="fapp nb ${S.pl ? "ko" : ""} ${pr ? "withday" : ""}">
       <div class="ntb"><span class="ntl"></span>
         <button class="ibtn ntsb" data-fpin="l" title="${S.pl ? "Chiudi la barra" : "Tienila aperta"}" aria-label="Barra delle pagine">${H.PANEL(true, S.pl, 18)}</button>
         <button class="ibtn ntk" data-face="kai" title="Apri Kairos Goals" aria-label="Apri Kairos Goals">${H.KAI}</button>
         <button class="ibtn ntk ntc" data-face="cal" title="Apri Kairos Calendar" aria-label="Apri Kairos Calendar">${H.CAL31}</button>
-        <span class="sp"></span>${fsel}
-        <button class="ibtn ntrs ${S.pr ? "on" : ""}" data-fpin="r" title="${S.pr ? "Chiudi i prossimi 30 giorni" : "I prossimi 30 giorni: passaci sopra per vederli, clicca per tenerli aperti"}" aria-label="I prossimi 30 giorni">${H.PANEL(false, S.pr, 18)}</button>
+        <span class="sp"></span>${sola ? "" : `${fsel}
+        <button class="ibtn ntrs ${S.pr ? "on" : ""}" data-fpin="r" title="${S.pr ? "Chiudi i prossimi 30 giorni" : "I prossimi 30 giorni: passaci sopra per vederli, clicca per tenerli aperti"}" aria-label="I prossimi 30 giorni">${H.PANEL(false, S.pr, 18)}</button>`}
       </div>
-      ${S.pl ? "" : `<span class="nbedge"></span>`}${S.pr ? "" : `<span class="nbedge r"></span>`}
+      ${S.pl ? "" : `<span class="nbedge"></span>`}${S.pr || sola ? "" : `<span class="nbedge r"></span>`}
       <nav class="rail">${SEZ.map(([k, n]) => nav(k, n, IC[k])).join("")}${nav("set", "Impostazioni", IC.gear, "set")}${nav("prof", "Profilo", `<span class="avt">F</span>`, "av")}</nav>
       <main><div class="fscroll">${!loaded ? `<div class="page"><p class="note">Apro i dati di Finance…</p></div>` : ({pan: vPan, ent: vEnt, spese: vSpese, arch: vArch, tasse: vTax, anni: vAnni, set: vSet, prof: vProf})[S.sez]()}</div></main>
-      <aside class="rsb"><h4>Prossimi 30 giorni<span class="num">${eur(sum(ps.map(x => x.r.c)))}</span></h4><div class="sub">Dal ${TODAY.getDate()} ${MESI[TODAY.getMonth()]} al ${fine.getDate()} ${MESI[fine.getMonth()]}</div>${listaProssimi()}</aside>
+      ${sola ? "" : `<aside class="rsb"><h4>Prossimi 30 giorni<span class="num">${eur(sum(ps.map(x => x.r.c)))}</span></h4><div class="sub">Dal ${TODAY.getDate()} ${MESI[TODAY.getMonth()]} al ${fine.getDate()} ${MESI[fine.getMonth()]}</div>${listaProssimi()}</aside>`}
       <div class="kfabw" id="ffabw"><div class="kdial" id="ffdial"></div><button class="kfab" id="ffab" aria-label="Aggiungi" aria-haspopup="menu">${H.PLUS}</button></div>
       <nav class="ftab">${tb("pan", "Panoramica")}${tb("ent", "Entrate")}<button class="mid" data-add aria-label="Aggiungi"><span>${IC.plus}</span></button>${tb("spese", "Ricorrenti")}${tb("tasse", "Tasse")}</nav>
     </div>`;
@@ -6510,6 +6534,9 @@ const STATI_OB = EN ? {in_linea:"On track", da_correggere:"Needs adjusting", fuo
 
 const goals = KD.obiettivi, milestones = KD.traguardi, journeys = KD.journey, clients = KD.clienti;
 const J = id => journeys.find(j => j.id === id);
+/* 21 dicembre 2026 (Francesco, mockup/percorsi-lavoro.html): il journey si chiama Grande Rotta e sta nel Lavoro o nel Personale (j.area).
+   Nei dati e nel codice resta «journey». Quelle nate prima non hanno l'area: sono Personali */
+const areaJ = j => j.area === "L" ? "L" : "P", rotteDi = area => journeys.filter(j => areaJ(j) === area);
 let actions = KD.azioni;
 /* i promemoria (9 dicembre 2026): un elenco loro, accanto alle azioni; collect() li salva con il resto di KD */
 const reminders = KD.promemoria = Array.isArray(KD.promemoria) ? KD.promemoria : [];
@@ -6764,6 +6791,7 @@ const ORFANI = [];
 function legami(){
   for (let i = milestones.length - 1; i >= 0; i--) if (milestones[i].goal && !G(milestones[i].goal)) milestones.splice(i, 1);
   milestones.forEach(m => { if (m.cliente && !C(m.cliente)) m.cliente = undefined; if (m.journey && !J(m.journey)) m.journey = undefined; });
+  goals.forEach(g => { const p = g.progetto && M(g.progetto); if (g.progetto && (!p || p.goal)) g.progetto = undefined; if (g.journey && (g.progetto || !J(g.journey))) g.journey = undefined; });
   actions.forEach(a => { if (a.ms && !M(a.ms)) { a.ms = undefined; a.fase = undefined; } if (a.goal && !G(a.goal)) a.goal = undefined; });
   const solo = b => { if (A(b.a)) return true; if (b.gid && b.gcal) ORFANI.push([b.gcal, b.gid, "", 1]); return false; };
   blocks = blocks.filter(solo); for (let i = FUT.length - 1; i >= 0; i--) if (!solo(FUT[i])) FUT.splice(i, 1);
@@ -6851,6 +6879,19 @@ function goalProgress(g){
   const ms = milestones.filter(m => m.goal === g.id);
   return [ms.filter(m => m.stato === "raggiunto").length, ms.length, T("traguardi", "milestones")];
 }
+/* 21 dicembre 2026 (chiesto da Francesco): quello che è raggiunto esce da Obiettivi, Progetti e Piano e sta nell'Archivio. raggiuntoIl è il
+   momento (come fattaIl per le azioni). Un progetto si chiude da solo con l'ultima azione: se poi ne aggiungi una torna tra gli altri.
+   Un obiettivo che comincia adesso, senza azioni, sta in «Da setuppare» e non risulta raggiunto */
+const vivoG = g => !["raggiunto","abbandonato"].includes(g.stato);
+const azAperte = pred => actions.some(a => !["fatta","scartata"].includes(a.stato) && pred(a));
+const chiusoP = m => m.stato === "raggiunto" && !azAperte(a => a.ms === m.id);
+const daSetup = g => vivoG(g) && !goalProgress(g)[0] && !actions.some(a => a.stato !== "scartata" && goalOf(a) === g);
+const msTutti = g => { const ms = milestones.filter(m => m.goal === g.id && m.stato !== "abbandonato"); return ms.length > 0 && ms.every(m => m.stato === "raggiunto"); };
+const completoG = g => g.misura ? g.misura.totale > 0 && g.misura.fatto >= g.misura.totale : msTutti(g);
+function statoA(x, v){ if (v === "raggiunto") { if (x.stato !== v || !x.raggiuntoIl) x.raggiuntoIl = Date.now(); } else delete x.raggiuntoIl; x.stato = v; }
+/* «Rimetti in corso»: dal dettaglio di un obiettivo raggiunto e dall'anello pieno nell'Archivio */
+function rimetti(id){ const g = G(id), x = g || M(id); if (!x) return; statoA(x, "in_linea"); if (g) g.proposto = completoG(g) ? "raggiunto" : "in_linea";
+  K.suono.premi(); toast(g ? T("Di nuovo tra gli obiettivi", "Back with your goals") : T("Di nuovo tra i progetti", "Back with your projects")); render(); }
 function schedule(a, d, s){
   blocks = blocks.filter(b => !(b.a === a.id && a.stato === "da_ripianificare"));
   blocks.push({a:a.id, d, s, dur:a.dur}); a.stato = "pianificata";
@@ -7104,8 +7145,9 @@ function vt(dir, axis, fn, seq){
 const navKey = () => state.screen === "obiettivi" ? (state.projOpen ? "progetto" : state.gtab === "progetti" ? "progetti" : "obiettivi") : state.screen;
 const NAVORD = () => phoneMQ.matches ? ["home","ripianifica","obiettivi","progetti","progetto","piano","azioni","revisione","impostazioni","profilo","scadenze"] : ["piano","obiettivi","progetti","progetto","azioni","revisione","impostazioni","profilo"];
 const navDir = (from, to) => Math.sign(NAVORD().indexOf(to) - NAVORD().indexOf(from));
-const NAVP = [["progetti",T("Progetti", "Projects"),I.folder],["piano",T("Piano", "Plan"),I.board],["revisione",T("Revisione", "Review"),I.review]];   // telefono: tre voci (1 dicembre 2026)
-const NAV = [["piano",T("Piano", "Plan"),I.board],["obiettivi",T("Obiettivi", "Goals"),I.target],["progetti",T("Progetti", "Projects"),I.folder],["azioni",T("Azioni", "Actions"),I.list],["revisione",T("Revisione", "Review"),I.review]];
+const NAVP = [["progetti",T("Progetti e Rotte", "Projects & Journeys"),I.folder],["piano",T("Piano", "Plan"),I.board],["revisione",T("Revisione", "Review"),I.review]];   // telefono: tre voci (1 dicembre 2026)
+// 21 dicembre 2026 (Francesco): «Progetti» è diventato «Progetti e Rotte», «Azioni» è diventato «Azioni e Promemoria»
+const NAV = [["piano",T("Piano", "Plan"),I.board],["obiettivi",T("Obiettivi", "Goals"),I.target],["progetti",T("Progetti e Rotte", "Projects & Journeys"),I.folder],["azioni",T("Azioni e Promemoria", "Actions & Reminders"),I.list],["revisione",T("Revisione", "Review"),I.review]];
 const navOn = k => k === "progetti" ? state.screen === "obiettivi" && state.gtab === "progetti" : k === "obiettivi" ? state.screen === "obiettivi" && state.gtab !== "progetti" : state.screen === k;
 const ripCount = () => actions.filter(a => a.stato === "da_ripianificare").length;
 
@@ -7114,6 +7156,8 @@ function promoteMs(){
   goals.forEach(g => { const ms = milestones.filter(m => m.goal === g.id);
     if (ms.some(m => !m.futuro && !["raggiunto","abbandonato"].includes(m.stato))) return;
     const next = ms.find(m => m.futuro && !["raggiunto","abbandonato"].includes(m.stato)); if (next) next.futuro = false; });
+  // 21 dicembre 2026: con tutti i traguardi raggiunti Kairos propone «Raggiunto» anche qui, come per un obiettivo con un numero; lo confermi tu
+  goals.forEach(g => { if (g.misura || !vivoG(g)) return; if (msTutti(g)) g.proposto = "raggiunto"; else if (g.proposto === "raggiunto") g.proposto = g.stato; });
 }
 lightMQ.addEventListener("change", () => { if (TEMA.v !== "sistema") return; state.light = temaLight(); renderBar(); render(true); });
 /* 13 dicembre 2026 · un ridisegno che arriva da solo (un avviso in basso, i dati di un altro dispositivo, Google) non butta più quello che
@@ -7236,7 +7280,7 @@ function spuntaFatta(r, tt){
 function fattaAzione(a){
   a.stato = "fatta"; a.fattaIl = Date.now();   // 10 dicembre 2026: per l'Archivio di Scadenze, che le mette nel giorno in cui le hai fatte
   if (a.ms) { const m = M(a.ms), [d, tot] = msProgress(m);
-    if (!m.misura && tot && d >= tot && m.stato !== "raggiunto") { m.stato = "raggiunto"; if (K.raro("ms-" + m.id)) FX.festa = m; } }
+    if (!m.misura && tot && d >= tot && m.stato !== "raggiunto") { statoA(m, "raggiunto"); if (K.raro("ms-" + m.id)) FX.festa = m; } }
 }
 const PX = { mode: "sposta" };   // deciso il 1 dicembre 2026: il pannello si sposta (chiude e riapre solo se cambia lato)
 function snapBars(){ FX.bars = {}; $$("#face .bar[data-k] > span").forEach(x => FX.bars[x.parentElement.dataset.k] = parseFloat(x.style.width) || 0);
@@ -7392,7 +7436,7 @@ function bindCommon(){
   });
   $$("[data-go]").forEach(h => h.onclick = () => { const id = h.dataset.go; state.screen = "obiettivi";
     if (isProj(id)) { vt(1, "x", () => { state.gtab = "progetti"; state.gopen = false; state.projOpen = id; render(); }); return; }
-    state.gsel = id; state.gtab = "obiettivi"; state.gopen = true; render(); });
+    state.gsel = id; state.gtab = "obiettivi"; state.gopen = true; state.projOpen = null; render(); });
 }
 
 /* ================= Fasce del giorno (1 dicembre 2026): vivono in Kairos, non su Google Calendar =========
@@ -7458,9 +7502,9 @@ function timeline(d, H, opts={}){
      Tutti e due hanno il titolo e l'orario intero. Prima il blocco usciva dal fondo della giornata */
   const gOk = e => !longEv(e) && okArea(e.acc) && !calHidden(calOfEvent(e)) && (e.me !== false || state.board === "tutto");
   const gDiv = (e, top, mins, tail) => { const h = Math.max(EVMIN, mins/60*H-1);
-    return `<div class="ev g ${evCls(e)} ${tail ? "tail" : ""} ${evPast(e) ? "past" : ""} ${e.me === false ? "ghost" : evSt(e)} ${mins <= 45 ? "sh" : ""} ${state.evDraft && state.evDraft.ref === gevents.indexOf(e) ? "editing" : ""}" data-gi="${gevents.indexOf(e)}" title="${esc(calName(calOfEvent(e)))}${e.me === false ? T(" · senza di te", " · without you") : ""}" data-fam="${calFam(calOfEvent(e))}" style="top:${(top-START*60)/60*H + 1}px;height:${h}px;z-index:${Math.round(top/15)};--c:${calCol(calOfEvent(e))}">${evIn(emo(e) + esc(e.t), evAt(e).s, e.dur, h)}${tfold(e)}</div>`; };
-  const ev = gevents.filter(e => gOk(e) && evAt(e).d === d).map(e => gDiv(e, evAt(e).s, Math.min(e.dur, 1440 - evAt(e).s))).join("")
-    + gevents.filter(e => gOk(e) && evAt(e).d === d - 1 && evAt(e).s + e.dur > 1440).map(e => gDiv(e, 0, evAt(e).s + e.dur - 1440, true)).join("");
+    return `<div class="ev g ${evCls(e)} ${tail ? "tail" : ""} ${evPast(e) ? "past" : ""} ${e.me === false ? "ghost" : evSt(e)} ${mins <= 45 ? "sh" : ""} ${state.evDraft && state.evDraft.ref === gevents.indexOf(e) ? "editing" : ""}" data-gi="${gevents.indexOf(e)}" title="${esc(calName(calOfEvent(e)))}${e.me === false ? T(" · senza di te", " · without you") : ""}" data-fam="${calFam(calOfEvent(e))}" style="top:${(top-START*60)/60*H + 1}px;height:${h}px;z-index:${Math.round(top/15)};--c:${calCol(calOfEvent(e))}">${evIn(emo(e) + esc(e.t), evAt(e).s, evAt(e).dur, h)}${tfold(e)}</div>`; };
+  const ev = gevents.filter(e => gOk(e) && evAt(e).d === d).map(e => gDiv(e, evAt(e).s, Math.min(evAt(e).dur, 1440 - evAt(e).s))).join("")
+    + gevents.filter(e => gOk(e) && evAt(e).d === d - 1 && evAt(e).s + evAt(e).dur > 1440).map(e => gDiv(e, 0, evAt(e).s + evAt(e).dur - 1440, true)).join("");
   const kb = blocks.map((b,i) => [b,i]).filter(([b]) => b.d === d && okArea(areaOf(A(b.a))) && !calHidden(calOfAction(A(b.a)))).map(([b,i]) => {
     const a = A(b.a), h = Math.max(EVMIN, b.dur/60*H - 1), kc = CMODE.v === "aree" ? areaColor(areaOf(a)) : calCol(calOfAction(a));
     return `<div class="ev k ${b.dur <= 45 ? "sh" : ""} ${a.stato} ${isOff(a)?"off":""} ${state.sel===i?"sel":""} cc" draggable="true" data-b="${i}" title="${esc(calOfAction(a))}" data-fam="${calFam(calOfAction(a))}" style="top:${(b.s-START*60)/60*H + 1}px;height:${h}px;z-index:${Math.round(b.s/15)};--c:${kc}">${evIn(emo(a) + esc(a.t), b.s, b.dur, h)}</div>`;
@@ -7819,8 +7863,8 @@ function renderCalFace(){
   /* la barra in alto alla Notion: il pulsante di Da ripianificare resta sempre lì, aperta o chiusa; accanto la faccina porta a Kairos */
   const ntrs = `<button class="ibtn rsbo ntrs ${rsbOpen ? "on" : ""}" data-rsb title="${rsbOpen ? T("Chiudi Da ripianificare", "Close To reschedule") : T("Da ripianificare: passaci sopra per vederla, clicca per tenerla aperta", "To reschedule: hover to see it, click to keep it open")}" aria-label="${T("Da ripianificare", "To reschedule")}${rip.length ? `: ${rip.length}` : ""}">${ICO("rep", 17, 1.9)}${rip.length ? `<em>${rip.length}</em>` : ""}</button>`;
   const ntk = `<button class="ibtn ntk" data-flip title="${T("Apri Kairos Goals", "Open Kairos Goals")}" aria-label="${T("Apri Kairos Goals", "Open Kairos Goals")}">${FIN_KAI}</button>${FINBTN()}`;
-  const ntb = NB ? `<div class="ntb"><span class="ntl"></span><button class="ibtn ntsb" data-csb title="${csbMin ? T("Tienila aperta", "Keep it open") : T("Chiudi la barra", "Close the sidebar")}" aria-label="${T("Barra dei calendari", "Calendars sidebar")}">${PANEL(true, !csbMin, 18)}</button>${ntk}${state.calScreen && SHEAD.v === "c" ? `<button class="ibtn ntback" data-calback title="${T("Torna al Calendario", "Back to Calendar")}">${ICO("al", 15, 1.9)}${T("Calendario", "Calendar")}</button>` : ""}<span class="sp"></span>${state.calScreen ? "" : `${NTSQ()}${CVSEL(v)}<span class="nav3 ${NAVST.v}"><button class="ibtn oggi" data-nav="0" title="${T("Torna a oggi", "Back to today")}">${T("Oggi", "Today")}</button></span>`}${ntrs}</div>` : "";
-  $("#face").innerHTML = `<div class="capp ${state.tint?"tinted":""} ${csbMin ? "min" : ""} ${rsbOpen ? "rs" : ""} ${NB ? "nb" : ""}">${ntb}${side}${NB && csbMin ? `<span class="nbedge"></span>` : ""}${NB && !rsbOpen ? `<span class="nbedge r"></span>` : ""}<div class="cmain">
+  const ntb = NB ? `<div class="ntb"><span class="ntl"></span><button class="ibtn ntsb" data-csb title="${csbMin ? T("Tienila aperta", "Keep it open") : T("Chiudi la barra", "Close the sidebar")}" aria-label="${T("Barra dei calendari", "Calendars sidebar")}">${PANEL(true, !csbMin, 18)}</button>${ntk}${state.calScreen && SHEAD.v === "c" ? `<button class="ibtn ntback" data-calback title="${T("Torna al Calendario", "Back to Calendar")}">${ICO("al", 15, 1.9)}${T("Calendario", "Calendar")}</button>` : ""}<span class="sp"></span>${state.calScreen ? "" : `${NTSQ()}${CVSEL(v)}<span class="nav3 ${NAVST.v}"><button class="ibtn oggi" data-nav="0" title="${T("Torna a oggi", "Back to today")}">${T("Oggi", "Today")}</button></span>${ntrs}`}</div>` : "";   // 21 dicembre 2026 (Francesco): in Impostazioni e nel Profilo neanche il pulsante e il bordo di «Da ripianificare»; state.rsbOpen non si tocca
+  $("#face").innerHTML = `<div class="capp ${state.tint?"tinted":""} ${csbMin ? "min" : ""} ${rsbOpen ? "rs" : ""} ${NB ? "nb" : ""}">${ntb}${side}${NB && csbMin ? `<span class="nbedge"></span>` : ""}${NB && !rsbOpen && !state.calScreen ? `<span class="nbedge r"></span>` : ""}<div class="cmain">
     <header class="top"><h1>${calTitle()}</h1>${chip}<span class="sp"></span>
       ${NB ? "" : ph ? `${state.cbar === "c" ? `<button class="ibtn todayic" data-nav="0" title="${T("Oggi", "Today")}" aria-label="${T("Torna a oggi", "Back to today")}">${TODAYIC()}</button>` : ""}<button class="ibtn csb2 csrch" data-csearch title="${T("Cerca", "Search")}" aria-label="${T("Cerca", "Search")}">${SRCH(25)}</button><button class="ibtn csb2" data-cset title="${T("Impostazioni", "Settings")}" aria-label="${T("Impostazioni", "Settings")}">${ICO("gear", 20, 1.7)}</button>`
       : NTSQ() + CVSEL(v)}
@@ -8024,6 +8068,7 @@ const ICP = {
   tray:'<path d="M3.5 13.5h5l1.5 2.5h4l1.5-2.5h5"/><path d="M6 5.5h12l2.5 8v5a1.5 1.5 0 01-1.5 1.5H5a1.5 1.5 0 01-1.5-1.5v-5z"/>',
   hour:'<path d="M6.5 3.5h11M6.5 20.5h11M7.5 3.5c0 5 9 5 9 8.5s-9 3.5-9 8.5M16.5 3.5c0 5-9 5-9 8.5s9 3.5 9 8.5"/>',
   calchk:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+  arch:'<path d="M3.5 4.5h17v4.5h-17zM5 9v10.5h14V9M10 13h4"/>',
   chev:'<path d="M9 6l6 6-6 6"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   al:'<path d="M19 12H5.5M11 6l-6 6 6 6"/>',
@@ -8092,8 +8137,9 @@ const emoK = e => { if (EMS.has(e)) return EMS.get(e); let k = 1;
     if (b >= 0) { const mx = Math.max(rt - l + 1, b - t + 1) / S, cov = px / S / S, hull = hullArea(pts) / S / S, p = Math.pow(Math.sqrt(hull), .7) * Math.pow(Math.sqrt(cov), .3);
       k = Math.max(.8, Math.min(.79 / p, 1.08, .92 / mx)); } } catch (er) {}
   if (!(k > .5 && k < 1.5)) k = 1; EMS.set(e, k); return k; };
+const evNL = hpx => Math.max(1, phoneMQ.matches ? Math.floor((hpx - EVP[0] - EVP[2] - 16) / 16.5) : Math.floor((hpx - EVP[0] - EVP[2] - 15) / 15.6));   // quante righe di titolo ci stanno
 const evIn = (tit, s, dur, hpx) => { const m = /^<span class="emo">([\s\S]*?)<\/span>/.exec(tit); if (m) tit = tit.slice(m[0].length);
-  return `${m ? `<span class="emo" style="--ek:${emoK(m[1]).toFixed(3)}">${m[1]}</span>` : ""}<div class="n" style="--nl:${Math.max(1, phoneMQ.matches ? Math.floor((hpx - EVP[0] - EVP[2] - 16) / 16.5) : Math.floor((hpx - EVP[0] - EVP[2] - 15) / 15.6))}">${tit}</div><div class="tm">${hrange(s, endM(s, dur))}</div>`; };   // 7 dicembre 2026: l'emoji davanti al titolo esce dal titolo, in una colonna sua · 2 dicembre 2026: un evento corto occupa comunque due righe, così titolo e orario si leggono senza cliccare
+  return `${m ? `<span class="emo" style="--ek:${emoK(m[1]).toFixed(3)}">${m[1]}</span>` : ""}<div class="n" style="--nl:${evNL(hpx)}">${tit}</div><div class="tm">${hrange(s, endM(s, dur))}</div>`; };   // 7 dicembre 2026: l'emoji davanti al titolo esce dal titolo, in una colonna sua · 2 dicembre 2026: un evento corto occupa comunque due righe, così titolo e orario si leggono senza cliccare
 function wdOf(d){ return ((d % 7) + 7) % 7; }   // 10 dicembre 2026: d conta da lunedì di questa settimana; per gli altri giorni serve il giorno della settimana
 const inFascia = (d, s) => wdOf(d) < 5 && FASCE.some(f => s >= f.a * 60 && s < f.b * 60);
 /* 4 dicembre 2026 · un evento che si ripete va su Google come serie (RRULE, senza fine): con Google Meet, Google dà un solo link
@@ -8123,9 +8169,9 @@ function mvDone(how){ const m = state.mvAsk; if (!m) return; state.mvAsk = null;
   const i = gFind(m.ev), x = gevents[i]; if (!x) { render(); return; }   // 13 dicembre 2026: l'evento della domanda, non il posto dove stava (cambia a ogni rilettura da Google)
   if (how === "edit" || (x.rep === "serie" && x.series) || (x.guests || []).length) {
     const dr = {...newDraft(x.d, x.s, x.dur), ...JSON.parse(JSON.stringify(x)), cal: calOfEvent(x), ref: i}; dr._o = evDsig(dr);
-    Object.assign(dr, {d: m.d, s: m.s, mv: true}); if (how !== "edit") Object.assign(dr, {ask: "save", scope: "uno"});
+    Object.assign(dr, {d: m.d, s: m.s, dur: m.dur, mv: true}); if (how !== "edit") Object.assign(dr, {ask: "save", scope: "uno"});
     state.evDraft = dr; state.exScroll = 0; state.evFocus = false; state.evAnim = true; render(); return; }
-  x.d = m.d; x.s = m.s; render(); }
+  x.d = m.d; x.s = m.s; x.dur = m.dur; render(); }
 /* 7 dicembre 2026: le domande mettono il fuoco sul pulsante giusto (Invio lo preme) senza l'anello blu del browser;
    l'anello torna, viola, quando ti muovi coi tasti */
 /* 7 dicembre 2026: "oggi, lunedì 7 dicembre · 12:00 – 13:00", il giorno per esteso */
@@ -8141,12 +8187,58 @@ addEventListener("pointerdown", e => { if (!state.mvAsk || e.target.closest("#mv
   const k = ev2 => { ev2.stopPropagation(); ev2.preventDefault(); }; addEventListener("click", k, {capture: true, once: true}); setTimeout(() => removeEventListener("click", k, true), 400);
   mvShake(); }, true);
 addEventListener("keydown", e => { if (state.mvAsk && e.key === "Escape") { e.preventDefault(); e.stopPropagation(); mvShake(); } }, true);
+/* 21 dicembre 2026 (Francesco, dalla Bacheca) · sul Mac un evento o il blocco di un'azione si allunga e si accorcia dai bordi: quello sopra sposta
+   l'inizio, quello sotto la fine, a quarti d'ora. Basta passarci sopra (freccia doppia), senza cliccare prima. Un evento chiede «Stai ancora
+   modificando?» come quando lo sposti; un blocco cambia subito, come quando lo sposti, e la durata dell'azione resta quella che era.
+   Gli eventi in cui sei solo invitato e quelli di tutto il giorno non hanno bordi. Un evento che passa mezzanotte si allunga in alto dal primo
+   pezzo e in basso dal secondo */
+const EVB = 6;   // quanto è alto, in px, il bordo che si prende
+const evLato = (el, e) => { const g = el.dataset.gi != null, x = g ? gevents[+el.dataset.gi] : blocks[+el.dataset.b], tail = el.classList.contains("tail");
+  if (!x || state.evDraft || state.mvAsk || g && (x.allDay || x.guest)) return "";
+  const r = el.getBoundingClientRect();
+  return !tail && e.clientY - r.top < EVB ? "su" : r.bottom - e.clientY <= EVB && (tail || x.s + x.dur <= 1440) ? "giu" : ""; };
+function evBordo(el, lato, y0){
+  const g = el.dataset.gi != null, x = g ? gevents[+el.dataset.gi] : blocks[+el.dataset.b], tail = el.classList.contains("tail"), H = +el.parentElement.dataset.h;
+  const s0 = x.s, f0 = x.s + x.dur, n = el.querySelector(".n"), tms = g ? $$(`.capp .tl .ev[data-gi="${el.dataset.gi}"] .tm`) : [el.querySelector(".tm")];
+  let sc = el.parentElement; while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+  if (sc === document.body) sc = null;
+  const st0 = sc ? sc.scrollTop : 0; let s = s0, f = f0, cy = y0, raf = 0;
+  document.body.classList.add("kmove", "krs"); el.classList.add("kdrag");
+  const place = () => { const k = Math.round((cy - y0 + (sc ? sc.scrollTop - st0 : 0)) / H * 60 / 15) * 15;
+    if (lato === "su") s = Math.max(TL0*60, Math.min(Math.max(s0, f0 - 15), s0 + k));   // resta almeno un quarto d'ora
+    else f = Math.max(tail ? 1440 + 15 : Math.min(f0, s0 + 15), Math.min(tail ? s0 + 1440 - 15 : TL1*60, f0 + k));
+    const m = tail ? f - 1440 : Math.min(f, 1440) - s, h = Math.max(EVMIN, m / 60 * H - 1);
+    el.style.top = `${tail ? 1 : (s - TL0*60) / 60 * H + 1}px`; el.style.height = `${h}px`; el.classList.toggle("sh", m <= 45); if (n) n.style.setProperty("--nl", evNL(h));
+    tms.forEach(t => { if (t) t.textContent = hrange(s, endM(s, f - s)); }); };
+  const auto = () => { raf = 0; if (!sc) return; const r = sc.getBoundingClientRect(), v = cy < r.top + 48 ? -Math.ceil((r.top + 48 - cy) / 5) : cy > r.bottom - 48 ? Math.ceil((cy - r.bottom + 48) / 5) : 0; if (!v) return;
+    const b = sc.scrollTop; sc.scrollTop += v; if (sc.scrollTop !== b) place(); raf = requestAnimationFrame(auto); };
+  return {
+    move(ny) { cy = ny; place(); if (!raf) raf = requestAnimationFrame(auto); },
+    end(cancel) { cancelAnimationFrame(raf); document.body.classList.remove("kmove", "krs"); el.classList.remove("kdrag");
+      const k = ev2 => { ev2.stopPropagation(); ev2.preventDefault(); }; addEventListener("click", k, {capture: true, once: true}); setTimeout(() => removeEventListener("click", k, true), 0);
+      const j = g ? gFind(x) : blocks.indexOf(x);   // se nel frattempo Google l'ha tolto o cambiato, non si tocca niente
+      if (cancel || j < 0 || (s === s0 && f === f0)) { render(); return; }
+      state.sel = null; K.suono.posato();
+      if (g) state.mvAsk = {i: j, ev: gevents[j], d: x.d, s, dur: f - s}; else { x.s = s; x.dur = f - s; }
+      render(); } }; }
+function evBordi(){
+  $$(".capp .tl:not(.ro) :is(.ev.g[data-gi]:not(.ghost), .ev.k[data-b])").forEach(el => {
+    const segna = e => { const l = e.pointerType !== "touch" && !document.body.classList.contains("kmove") ? evLato(el, e) : ""; el.classList.toggle("evrs", !!l); if (el.dataset.b != null) el.draggable = !l; return l; };
+    el.addEventListener("pointermove", segna);
+    el.addEventListener("pointerleave", () => { el.classList.remove("evrs"); if (el.dataset.b != null) el.draggable = true; });
+    el.addEventListener("pointerdown", e => {
+      if (e.button !== 0 || e.pointerType === "touch") return; const lato = segna(e); if (!lato) return;
+      e.preventDefault(); const y0 = e.clientY; let g = null;
+      const mv = ev => { if (!g) { if (Math.abs(ev.clientY - y0) < 4) return; g = evBordo(el, lato, y0); } g.move(ev.clientY); };
+      const up = ev => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); if (g) g.end(ev.type === "pointercancel"); };
+      addEventListener("pointermove", mv); addEventListener("pointerup", up); addEventListener("pointercancel", up); }); });
+}
 function bindCreate(){
   { const o = $("#mvask"); if (o) o.remove(); }
   if (state.mvAsk) { const m = state.mvAsk, x = gevents[m.i = gFind(m.ev)];
     if (!x || !$(`.capp .tl:not(.ro) [data-gi="${m.i}"]`)) setTimeout(() => mvDone("save"));
     else { document.body.insertAdjacentHTML("beforeend", `<div class="mvask" id="mvask" role="alertdialog" aria-labelledby="mvaskt"><div class="exconfb cdel"><b id="mvaskt">${T("Stai ancora modificando?", "Still editing?")}</b>
-      <p class="exn"><span>${T("Hai spostato «", "You moved “")}</span><span class="nt">${esc(x.t)}</span><span>${T("»", "”")}</span><span class="rest">${T(" a ", " to ")}${mvWhenB(m.d, m.s, x.dur)}.</span></p>
+      <p class="exn"><span>${m.dur > x.dur ? T("Hai allungato «", "You extended “") : m.dur < x.dur ? T("Hai accorciato «", "You shortened “") : T("Hai spostato «", "You moved “")}</span><span class="nt">${esc(x.t)}</span><span>${T("»", "”")}</span><span class="rest">${m.dur !== x.dur ? ": " : T(" a ", " to ")}${mvWhenB(m.d, m.s, m.dur)}.</span></p>
       <div class="exconfa big xl"><button class="btn ptxt" data-mv="edit">${T("Continua a modificare", "Keep editing")}</button><button class="btn main" data-mv="save">${T("Salva", "Save")}</button></div></div></div>`); fitExn($("#mvask"));
       $$("#mvask [data-mv]").forEach(bt => bt.onclick = e => { e.stopPropagation(); K.suono.premi(); mvDone(bt.dataset.mv); });
       requestAnimationFrame(() => { const bm = $("#mvask .btn.main"); if (bm) kFocus(bm); }); } }
@@ -8222,10 +8314,10 @@ function bindCreate(){
         const k = ev2 => { ev2.stopPropagation(); ev2.preventDefault(); }; addEventListener("click", k, {capture: true, once: true}); setTimeout(() => removeEventListener("click", k, true), 0);   // col dito il clic non arriva (touchend fermato): niente attesa, se no si perdeva un tocco veloce su Salva
         if (cancel || (d === d0 && s1 === s0)) { render(); return; }
         const j = gFind(x); if (j < 0) { render(); return; }   // 13 dicembre 2026: l'evento non c'è più (tolto su Google mentre lo trascinavi)
-        state.sel = null; state.mvAsk = {i: j, ev: gevents[j], d, s: s1}; K.suono.posato(); render(); } }; };
+        state.sel = null; state.mvAsk = {i: j, ev: gevents[j], d, s: s1, dur: gevents[j].dur}; K.suono.posato(); render(); } }; };
   $$(".capp .tl:not(.ro) .ev.g[data-gi]:not(.ghost):not(.tail)").forEach(el => {
     el.addEventListener("pointerdown", e => {
-      if (e.button !== 0 || e.pointerType === "touch" || state.evDraft || state.mvAsk) return;
+      if (e.button !== 0 || e.pointerType === "touch" || state.evDraft || state.mvAsk || evLato(el, e)) return;   // sul bordo si allunga, non si sposta (evBordi)
       const x = gevents[+el.dataset.gi]; if (!x || x.allDay || x.guest) return;
       e.preventDefault();
       const x0 = e.clientX, y0 = e.clientY; let g = null;
@@ -8245,6 +8337,7 @@ function bindCreate(){
       const end = ev => { off(); if (g) { ev.preventDefault(); g.end(ev.type === "touchcancel"); } };
       addEventListener("touchmove", mv, {passive: false}); addEventListener("touchend", end); addEventListener("touchcancel", end); }, {passive: true});
     el.addEventListener("contextmenu", e => e.preventDefault()); });
+  evBordi();
   // un evento di Google si apre nella stessa scheda
   $$(".capp .ev.g[data-gi], .capp .adev[data-gi], .capp .sev[data-gi], .capp .mi[data-gi]").forEach(el => el.onclick = e => { e.stopPropagation(); gevOpen(+el.dataset.gi); });
 }
@@ -8667,24 +8760,27 @@ function renderKaiFace(){
   const KNB = KBAR.v === "notion" && !phoneMQ.matches; document.body.classList.toggle("nbar", KNB); document.body.classList.toggle("nowl", NOWL.v === "notion");
   /* 5 dicembre 2026, prova: Kairos con la stessa struttura del Calendario. La barra delle sezioni ha i nomi scritti; chiusa sparisce
      e scivola fuori da sinistra passandoci sopra. La giornata c'è in ogni pagina: chiusa esce da destra, il pulsante resta sempre lì */
-  const withDay = !withDet && (KNB ? !!state.right || (projPage && state.projDay) : ((state.screen === "piano" && state.right) || (projPage && state.projDay)));
+  /* 21 dicembre 2026 (Francesco, dalla Bacheca): in Impostazioni e nel Profilo niente giornata a destra, né pulsante, né bordo che la chiama, né filtro.
+     state.right non si tocca: uscendo torna com'era */
+  const sola = ["impostazioni", "profilo"].includes(state.screen);
+  const withDay = !withDet && !sola && (KNB ? !!state.right || (projPage && state.projDay) : ((state.screen === "piano" && state.right) || (projPage && state.projDay)));
   const ksbOpen = state.ksbOpen ?? LS("kairos-ksb", "open") === "open";
   const nl = l => KNB ? `<span class="nl">${l}</span>` : "";
   /* 5 dicembre 2026: l'icona del Calendario ridotta all'essenziale, la cornice del foglio senza fascia col 31 centrato a occhio;
      stessa larghezza, tratto e angoli dell'icona della barra laterale, così hanno lo stesso peso */
   const CAL31 = FIN_31;
-  const kntb = KNB ? `<div class="ntb"><span class="ntl"></span><button class="ibtn ntsb" data-ksb title="${ksbOpen ? T("Chiudi la barra", "Close the sidebar") : T("Tienila aperta", "Keep it open")}" aria-label="${T("Barra delle sezioni", "Sections sidebar")}">${PANEL(true, ksbOpen, 18)}</button><button class="ibtn ntk ntc" data-flip title="${T("Apri Kairos Calendar", "Open Kairos Calendar")}" aria-label="${T("Apri Kairos Calendar", "Open Kairos Calendar")}">${CAL31}</button>${FINBTN()}<span class="sp"></span>${FSEL()}<button class="ibtn ntrs ntday ${withDay ? "on" : ""}" data-kday title="${withDay ? T("Chiudi la giornata", "Close your day") : T("La giornata: passaci sopra per vederla, clicca per tenerla aperta", "Your day: hover to see it, click to keep it open")}" aria-label="${T("La giornata", "Your day")}">${PANEL(false, withDay, 18)}</button></div>` : "";
-  $("#face").innerHTML = `<div class="kapp ${withDay?"withday":""} ${KNB ? "nb" : ""} ${KNB && ksbOpen ? "ko" : ""}">${kntb}${KNB && !ksbOpen ? `<span class="nbedge"></span>` : ""}${KNB && !withDay && !withDet ? `<span class="nbedge r"></span>` : ""}
+  const kntb = KNB ? `<div class="ntb"><span class="ntl"></span><button class="ibtn ntsb" data-ksb title="${ksbOpen ? T("Chiudi la barra", "Close the sidebar") : T("Tienila aperta", "Keep it open")}" aria-label="${T("Barra delle sezioni", "Sections sidebar")}">${PANEL(true, ksbOpen, 18)}</button><button class="ibtn ntk ntc" data-flip title="${T("Apri Kairos Calendar", "Open Kairos Calendar")}" aria-label="${T("Apri Kairos Calendar", "Open Kairos Calendar")}">${CAL31}</button>${FINBTN()}<span class="sp"></span>${sola ? "" : `${FSEL()}<button class="ibtn ntrs ntday ${withDay ? "on" : ""}" data-kday title="${withDay ? T("Chiudi la giornata", "Close your day") : T("La giornata: passaci sopra per vederla, clicca per tenerla aperta", "Your day: hover to see it, click to keep it open")}" aria-label="${T("La giornata", "Your day")}">${PANEL(false, withDay, 18)}</button>`}</div>` : "";
+  $("#face").innerHTML = `<div class="kapp ${withDay?"withday":""} ${KNB ? "nb" : ""} ${KNB && ksbOpen ? "ko" : ""}">${kntb}${KNB && !ksbOpen ? `<span class="nbedge"></span>` : ""}${KNB && !withDay && !withDet && !sola ? `<span class="nbedge r"></span>` : ""}
     <nav class="rail">${NAV.map(([k,l,ic]) => `<button class="nav ${navOn(k)?"on":""}" data-s="${k}" data-tip="${l}" aria-label="${l}"><span class="nci">${ic}</span>${nl(l)}${k==="azioni"&&ripCount()?`<span class="b"></span>`:""}</button>`).join("")}<button class="nav set ${state.screen === "impostazioni" ? "on" : ""}" data-s="impostazioni" data-tip="${T("Impostazioni", "Settings")}" aria-label="${T("Impostazioni", "Settings")}"><span class="nci">${ICO("gear", 18, 1.7)}</span>${nl(T("Impostazioni", "Settings"))}</button><button class="nav av ${state.screen === "profilo" ? "on" : ""}" data-s="profilo" data-tip="${T("Profilo", "Profile")}" aria-label="${T("Profilo", "Profile")}">${AVATAR(28)}${nl(T("Profilo", "Profile"))}</button></nav>
     <main id="main"></main>
     <div class="kfabw" id="kfabw"><div class="kdial"><div class="kpanel" role="menu" aria-label="${T("Cosa vuoi creare?", "What do you want to create?")}"><div class="kphead">${T("Cosa vuoi creare?", "What do you want to create?")}</div>${QDIAL.map(d => d === "-" ? `<div class="ksep"></div>` : `<button class="kit" role="menuitem" data-qnew="${d[0]}"><span class="ic">${d[3]}</span><span class="tx"><b>${d[1]}${d[0] === "azione" ? "<kbd>N</kbd>" : ""}</b><small>${d[2]}</small></span></button>`).join("")}</div></div><button class="kfab ${state.qadd ? "open" : ""}" id="kfab" data-qadd aria-label="${T("Aggiungi (N)", "Add (N)")}" aria-haspopup="menu">${ICO("plus", 22, 2.4)}</button></div>
-    <aside class="${withDet?"gside "+state.peekSide+(state.peekIn?" enter":""):"day"}" id="day"></aside>
+    ${sola ? "" : `<aside class="${withDet?"gside "+state.peekSide+(state.peekIn?" enter":""):"day"}" id="day"></aside>`}
     <nav class="tabbar t3"><button class="${state.screen !== "scadenze" ? "on" : ""}" data-s="home">${ICO("home", 20, 1.8)}Home</button><button class="fab" data-qadd aria-label="${T("Aggiungi", "Add")}">${ICO("plus", 24, 2.4)}</button><button class="${state.screen === "scadenze" ? "on" : ""}" data-s="scadenze">${ICO(DUEIC.v, 20, 1.8)}${T("Scadenze", "Deadlines")}${(n => n ? `<i class="bdg">${n}</i>` : "")(dueList().filter(a => dueDays(a) <= 0).length + promList().filter(p => promDays(p) <= 0).length)}</button></nav>
   </div>`;
   ({impostazioni:renderSettings, profilo:renderProfile, home:renderHome, ripianifica:() => renderActions(true), scadenze:renderDue, piano:renderPlan, obiettivi: projPage ? renderProjPage : renderGoals, azioni:renderActions, revisione:renderReview})[state.screen]();
   if (state.qadd) renderQuickAdd();
   if (projOn && !projPage) renderProjModal();
-  if (withDay || (KNB && !withDet)) renderDay();
+  if (withDay || (KNB && !withDet && !sola)) renderDay();
   if (withDet) { renderGoalSide(); placePeek(); }
   placeFab();
   state.peekIn = false;
@@ -8735,7 +8831,7 @@ const actRow = a => `<div class="act" draggable="true" data-a="${a.id}" title="$
    al campo apre la creazione completa col nome già scritto e l'obiettivo, il traguardo o la fase già scelti (azDettagli) */
 const aaIn = id => `<span class="aain"><input class="fi" id="${id}" placeholder="${T("Nuova azione", "New action")}" autocomplete="off"><button type="button" class="aago" data-aago="${id}" data-tip="${T("Apri i dettagli", "Open details")}" aria-label="${T("Apri i dettagli", "Open details")}">${ICO("ar", 15, 2)}</button></span>`;
 const aaDur = id => `<select class="fi dur" id="${id}" aria-label="${T("Durata", "Duration")}">${DURS.map(([v, l]) => `<option value="${v}" ${v===60?"selected":""}>${l}</option>`).join("")}</select>`;
-/* dove nasce un'azione scritta nella colonna «key»: obiettivo (va nel traguardo in corso, se c'è), progetto o «il resto» */
+/* dove nasce un'azione scritta nella colonna «key»: obiettivo (va nel traguardo in corso, se c'è) o «il resto» */
 const planLink = key => { if (key.startsWith("off")) return "off:" + (key.slice(4) || (state.filter === "L" || state.filter === "P" ? state.filter : "P"));
   if (!G(key)) return key; const cur = milestones.find(m => m.goal === key && !["raggiunto","abbandonato"].includes(m.stato) && !m.futuro); return cur ? cur.id : "g:" + key; };
 function azDettagli(inp){
@@ -8749,7 +8845,7 @@ function azDettagli(inp){
 const actList = (key, open) => { return `${open.map(actRow).join("")}${state.addTo === "plan:" + key
     ? `<div class="aadd"><span class="ring"></span>${aaIn("pat")}${aaDur("pad")}</div><div class="hint3">${T("Invio per aggiungerla · Esc per chiudere", "Enter to add it · Esc to close")}</div>`
     : `<button class="add" data-addplan="${key}"><span class="ring"></span>${T("Nuova azione", "New action")}</button>`}`; };
-/* 4 dicembre 2026: «Nuova azione» nel Piano scrive nella colonna in cui sta (obiettivo, progetto o senza obiettivo) */
+/* 4 dicembre 2026: «Nuova azione» nel Piano scrive nella colonna in cui sta (obiettivo o senza obiettivo) */
 function planAdd(key, t, dur){
   const a = {id: "a" + (++uid), t, dur, stato: "da_fare"};
   const l = planLink(key); if (l.startsWith("off:")) a.area = l.slice(4); else if (l.startsWith("g:")) a.goal = l.slice(2); else a.ms = l;
@@ -8792,17 +8888,19 @@ function bindPlanProp(){
 function planGroups(){
   const out = [];
   const byArea = arr => ["L", "P"].flatMap(ar => arr.filter(x => x.area === ar));
-  byArea(goals.filter(g => g.stato !== "abbandonato" && okArea(g.area))).forEach(g => {
+  // un obiettivo raggiunto resta qui solo se ha ancora azioni aperte, così non si perdono
+  byArea(goals.filter(g => okArea(g.area) && (vivoG(g) || g.stato === "raggiunto" && azAperte(a => goalOf(a) === g)))).forEach(g => {
     const [d,t,u] = goalProgress(g), mins = minsOf(a => goalOf(a) === g);
-    out.push({key:g.id, go:g.id, area:g.area, titolo:g.breve, meta:`${d}/${t} ${esc(u)} · ${ore(mins/60)}${T(" h in settimana", " h this week")}`, warn:!mins && g.stato !== "raggiunto", pct:t?d/t:0, n:t, f:d, sc:stCol(g.stato), open:actions.filter(a => goalOf(a) === g && OPEN.includes(a.stato))});
+    out.push({key:g.id, go:g.id, area:g.area, titolo:g.breve, meta:`${t ? `${d}/${t} ${esc(u)}` : T("ancora nessun traguardo", "no milestones yet")} · ${ore(mins/60)}${T(" h in settimana", " h this week")}`, warn:!mins && g.stato !== "raggiunto", pct:t?d/t:0, n:t, f:d, sc:stCol(g.stato), open:actions.filter(a => goalOf(a) === g && OPEN.includes(a.stato))});
   });
-  byArea(milestones.filter(m => !m.goal && okArea(m.area))).forEach(m => { const [d,t] = msProgress(m);
-    const mins = minsOf(a => a.ms === m.id);
-    out.push({key:m.id, go:m.id, area:m.area, titolo:m.breve, meta:`${m.cliente ? esc(C(m.cliente).nome) : T("Progetto", "Project")}${T(" · entro ", " · by ")}${showD(m.a)}`, warn:!mins && m.stato !== "raggiunto", pct:t?d/t:0, n:t, f:d, sc:stCol(m.stato), open:actions.filter(a => a.ms === m.id && OPEN.includes(a.stato))}); });
-  // le azioni senza obiettivo: "il resto" di ogni area, in fondo alla sua area
+  // i progetti non ci sono (Francesco, 21 dicembre 2026: «lì ci sono solo gli obiettivi della settimana»): le loro azioni si mettono in
+  // calendario dalla pagina del progetto e da Azioni e Promemoria; quelle saltate restano nella fascia «Da ripianificare» in cima al Piano
+  // le azioni senza obiettivo: "il resto" di ogni area, in fondo alla sua area. Senza azioni aperte non c'è (chiesto da Francesco il 21 dicembre 2026);
+  // resta solo finché ci stai scrivendo dentro una nuova azione
   const res = [];
   ["L", "P"].filter(okArea).forEach(ar => {
     const off = actions.filter(a => isOff(a) && areaOf(a) === ar && OPEN.includes(a.stato));
+    if (!off.length && state.addTo !== "plan:off:" + ar) return;
     const mins = blocks.reduce((t, b) => { const a = A(b.a); return a && isOff(a) && areaOf(a) === ar && a.stato !== "da_ripianificare" ? t + b.dur : t; }, 0);
     res.push({key:"off:" + ar, off:true, area:ar, titolo:`${AREA[ar]} · ${T("il resto", "the rest")}`, meta:`${ore(mins/60)}${T(" h in settimana", " h this week")}`, open:off});
   });
@@ -8826,7 +8924,7 @@ function renderPlan(){
     ? `<div class="board pfoto">${["L","P"].map(ar => { const gs = groups.filter(g => !g.off && g.area === ar); if (!gs.length) return "";
         return `<div class="pgrp"><div class="ph" style="${fotoBg(ar, "linear-gradient(180deg,rgba(14,14,18,.10),rgba(14,14,18,.35) 40%,rgba(14,14,18,.80))")}"></div><div class="pgl"><b>${AREA[ar]}</b><span class="cn">${gs.length}</span></div><div class="pgc">${gs.map(gr => `<section class="pc hov"><div class="pch">${head(gr)}</div><div class="pcb">${actList(gr.key, gr.open)}</div></section>`).join("")}</div></div>`; }).join("")}
         ${groups.filter(g => g.off).map(gr => `<div class="pgrp off"><div class="pgc"><section class="pc hov off"><div class="pch">${head(gr)}</div><div class="pcb">${actList(gr.key, gr.open)}</div></section></div></div>`).join("")}</div>`
-    : `<div class="board nocol">${groups.map(gr => `<section class="pc hov ${gr.off?"off":""}" data-ar="${gr.area}"><div class="pch">${head(gr)}</div><div class="pcb" data-col="${gr.key}">${planBody(gr)}</div>${gr.off ? "" : `<div class="pcico" title="${AREA[gr.area]}">${AICON(gr.area, 220)}</div>`}</section>`).join("")}</div>`;
+    : `<div class="board nocol">${groups.map(gr => `<section class="pc hov ${gr.off?"off":""}" data-ar="${gr.area}"><div class="pch">${head(gr)}</div><div class="pcb" data-col="${gr.key}">${planBody(gr)}</div><div class="pcico" title="${AREA[gr.area]}">${AICON(gr.area, 220)}</div></section>`).join("")}</div>`;
   $("#main").innerHTML = `
     <header class="top"><h1>${T("Questa settimana", "This week")}</h1>${hmeta(EN ? `${MS3[WEEK0.getMonth()]} ${DAYS[0][1]} – ${WEEK0.getMonth() !== addD(WEEK0, 6).getMonth() ? MS3[addD(WEEK0, 6).getMonth()] + " " : ""}${DAYS[6][1]}${annoD(addD(WEEK0, 6))}` : `${DAYS[0][1]}${WEEK0.getMonth() !== addD(WEEK0, 6).getMonth() ? " " + MS3[WEEK0.getMonth()] : ""} – ${DAYS[6][1]} ${MS3[addD(WEEK0, 6).getMonth()]}${annoD(addD(WEEK0, 6))}`, SEASON.settimana ? T(`Settimana ${SEASON.settimana} di ${SN}`, `Week ${SEASON.settimana} of ${SN}`) : T(`${esc(SEASON.nome)} dal ${showD(SEASON.da)}`, `${esc(SEASON.nome)} from ${showD(SEASON.da)}`))}<span class="sp"></span>
       <span class="hrs desk"><b>${ore(tg/60)} h</b> ${T("obiettivi", "goals")} · <b>${ore(tr/60)} h</b> ${T("altro", "other")}</span>${phoneMQ.matches ? ordBtn("piano") : ""}${pills()}${state.right ? "" : dayBtn()}</header>
@@ -9070,39 +9168,50 @@ function renderGoals(){
   const isOn = id => state.gsel === id && state.gopen ? "on" : "";
   const card = g => { const [d,t,u] = goalProgress(g);
     if (g.stato === "abbandonato") return `<button class="gc ab ${isOn(g.id)}" data-g="${g.id}" style="--a:${areaColor(g.area)}"><span class="gt">${esc(g.titolo)}</span><span class="gm">${esc(g.motivo)}</span></button>`;
+    if (daSetup(g)) return `<button class="gc ${isOn(g.id)}" data-g="${g.id}" data-ar="${g.area}" style="--a:${areaColor(g.area)};--gp:0%"><span class="gkick">${AREA[g.area]}</span><span class="gt">${esc(g.titolo)}</span><span class="gm">${g.misura || t ? T("Mancano le azioni", "Needs actions") : T("Mancano i traguardi e le azioni", "Needs milestones and actions")}</span></button>`;
     const cur = milestones.find(m => m.goal === g.id && !["raggiunto","abbandonato"].includes(m.stato) && !m.futuro), mins = minsOf(a => goalOf(a) === g);
     const ms = milestones.filter(m => m.goal === g.id), ci = cur ? ms.indexOf(cur) : -1, prop = [];   // proposta tolta dai riquadri (1 dic 2026)
     const sc = stCol(g.stato);
     const head = g.misura ? `<span class="gbig"><b>${d}</b><span>${T("di", "of")} ${t} ${esc(u)}</span>${stWord(g.stato)}</span>${segs(t, d, -1, sc)}`
-      : `<span class="gkick">${T("Traguardo", "Milestone")} ${Math.max(1, ci + 1)} ${T("di", "of")} ${ms.length} ${stWord(g.stato)}</span><span class="gcur">${cur ? esc(cur.titolo) : T("Tutti raggiunti", "All reached")}</span>${segs(ms.length, d, ci, sc)}`;
+      : !ms.length ? `<span class="gkick">${T("Ancora nessun traguardo", "No milestones yet")} ${stWord(g.stato)}</span>`
+      : `<span class="gkick">${T("Traguardo", "Milestone")} ${cur ? ci + 1 : ms.length} ${T("di", "of")} ${ms.length} ${stWord(g.stato)}</span><span class="gcur">${cur ? esc(cur.titolo) : msTutti(g) ? T("Tutti raggiunti", "All reached") : T("Nessun traguardo in corso", "No milestone in progress")}</span>${segs(ms.length, d, ci, sc)}`;
     return `<button class="gc ${isOn(g.id)} ${g.stato==="raggiunto"?"ok":""}" data-g="${g.id}" data-ar="${g.area}" data-st="${g.stato}" style="--a:${areaColor(g.area)};--gp:${Math.round(d / Math.max(1, t) * 100)}%">
       ${head}
-      <span class="gt ${g.misura ? "" : "sm"}">${esc(g.titolo)}</span>
-      <span class="gm">${g.misura && cur ? `${T("Traguardo", "Milestone")}: <b>${esc(cur.titolo)}</b> · ${T("entro", "by")} ${showD(cur.a)}<br>` : ""}${mins ? `${ore(mins/60)} ${T("h nel calendario questa settimana", "h on the calendar this week")}` : prop.length ? "" : T("Nessun blocco questa settimana", "No blocks this week")}</span>
+      <span class="gt ${g.misura || !ms.length ? "" : "sm"}">${esc(g.titolo)}</span>
+      <span class="gm">${g.proposto === "raggiunto" ? T("Finito: aprilo e conferma", "Finished: open it to confirm") : `${g.misura && cur ? `${T("Traguardo", "Milestone")}: <b>${esc(cur.titolo)}</b> · ${T("entro", "by")} ${showD(cur.a)}<br>` : ""}${mins ? `${ore(mins/60)} ${T("h nel calendario questa settimana", "h on the calendar this week")}` : prop.length ? "" : T("Nessun blocco questa settimana", "No blocks this week")}`}</span>
       ${prop.length ? propRow(g.id, prop) : ""}</button>`; };
   const msCard = m => { const [d,t,u] = msProgress(m), mins = minsOf(a => a.ms === m.id), cl = m.cliente && C(m.cliente);
     const days = daysTo(m.a), fasi = m.fasi || [], fi = fasi.findIndex(f => f.stato !== "raggiunto"), prop = [];   // proposta tolta dai riquadri (1 dic 2026)
     const gp = fasi.length ? fasi.filter(f => f.stato === "raggiunto").length / fasi.length : d / Math.max(1, t);
     return `<button class="gc ${isOn(m.id)} ${m.stato==="raggiunto"?"ok":""}" data-g="${m.id}" data-ar="${m.area}" data-st="${m.stato}" style="--a:${areaColor(m.area)};--gp:${Math.round(gp * 100)}%">
-      <span class="gtop pj">${stCol(m.stato) ? `<i class="pst" style="--sc:${stCol(m.stato)}">${STATI_OB[m.stato].toLowerCase()}</i>` : `<i></i>`}${cl ? `<span class="cl" data-cl="${cl.id}">${esc(cl.nome)}</span>` : m.journey && J(m.journey) ? `<span class="cl" data-cl="${m.journey}" title="Journey">${esc(J(m.journey).nome)}</span>` : ""}</span>
+      <span class="gtop pj">${stCol(m.stato) ? `<i class="pst" style="--sc:${stCol(m.stato)}">${STATI_OB[m.stato].toLowerCase()}</i>` : `<i></i>`}${cl ? `<span class="cl" data-cl="${cl.id}">${esc(cl.nome)}</span>` : m.journey && J(m.journey) ? `<span class="cl" data-cl="${m.journey}" title="${T("Grande Rotta", "Journey")}">${esc(J(m.journey).nome)}</span>` : ""}</span>
       <span class="gbig"><b>${days}</b><span>${EN ? `${days === 1 ? "day" : "days"} until due` : `${days === 1 ? "giorno" : "giorni"} alla consegna`}</span></span>
       ${fasi.length ? segs(fasi.length, fasi.filter(f => f.stato === "raggiunto").length, fi, stCol(m.stato)) : segs(t, d, -1, stCol(m.stato))}
       <span class="gt">${esc(m.titolo)}</span>
       <span class="gm">${fasi.length && fi >= 0 ? `${T("Fase", "Phase")} ${fi+1} ${T("di", "of")} ${fasi.length}: <b>${esc(fasi[fi].t)}</b> · ` : `${d}/${t} ${esc(u)} · `}${mins ? `${ore(mins/60)} ${T("h questa settimana", "h this week")}` : T("nessun blocco", "no blocks")}</span>
       ${prop.length ? propRow(m.id, prop) : ""}</button>`; };
-  const active = vis.filter(g => g.stato !== "abbandonato"), sola = milestones.filter(m => !m.goal && okArea(m.area)), ab = vis.filter(g => g.stato === "abbandonato");
+  const vivi = vis.filter(vivoG), setup = vivi.filter(daSetup), active = vivi.filter(g => !setup.includes(g)), sola = milestones.filter(m => !m.goal && okArea(m.area) && !chiusoP(m)), ab = vis.filter(g => g.stato === "abbandonato");
   const tab = state.gtab, inArea = ar => sola.filter(m => m.area === ar);
-  const projBody = ["L","P"].filter(okArea).map(ar => inArea(ar).length ? rowWrap(ar, inArea(ar).length, inArea(ar).length === 1 ? T("progetto", "project") : T("progetti", "projects"), inArea(ar).map(msCard).join("")) : "").join("");
+  // le Grandi Rotte di ogni area sotto i suoi progetti, anche quelle ancora vuote: da qui si aprono (21 dicembre 2026)
+  const rotta = j => { const o = goals.filter(g => g.journey === j.id && vivoG(g)).length, p = milestones.filter(m => m.journey === j.id && !chiusoP(m)).length;
+    const n = [o && `${o} ${o === 1 ? T("obiettivo", "goal") : T("obiettivi", "goals")}`, p && `${p} ${p === 1 ? T("progetto", "project") : T("progetti", "projects")}`].filter(Boolean).join(" · ") || T("ancora vuota", "still empty");
+    return `<button class="grotta ${isOn(j.id)}" data-g="${j.id}">${ICO(j.ico || "compass", 18, 1.8)}<b>${esc(j.nome)}</b><small>${n}</small></button>`; };
+  const rotteRiga = ar => { const l = rotteDi(ar); return l.length ? `<div class="grotte"><div class="sect">${T("Grandi Rotte", "Journeys")}</div>${l.map(rotta).join("")}</div>` : ""; };
+  const projBody = ["L","P"].filter(okArea).map(ar => { const n = inArea(ar).length, k = rotteDi(ar).length; if (!n && !k) return "";
+    return rowWrap(ar, n || k, n ? n === 1 ? T("progetto", "project") : T("progetti", "projects") : k === 1 ? T("Grande Rotta", "journey") : T("Grandi Rotte", "journeys"), inArea(ar).map(msCard).join("") + rotteRiga(ar)); }).join("");
   $("#main").innerHTML = `
-    <header class="top"><h1>${tab === "progetti" ? T("Progetti", "Projects") : T("Obiettivi", "Goals")}</h1>${tab === "progetti" ? hmeta(`${sola.length} ${T("in corso", "in progress")}`, `${clients.length} ${clients.length === 1 ? T("cliente", "client") : T("clienti", "clients")}`) : hmeta(`${active.filter(g => g.stato !== "raggiunto").length} ${T("in corso", "in progress")}`, `${ore(minsOf(a => { const g = goalOf(a); return !!g && okArea(g.area); }) / 60)} ${T("h in calendario questa settimana", "h on the calendar this week")}`)}
-      <span class="sp"></span>${pills()}</header>
+    <header class="top"><h1>${tab === "progetti" ? T("Progetti e Rotte", "Projects & Journeys") : T("Obiettivi", "Goals")}</h1>${tab === "progetti" ? hmeta(`${sola.length} ${T("in corso", "in progress")}`, `${clients.length} ${clients.length === 1 ? T("cliente", "client") : T("clienti", "clients")}`) : hmeta(`${active.length} ${T("in corso", "in progress")}`, `${ore(minsOf(a => { const g = goalOf(a); return !!g && okArea(g.area); }) / 60)} ${T("h in calendario questa settimana", "h on the calendar this week")}`)}
+      <span class="sp"></span>${archBtn(tab === "progetti" ? "progetto" : "obiettivo")}${pills()}</header>
     <div class="scroll"><div class="gwrap">
       ${tab === "obiettivi" ? `
       <div class="season"><b>${esc(SEASON.nome)}</b><span>${showD(SEASON.da)} → ${showD(SEASON.a)}</span><span class="weeks">${Array.from({length:SN},(_,i)=>`<span class="${i<SEASON.settimana-1?"past":i===SEASON.settimana-1?"cur":""}"></span>`).join("")}</span><span>${SEASON.settimana ? (SN - SEASON.settimana === 1 ? T("manca 1 settimana", "1 week left") : T(`mancano ${SN - SEASON.settimana} settimane`, `${SN - SEASON.settimana} weeks left`)) : TD < S0 ? T(`comincia il ${showD(SEASON.da)}`, `starts ${showD(SEASON.da)}`) : T("finita", "ended")}</span></div>
+      ${setup.length ? `<div class="gh2">${T("Da setuppare", "To set up")}<span>${setup.length}</span></div><div class="gcards gsetup">${setup.map(card).join("")}</div>` : ""}
       ${["L","P"].filter(okArea).map(ar => { const gs = active.filter(g => g.area === ar); return gs.length ? rowWrap(ar, gs.length, gs.length === 1 ? T("obiettivo", "goal") : T("obiettivi", "goals"), gs.map(card).join("")) : ""; }).join("")}
+      ${vivi.length ? "" : invito("obiettivo", T("Nuovo obiettivo", "New goal"), goals.some(vivoG) ? T("Nessun obiettivo in quest'area.", "No goals in this area.") : goals.some(g => g.stato === "raggiunto") ? T("Nessun obiettivo in corso.", "No goals in progress.") : T("Nessun obiettivo ancora.", "No goals yet."))}
       ${ab.length ? `<div class="gh2">${T("Lasciati andare", "Let go")}</div><div class="gcards">${ab.map(card).join("")}</div>` : ""}`
-      : (projBody ? consegne(sola) + projBody : `<p class="why" style="margin-top:12px">${T("Nessun progetto in quest'area.", "No projects in this area.")}</p>`)}
+      : consegne(sola) + projBody + (sola.length ? "" : invito("progetto", T("Nuovo progetto", "New project"), milestones.some(m => !m.goal && !chiusoP(m)) ? T("Nessun progetto in quest'area.", "No projects in this area.") : milestones.some(m => !m.goal) ? T("Nessun progetto in corso.", "No projects in progress.") : T("Nessun progetto ancora.", "No projects yet.")))}
     </div></div>`;
+  bindProm();
   $$("[data-gt]").forEach(b => b.onclick = () => guardForm(() => { state.gtab = b.dataset.gt; state.gopen = false; render(); }));
   $$("#main [data-pick]").forEach(el => el.onclick = e => { e.stopPropagation(); const k = el.dataset.pick;
     if (MENU.key === "pick:" + k) return menuClose();
@@ -9197,17 +9306,29 @@ function renderNewGoal(){
     toast(T("Obiettivo creato · ora aggiungi le prime azioni", "Goal created · now add the first actions"));
   };
 }
+/* 21 dicembre 2026 (chiesto da Francesco): un obiettivo può stare dentro un progetto della sua area (g.progetto) o dentro una
+   Grande Rotta della sua area (g.journey); uno solo dei due, o niente. Nel foglio la scelta è "p:id" o "j:id" */
+const dentroDi = area => ({p: milestones.filter(m => isProj(m.id) && m.area === area && !["raggiunto","abbandonato"].includes(m.stato)), j: rotteDi(area)});
+const dentroOk = (v, area) => { const d = dentroDi(area), id = String(v || "").slice(2); return !!id && d[v[0]]?.some(x => x.id === id); };
+const dentroNome = g => g.progetto && isProj(g.progetto) ? [g.progetto, M(g.progetto).breve || M(g.progetto).titolo] : g.journey && J(g.journey) ? [g.journey, J(g.journey).nome] : null;
+/* le voci della scelta, nel "+" e nel dettaglio di un obiettivo che c'è già: lì resta in elenco anche il suo progetto se è finito */
+function dentroVoci(area, v){
+  const d = dentroDi(area), ora = v[0] === "p" && isProj(v.slice(2)) ? M(v.slice(2)) : null, ps = ora && !d.p.includes(ora) ? [...d.p, ora] : d.p;
+  const op = (k, x, l) => `<option value="${k}:${esc(x.id)}" ${v === k + ":" + x.id ? "selected" : ""}>${l}</option>`;
+  return `<option value="">${T("Nessun progetto o Grande Rotta", "No project or journey")}</option>${ps.length ? `<optgroup label="${T("Progetti", "Projects")}">${ps.map(m => op("p", m, esc(m.breve || m.titolo))).join("")}</optgroup>` : ""}${d.j.length ? `<optgroup label="${T("Grandi Rotte", "Journeys")}">${d.j.map(j => op("j", j, esc(j.nome))).join("")}</optgroup>` : ""}`;
+}
 /* crea l'obiettivo dal modulo completo o dal foglio del "+" (3 dicembre 2026) */
 function createGoal(n){
     const id = "g" + (++uid), titolo = n.titolo.trim();
     const num = parseInt(n.num, 10);
     goals.push({id, area:n.area, titolo, breve: titolo.length > 28 ? titolo.slice(0, 26) + "…" : titolo,
       misura: n.mis === "numero" && num > 0 ? {fatto:0, totale:num, unita:n.unita.trim() || "fatti"} : null,
-      perche:n.perche.trim(), cal:n.cal, stato:"in_linea", proposto:"in_linea", ore:[null, null, null, null]});
+      perche:n.perche.trim(), cal:n.cal, stato:"in_linea", proposto:"in_linea", ore:[null, null, null, null],
+      ...(dentroOk(n.dentro, n.area) ? {[n.dentro[0] === "p" ? "progetto" : "journey"]: n.dentro.slice(2)} : {})});
     n.ms.filter(m => m.t.trim()).forEach((m, i, list) => milestones.push({id:`${id}m${i}`, goal:id, titolo:m.t.trim(), da: i ? (fmtD(list[i-1].a) || ddMon(TD)) : ddMon(TD), a: fmtD(m.a) || SEASON.a, stato:"in_linea", futuro: i > 0}));
     return id;
 }
-const newProjDefaults = (cl) => { const area = cl || state.filter !== "P" ? "L" : "P"; return {area, titolo:"", cliente: cl || "", nuovoCl:"", refCl:"", journey:"", cons:"", cal:CALS[area][0], az:[{t:"", dur:60}]}; };
+const newProjDefaults = (cl, jo) => { const area = jo ? areaJ(J(jo)) : cl || state.filter !== "P" ? "L" : "P"; return {area, titolo:"", cliente: cl || "", nuovoCl:"", refCl:"", journey: jo || "", cons:"", cal:CALS[area][0], az:[{t:"", dur:60}]}; };
 function renderNewProj(){
   const n = state.newProj;
   const seg = (key, opts) => `<div class="tabs seg">${opts.map(([k, l]) => `<button data-pk="${key}" data-pv="${k}" class="${n[key]===k?"on":""}">${l}</button>`).join("")}</div>`;
@@ -9222,11 +9343,12 @@ function renderNewProj(){
     <div class="row"><span class="lab">${T("Area", "Area")}</span>${seg("area", [["L", `${adot("L")}${AREA.L}`], ["P", `${adot("P")}${AREA.P}`]])}</div>
     ${n.area === "L" ? `<div class="row"><span class="lab">${T("Cliente", "Client")}</span><select class="fi" id="pc"><option value="">${T("Nessun cliente", "No client")}</option>${clients.map(c => `<option value="${esc(c.id)}" ${n.cliente===c.id?"selected":""}>${esc(c.nome)}</option>`).join("")}<option value="__new" ${n.cliente==="__new"?"selected":""}>${T("Nuovo cliente…", "New client…")}</option></select></div>
       ${n.cliente === "__new" ? `<div class="row"><span class="lab"></span><input class="fi" id="pcn" placeholder="${T("Nome del cliente", "Client name")}" value="${esc(n.nuovoCl)}"><input class="fi" id="pcr" placeholder="${T("Referente (facoltativo)", "Contact person (optional)")}" value="${esc(n.refCl)}"></div>` : ""}`
-      : `<div class="row"><span class="lab">Journey</span><select class="fi" id="pj"><option value="">${T("Nessun journey", "No journey")}</option>${journeys.map(j => `<option value="${j.id}" ${n.journey===j.id?"selected":""}>${esc(j.nome)}</option>`).join("")}</select></div>`}
+      : ""}
+    <div class="row"><span class="lab">${T("Grande Rotta", "Journey")}</span><select class="fi" id="pj"><option value="">${T("Nessuna Grande Rotta", "No journey")}</option>${rotteDi(n.area).map(j => `<option value="${esc(j.id)}" ${n.journey===j.id?"selected":""}>${esc(j.nome)}</option>`).join("")}</select></div>
     <div class="row"><span class="lab">${T("Consegna", "Due date")}</span><input class="fi dt" type="date" id="pd" min="${iso(TD)}" value="${esc(n.cons)}"></div>
     <div class="row"><span class="lab">${T("Blocchi in", "Blocks in")}</span><select class="fi" id="pcal">${CALS[n.area].map(c => `<option ${c===n.cal?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
     <div class="sect" style="margin-top:24px">${T("Prime azioni", "First actions")}</div>
-    <p class="hint2" style="margin-top:-4px">${T("Le prime cose da fare, con quanto tempo pensi che serva. Poi le trascini nel calendario dal Piano.", "The first things to do, with how long you think each one takes. Then drag them onto the calendar from the Plan.")}</p>
+    <p class="hint2" style="margin-top:-4px">${T("Le prime cose da fare, con quanto tempo pensi che serva. Poi le trascini nel calendario dalla pagina del progetto.", "The first things to do, with how long you think each one takes. Then drag them onto the calendar from the project page.")}</p>
     <div>${n.az.map((a, i) => `<div class="msr"><span class="ring" style="position:absolute;left:0;top:50%;margin-top:-6.5px"></span><input class="fi" data-at="${i}" placeholder="${T("Azione", "Action")} ${i+1}" value="${esc(a.t)}"><select class="fi dur" data-ad="${i}">${DURS.map(([v, l]) => `<option value="${v}" ${v===a.dur?"selected":""}>${l}</option>`).join("")}</select>${n.az.length > 1 ? `<button class="ibtn" data-ax="${i}" title="${T("Togli", "Remove")}">${I.x}</button>` : ""}</div>`).join("")}</div>
     <div class="msr gh"><span class="ring" style="position:absolute;left:0;top:50%;margin-top:-6.5px"></span><button class="gbtn" id="padd">${T("Un'altra azione", "Another action")}</button></div>
   </div>
@@ -9235,15 +9357,15 @@ function renderNewProj(){
   $("#pt").oninput = e => { n.titolo = e.target.value; upd(); };
   $("#pd").onchange = e => { n.cons = e.target.value; upd(); };
   $("#pcal").onchange = e => { n.cal = e.target.value; };
-  const pj = $("#pj"); if (pj) pj.onchange = e => { n.journey = e.target.value; };
-  const pc = $("#pc"); if (pc) pc.onchange = e => { n.cliente = e.target.value; render(); if (n.cliente === "__new") $("#pcn")?.focus(); };
+  const pj = $("#pj"); if (pj) pj.onchange = e => { n.journey = e.target.value; if (n.journey && n.cliente) { n.cliente = ""; render(); $("#pj")?.focus(); } };   // un progetto è di un cliente o di una Grande Rotta, non di tutti e due
+  const pc = $("#pc"); if (pc) pc.onchange = e => { n.cliente = e.target.value; if (n.cliente) n.journey = ""; render(); if (n.cliente === "__new") $("#pcn")?.focus(); };
   const pcn = $("#pcn"); if (pcn) pcn.oninput = e => { n.nuovoCl = e.target.value; upd(); };
   const pcr = $("#pcr"); if (pcr) pcr.oninput = e => { n.refCl = e.target.value; };
   $$("[data-at]").forEach(el => el.oninput = () => { n.az[+el.dataset.at].t = el.value; });
   $$("[data-at]").forEach(el => el.onkeydown = e => { if (e.key === "Enter" && el.value.trim()) { n.az.push({t:"", dur:60}); render(); const ins = $$("[data-at]"); ins[ins.length-1].focus(); } });
   $$("[data-ad]").forEach(el => el.onchange = () => { n.az[+el.dataset.ad].dur = +el.value; });
   $$("[data-ax]").forEach(b => b.onclick = () => { n.az.splice(+b.dataset.ax, 1); render(); });
-  $$("[data-pk]").forEach(b => b.onclick = () => { n[b.dataset.pk] = b.dataset.pv; if (b.dataset.pk === "area") { n.cal = CALS[n.area][0]; if (n.area === "P") n.cliente = ""; } render(); });
+  $$("[data-pk]").forEach(b => b.onclick = () => { n[b.dataset.pk] = b.dataset.pv; if (b.dataset.pk === "area") { n.cal = CALS[n.area][0]; if (n.area === "P") n.cliente = ""; if (n.journey && areaJ(J(n.journey)) !== n.area) n.journey = ""; } render(); });
   $("#padd").onclick = () => { n.az.push({t:"", dur:60}); render(); const ins = $$("[data-at]"); ins[ins.length-1].focus(); };
   const cancel = () => guardForm(closePanel);
   $("#gx").onclick = cancel; $("#bk").onclick = cancel; $("#pcancel").onclick = cancel;
@@ -9251,7 +9373,7 @@ function renderNewProj(){
     if (!okNow()) return;
     const id = createProj(n);
     state.newProj = null; state.gopen = false; state.gsel = null; state.gtab = "progetti"; state.projOpen = id;
-    toast(T("Progetto creato · le azioni sono già nel Piano", "Project created · the actions are already in the Plan"));
+    toast(T("Progetto creato · le azioni sono nella sua pagina", "Project created · its actions are on its page"));
   };
 }
 /* crea il progetto dal modulo completo o dal foglio del "+"; dal foglio la consegna arriva già come "d mmm" (consLbl) */
@@ -9259,7 +9381,7 @@ function createProj(n){
     let cl = n.area === "L" ? n.cliente : "";
     if (cl === "__new") { cl = "c" + (++uid); clients.push({id:cl, nome:n.nuovoCl.trim(), referente:n.refCl.trim() || "—", oreMese:0}); }
     const id = "p" + (++uid), titolo = n.titolo.trim();
-    milestones.push({id, goal:null, area:n.area, cliente: cl || undefined, journey: n.area === "P" && n.journey ? n.journey : undefined, titolo, breve: titolo.length > 28 ? titolo.slice(0, 26) + "…" : titolo, da: ddMon(TD), a:n.consLbl || fmtD(n.cons), stato:"in_linea", cal:n.cal});
+    milestones.push({id, goal:null, area:n.area, cliente: cl || undefined, journey: !cl && n.journey && J(n.journey) && areaJ(J(n.journey)) === n.area ? n.journey : undefined, titolo, breve: titolo.length > 28 ? titolo.slice(0, 26) + "…" : titolo, da: ddMon(TD), a:n.consLbl || fmtD(n.cons), stato:"in_linea", cal:n.cal});
     n.az.filter(a => a.t.trim()).forEach(a => actions.push({id:"a" + (++uid), t:a.t.trim(), ms:id, dur:a.dur, stato:"da_fare"}));
     return id;
 }
@@ -9271,14 +9393,21 @@ function renderGoalSide(){
     $("#day").innerHTML = `<div class="shd"><button class="ibtn" id="gx" title="${T("Chiudi", "Close")}">${I.x}</button></div>
       <div class="gdet">${G(id) ? goalDetail(G(id)) : M(id) ? msDetail(M(id)) : J(id) ? journeyDetail(J(id)) : clientDetail(C(id))}</div>`;
     $$("#day [data-g], #day [data-cl]").forEach(b => b.onclick = () => { const id = b.dataset.g || b.dataset.cl;
-      if (isProj(id)) { state.gopen = false; state.projOpen = id; state.screen = "obiettivi"; render(); return; }
+      if (isProj(id)) { state.gopen = false; state.projOpen = id; state.screen = "obiettivi"; state.gtab = "progetti"; render(); return; }
       state.gsel = id; state.addTo = null; state.msSel = null; render(); });
     $("#gx").onclick = closePanel; const bk = $("#bk"); if (bk) bk.onclick = closePanel;
-    $$("[data-conf]").forEach(b => b.onclick = () => { const g = G(b.dataset.conf); g.stato = g.proposto; render(); });
+    const gde = $("#gdentro"); if (gde) gde.onchange = () => { const g = G(id), v = gde.value; if (!g) return;
+      g.progetto = v[0] === "p" ? v.slice(2) : undefined; g.journey = v[0] === "j" ? v.slice(2) : undefined;
+      K.suono.scelta(1, 1.3); render(); $("#gdentro")?.focus(); };
+    $$("[data-conf]").forEach(b => b.onclick = () => { const g = G(b.dataset.conf); statoA(g, g.proposto);
+      if (g.stato === "raggiunto") { K.suono.premi(); toast(T("Obiettivo raggiunto · è nell'Archivio", "Goal reached · it's in the Archive")); } render(); });
+    $$("#day [data-gundo]").forEach(b => b.onclick = () => rimetti(b.dataset.gundo));
     $$("#day [data-ms]").forEach(b => b.onclick = () => { state.msSel = b.dataset.ms; state.addTo = null; render(); });
     $$("#day [data-tl]").forEach(b => b.onclick = () => { state.tl = b.dataset.tl; render(); });
     $$("#day [data-tls]").forEach(b => b.onclick = () => { state.tls = b.dataset.tls; render(); });
     $$("#day [data-newpcl]").forEach(b => b.onclick = () => { state.newProj = newProjDefaults(b.dataset.newpcl); state.gtab = "progetti"; state.gsel = "__newp"; render(); $("#pt")?.focus(); });
+    $$("#day [data-newpj]").forEach(b => b.onclick = () => { state.newProj = newProjDefaults("", b.dataset.newpj); state.gtab = "progetti"; state.gsel = "__newp"; render(); $("#pt")?.focus(); });
+    $$("#day [data-newgj]").forEach(b => b.onclick = () => { const j = J(b.dataset.newgj); if (!j) return; openQuick("obiettivo", {area: areaJ(j), dentro: "j:" + j.id}); });
     $$("#day [data-addto]").forEach(b => b.onclick = () => { state.addTo = b.dataset.addto; render(); $("#aat")?.focus(); });
     $$("#day [data-mis]").forEach(b => b.onclick = () => { const g = G(id); if (!g || !g.misura) return;
       g.misura = {...g.misura, fatto: Math.max(0, g.misura.fatto + +b.dataset.mis)};
@@ -9325,7 +9454,7 @@ const closeProj = () => vt(-1, "x", () => { state.projOpen = null; state.addTo =
 const actLine = a => { const b = blockOf(a);
   const meta = a.stato === "fatta" ? T("fatta", "done") : a.stato === "da_ripianificare" ? T("da ripianificare", "to reschedule") : b ? whenOf(b) : a.stato === "in_attesa" ? T("in attesa", "waiting") : dur(a.dur);
   const col = a.stato === "da_ripianificare" ? "var(--warn)" : a.stato === "pianificata" ? "var(--cal)" : a.stato === "in_attesa" ? "var(--wait)" : "";
-  return `<div class="act" ${OPEN.includes(a.stato)||a.stato==="da_ripianificare"?'draggable="true"':""} data-a="${a.id}" title="${esc(mdRiga(a.nota))}"><span class="ring ${ringCls(a)}"></span><span class="t" ${a.stato==="fatta"?'style="color:var(--faint);text-decoration:line-through"':""}>${esc(a.t)}</span><span class="d" ${col?`style="color:${col}"`:""}>${meta}</span></div>`; };
+  return `<div class="act" ${OPEN.includes(a.stato)||a.stato==="da_ripianificare"?'draggable="true"':""} data-a="${a.id}" title="${esc(mdRiga(a.nota))}"><span class="ring ${ringCls(a)}"></span><span class="t" ${a.stato==="fatta"?'style="color:var(--faint);text-decoration:line-through"':""}>${esc(a.t)}</span><span class="d" ${col?`style="color:${col}"`:""}>${meta}</span>${phoneMQ.matches && (OPEN.includes(a.stato) || a.stato === "da_ripianificare") ? `<button class="plus" data-plus="${a.id}">${I.calIn}${state.day===TODAY?T("oggi", "today"):EN ? DAYS[state.day][0] : DAYS[state.day][0].toLowerCase()}</button>` : ""}</div>`; };   // sul telefono «oggi», come nel Piano: qui non si trascina (21 dicembre 2026)
 function projDash(m, page){
   const cl = m.cliente && C(m.cliente), as = actions.filter(a => a.ms === m.id && a.stato !== "scartata");
   const done = as.filter(a => a.stato === "fatta").length;
@@ -9354,7 +9483,7 @@ function projDash(m, page){
       ${state.addTo === key ? `<div class="aadd"><span class="ring"></span>${aaIn("aat")}${aaDur("aad")}<button class="repb ${state.repDraftNew && state.repDraftNew.unit ? "on" : ""}" data-repnew>↻ ${repShort(state.repDraftNew)}</button></div>${state.repFor === "new" ? repPop(state.repDraftNew = state.repDraftNew || repNew(), null) : ""}<div class="hint3" style="padding-left:8px">${T("Invio per aggiungere · Esc per chiudere", "Enter to add · Esc to close")}</div>`
         : `<button class="add" style="opacity:1" data-addto="${key}"><span class="ring"></span>${T("Nuova azione", "New action")}</button>`}</section>`; }).join("");
   return `<div class="pd" style="--a:${areaColor(m.area)}">
-    <div class="crumb"><button class="bk" data-pclose>‹ ${T("Progetti", "Projects")}</button><span class="sp"></span>${page ? state.projDay ? "" : `<button class="ibtn desk ${state.projDay?"on":""}" id="trp" title="${T("La giornata, per trascinare le azioni nel calendario", "The day, to drag actions into the calendar")}">${PANEL(false, state.projDay)}</button>` : `<button class="ibtn" data-pclose title="${T("Chiudi", "Close")}">${I.x}</button>`}</div>
+    <div class="crumb"><button class="bk" data-pclose>‹ ${T("Progetti e Rotte", "Projects & Journeys")}</button><span class="sp"></span>${page ? state.projDay ? "" : `<button class="ibtn desk ${state.projDay?"on":""}" id="trp" title="${T("La giornata, per trascinare le azioni nel calendario", "The day, to drag actions into the calendar")}">${PANEL(false, state.projDay)}</button>` : `<button class="ibtn" data-pclose title="${T("Chiudi", "Close")}">${I.x}</button>`}</div>
     <div class="pdh"><div class="pdt"><h2>${esc(m.titolo)}</h2>${stPill(m.stato) || `<span class="st in_linea"><i></i>${T("In linea", "On track")}</span>`}</div>
       <div class="pdm">${cl ? `<button class="cl" data-cl="${cl.id}">${esc(cl.nome)}</button> ·` : `${AREA[m.area]} ·`} ${T("dal", "from")} ${showD(m.da)} · ${T("consegna", "due")} <b>${showD(m.a)}</b>${m.cal ? ` · ${T("blocchi in", "blocks in")} <b>${esc(m.cal)}</b>` : ""}</div></div>
     <div class="kpis"><div><b>${done}/${as.length}</b><span>${T("azioni fatte", "actions done")}</span></div><div><b>${ore(doneH)} h</b><span>${T("fatte finora", "done so far")}</span></div><div><b>${ore(weekH)} h</b><span>${T("nel calendario questa settimana", "in the calendar this week")}</span></div><div class="${days != null && days <= 14 ? "warnk" : ""}"><b>${days == null ? "—" : days + T(days === 1 ? " giorno" : " giorni", days === 1 ? " day" : " days")}</b><span>${T("alla consegna", "until due")}</span></div></div>
@@ -9362,6 +9491,7 @@ function projDash(m, page){
       <section class="pcard"><div class="sect">Roadmap</div>${road}</section>
       <section class="pcard pside">${cl ? `<div class="ph">${T("Cliente", "Client")}</div><div class="cn">${esc(cl.nome)}</div><div class="cr">${T("Referente", "Contact")}: ${esc(cl.referente)}</div><button class="cl" data-cl="${cl.id}">${T("Apri il cliente", "Open client")}</button><hr>` : ""}<div class="ph">${T("Note", "Notes")}</div><textarea id="pnote" placeholder="${T("Accordi, materiali, cose da ricordare", "Agreements, materials, things to remember")}">${esc(m.note || "")}</textarea></section>
     </div>
+    ${(gs => gs.length ? `<div class="sect" style="margin:22px 0 10px">${T("Obiettivi", "Goals")}</div>${gs.map(g => goalRiga(g, "data-go")).join("")}` : "")(goals.filter(g => g.progetto === m.id && g.stato !== "abbandonato"))}
     <div class="sect" style="margin:22px 0 10px">${hasF ? T("Azioni per fase", "Actions by phase") : T("Azioni", "Actions")}</div>
     <div class="fcols">${cols}${state.newFase === m.id
       ? `<section class="fcol fnew"><input class="fi" id="fnt" placeholder="${hasF ? T("La fase, in breve", "The phase, in short") : T("La prima fase (prende le azioni che ci sono)", "The first phase (takes the existing actions)")}" autocomplete="off"><label>${T("fino al", "until")} <input class="fi" type="date" id="fna" value="${iso(end || addD(TD, 28))}"></label><div class="mnb"><button class="btn ann" data-fnx>${T("Annulla", "Cancel")}</button><button class="btn main" data-fnok>${T("Aggiungi", "Add")}</button></div></section>`
@@ -9441,13 +9571,15 @@ function goalDetail(g){
   const curId = ms.find(m => !["raggiunto","abbandonato"].includes(m.stato) && !m.futuro)?.id;
   const selId = state.msSel && ms.some(m => m.id === state.msSel) ? state.msSel : (curId || ms[0]?.id);
   return `<button class="back" id="bk">‹ ${T("Obiettivi", "Goals")}</button>
-    <div class="gk">${adot(g.area)}${AREA[g.area]} · ${esc(SEASON.nome)}<span style="margin-left:auto">${st(g.stato, STATI_OB)}</span></div>
+    <div class="gk">${adot(g.area)}${AREA[g.area]} · ${esc(SEASON.nome)}${(d => d ? ` · <button class="cl" data-cl="${esc(d[0])}">${esc(d[1])}</button>` : "")(dentroNome(g))}<span style="margin-left:auto">${st(g.stato, STATI_OB)}</span></div>
     <h2>${esc(g.titolo)}</h2>
     <p class="why">${esc(g.perche) || '<span style="color:var(--faint)">' + T("Nessun perché scritto.", "No why written yet.") + '</span>'}</p>
     ${g.cal ? `<p class="gcal">${T(`I blocchi vanno nel calendario <b>${esc(g.cal)}</b>`, `Blocks go in the <b>${esc(g.cal)}</b> calendar`)}</p>` : ""}
+    <div class="gparte"><label for="gdentro">${T("Di cosa fa parte", "Part of")}</label><select class="fi" id="gdentro">${dentroVoci(g.area, g.progetto ? "p:" + g.progetto : g.journey ? "j:" + g.journey : "")}</select></div>
     ${g.stato==="abbandonato" ? `<div class="prop">${T("Lasciato andare", "Let go")}: ${esc(g.motivo)}</div>` : ""}
-    ${g.proposto!==g.stato ? `<div class="prop">${T("Dal ritmo, Kairos propone", "From your pace, Kairos suggests")} ${st(g.proposto, STATI_OB)}<button data-conf="${g.id}">${T("Conferma", "Confirm")}</button></div>` : ""}
-    <div class="stats"><div><b>${d}/${t}</b><span>${esc(u)}</span>${g.misura ? `<span class="mstep"><button data-mis="-1" aria-label="${T("Uno in meno", "One less")}">−</button><button data-mis="1" aria-label="${T("Uno in più", "One more")}">+</button></span>` : ""}</div><div><b>${ore(tot)} h</b><span>${T("fatte nella stagione", "done this season")}</span></div><div><b>${ore(planned)} h</b><span>${T("nel calendario questa settimana", "in the calendar this week")}</span></div></div>
+    ${g.stato==="raggiunto" ? `<div class="prop">${T("È nell'Archivio", "It's in the Archive")}${g.raggiuntoIl ? T(`, raggiunto il ${archGiorno(g.raggiuntoIl)}`, `, reached on ${archGiorno(g.raggiuntoIl)}`) : ""}<button data-gundo="${g.id}">${T("Rimetti in corso", "Put back in progress")}</button></div>`
+      : g.proposto!==g.stato ? `<div class="prop">${g.proposto === "raggiunto" ? T("Hai finito tutto, Kairos propone", "You've finished everything, Kairos suggests") : T("Dal ritmo, Kairos propone", "From your pace, Kairos suggests")} ${st(g.proposto, STATI_OB)}<button data-conf="${g.id}">${T("Conferma", "Confirm")}</button></div>` : ""}
+    <div class="stats"><div><b>${t ? `${d}/${t}` : "0"}</b><span>${esc(u)}</span>${g.misura ? `<span class="mstep"><button data-mis="-1" aria-label="${T("Uno in meno", "One less")}">−</button><button data-mis="1" aria-label="${T("Uno in più", "One more")}">+</button></span>` : ""}</div><div><b>${ore(tot)} h</b><span>${T("fatte nella stagione", "done this season")}</span></div><div><b>${ore(planned)} h</b><span>${T("nel calendario questa settimana", "in the calendar this week")}</span></div></div>
     <div class="sect">${T("Ore per settimana", "Hours per week")}</div>
     <div class="wbars" style="--c:${g.stato==="abbandonato"?"var(--faint)":areaColor(g.area)}">${Array.from({length:SN},(_,i) => { const v = hs[i]; return `<div class="${i===(SEASON.settimana||0)-1?"cur":""}" title="${T("S", "W")}${i+1}${v!=null?": "+ore(v)+" h":""}"><i class="${v==null?"f":""}" style="height:${v==null?2:Math.max(2,v/max*40)}px"></i><span>${T("S", "W")}${i+1}</span></div>`; }).join("")}</div>
     <div class="sect sh2"><span>${T("Traguardi", "Milestones")}</span></div>
@@ -9470,15 +9602,22 @@ function msDetail(m){
     <div class="stats"><div><b>${d}/${t}</b><span>${esc(u)}</span></div><div><b>${ore(minsOf(a => a.ms === m.id)/60)} h</b><span>${T("nel calendario questa settimana", "in the calendar this week")}</span></div><div><b>${showD(m.a)}</b><span>${T("consegna", "due")}</span></div></div>
     <div class="sect">${T("Azioni", "Actions")}</div>${msActs(m)}${viaBtn(m.goal ? "traguardo" : "progetto", m.id)}`;
 }
+/* un obiettivo in una riga, dentro la Grande Rotta o il progetto di cui fa parte; at: come si apre da lì */
+const goalRiga = (g, at) => { const [d,t,u] = goalProgress(g); return `<button class="prow" ${at}="${g.id}"><span><b>${esc(g.titolo)}</b><small>${t ? `${d}/${t} ${esc(u)}` : T("ancora nessun traguardo", "no milestones yet")}</small></span>${st(g.stato, STATI_OB)}</button>`; };
 function journeyDetail(j){
-  const ps = milestones.filter(m => m.journey === j.id);
-  const week = minsOf(a => a.ms && M(a.ms).journey === j.id)/60;
+  const ps = milestones.filter(m => m.journey === j.id), gs = goals.filter(g => g.journey === j.id && g.stato !== "abbandonato");
+  const gn = gs.filter(vivoG).length, pn = ps.filter(m => !chiusoP(m)).length;
+  const week = minsOf(a => { const g = goalOf(a); return g ? g.journey === j.id : !!a.ms && M(a.ms).journey === j.id; })/60;
   return `<button class="back" id="bk">‹ ${T("Indietro", "Back")}</button>
-    <div class="gk">${adot("P")}${T("Personale", "Personal")} · Journey</div>
-    <h2 class="jh">${j.ico ? ICO(j.ico, 22, 1.8) : ""}${esc(j.nome)}</h2><p class="why">${T("Un percorso che porti avanti: i progetti che ne fanno parte.", "A path you are following: the projects that belong to it.")}</p>
-    <div class="stats"><div><b>${ps.length}</b><span>${ps.length===1?T("progetto attivo", "active project"):T("progetti attivi", "active projects")}</span></div><div><b>${ore(week)} h</b><span>${T("nel calendario questa settimana", "in the calendar this week")}</span></div></div>
-    <div class="sect">${T("Progetti", "Projects")}</div>
+    <div class="gk">${adot(areaJ(j))}${AREA[areaJ(j)]} · ${T("Grande Rotta", "Journey")}</div>
+    <h2 class="jh">${j.ico ? ICO(j.ico, 22, 1.8) : ""}${esc(j.nome)}</h2><p class="why">${T("Continua nel tempo: qui ci sono gli obiettivi e i progetti che ne fanno parte.", "It goes on over time: here are the goals and projects that belong to it.")}</p>
+    <div class="stats"><div><b>${gn}</b><span>${gn===1?T("obiettivo attivo", "active goal"):T("obiettivi attivi", "active goals")}</span></div><div><b>${pn}</b><span>${pn===1?T("progetto attivo", "active project"):T("progetti attivi", "active projects")}</span></div><div><b>${ore(week)} h</b><span>${T("nel calendario questa settimana", "in the calendar this week")}</span></div></div>
+    <div class="sect">${T("Obiettivi", "Goals")}</div>
+    ${gs.map(g => goalRiga(g, "data-g")).join("") || `<p class="why">${T("Nessun obiettivo ancora.", "No goals yet.")}</p>`}
+    <button class="ghost" style="margin-top:8px;font-size:13px;padding:10px 12px" data-newgj="${esc(j.id)}">${T("Nuovo obiettivo per", "New goal for")} ${esc(j.nome)}</button>
+    <div class="sect" style="margin-top:22px">${T("Progetti", "Projects")}</div>
     ${ps.map(m => { const [d,t,u] = msProgress(m); return `<button class="prow" data-g="${m.id}"><span><b>${esc(m.titolo)}</b><small>${T("entro", "by")} ${showD(m.a)} · ${d}/${t} ${esc(u)}</small></span>${st(m.stato, STATI_OB)}</button>`; }).join("") || `<p class="why">${T("Nessun progetto ancora.", "No projects yet.")}</p>`}
+    <button class="ghost" style="margin-top:8px;font-size:13px;padding:10px 12px" data-newpj="${esc(j.id)}">${T("Nuovo progetto per", "New project for")} ${esc(j.nome)}</button>
     ${viaBtn("journey", j.id)}`;
 }
 function clientDetail(c){
@@ -9531,6 +9670,7 @@ const LAYERS = () => { const ph = phoneMQ.matches;
   if (!ph) return [];
   return [
     [!["home", "scadenze"].includes(state.screen), () => { state.screen = "home"; render(); }],
+    [state.dueArch && state.screen === "scadenze", () => archChiudi()],   // 21 dicembre 2026: dall'Archivio, Indietro torna alla pagina da cui l'hai aperto
     [state.projOpen, () => closeProj()],
     [state.gopen && state.gsel, () => guardForm(closePanel)],
     // 14 dicembre 2026: la pagina intera di un'azione o di un promemoria che c'è già salva (una nuova chiede, 15 dicembre 2026: qEsci); dal selettore della data si torna alla pagina, come con la sua freccia
@@ -9931,9 +10071,9 @@ function renderHome(){
     ${rip ? `<button class="hrow alert" data-s="ripianifica"><span class="hic">${I.calIn}</span><span class="hl"><b>${T("Da ripianificare", "To reschedule")}</b><small>${rip} ${rip === 1 ? T("azione saltata", "missed action") : T("azioni saltate", "missed actions")}</small></span>${ICO("chev", 16, 2)}</button>` : ""}
     <div class="hgrp">
       ${row("piano", I.board, T("Piano", "Plan"), T(`${wk} ${wk === 1 ? "azione" : "azioni"} questa settimana`, `${wk} ${wk === 1 ? "action" : "actions"} this week`))}
-      ${row("obiettivi", I.target, T("Obiettivi", "Goals"), `${goals.filter(g => g.stato !== "abbandonato" && okArea(g.area)).length} ${T("in corso", "in progress")}`)}
-      ${row("progetti", I.folder, T("Progetti", "Projects"), `${milestones.filter(m => !m.goal && m.da && okArea(m.area)).length} ${T("in corso", "in progress")} · ${clients.length} ${T(clients.length === 1 ? "cliente" : "clienti", clients.length === 1 ? "client" : "clients")}`)}
-      ${row("azioni", I.list, T("Azioni", "Actions"), `${actions.filter(a => OPEN.includes(a.stato) && okArea(areaOf(a))).length} ${T("da mettere in calendario", "to schedule")}`)}
+      ${row("obiettivi", I.target, T("Obiettivi", "Goals"), `${goals.filter(g => vivoG(g) && !daSetup(g) && okArea(g.area)).length} ${T("in corso", "in progress")}${(n => n ? ` · ${n} ${T("da setuppare", "to set up")}` : "")(goals.filter(g => daSetup(g) && okArea(g.area)).length)}`)}
+      ${row("progetti", I.folder, T("Progetti e Rotte", "Projects & Journeys"), `${milestones.filter(m => !m.goal && m.da && okArea(m.area) && !chiusoP(m)).length} ${T("in corso", "in progress")} · ${clients.length} ${T(clients.length === 1 ? "cliente" : "clienti", clients.length === 1 ? "client" : "clients")}`)}
+      ${row("azioni", I.list, T("Azioni e Promemoria", "Actions & Reminders"), `${actions.filter(a => OPEN.includes(a.stato) && okArea(areaOf(a))).length} ${T("da mettere in calendario", "to schedule")}`)}
       ${row("revisione", I.review, T("Revisione", "Review"), T(`la sera e ${GIORNI_L[revDay()]}`, `evenings and ${GIORNI[revDay()]}s`))}
     </div>
     <div class="hgrp">${row("cal", ICO("calchk", 18, 1.8), T("Calendario", "Calendar"), `${ev} ${T("tra eventi e blocchi oggi", "events and blocks today")}`)}</div>
@@ -9967,10 +10107,9 @@ function renderDue(){
   const blocco = (t, xs, cls = "") => `<div class="dgh">${t}<span>${xs.length}</span></div><div class="dcard ${cls}">${xs.join("")}</div>`;
   const gruppi = [...G].sort((x, y) => x[0] - y[0]).map(([o, g]) => [o, blocco(g.t, g.xs.sort((x, y) => x[0] - y[0]).map(x => x[1]))]);
   if (PZ.length) gruppi.splice(gruppi.findIndex(([o]) => o > 0) < 0 ? gruppi.length : gruppi.findIndex(([o]) => o > 0), 0, [1, blocco(PIAN_LBL, PZ.map(promRow), "dim")]);
-  $("#main").innerHTML = `<header class="top"><h1>${T("Scadenze", "Deadlines")}</h1><span class="sp"></span>${pills()}</header><div class="dl">
+  $("#main").innerHTML = `<header class="top"><h1>${T("Scadenze", "Deadlines")}</h1><span class="sp"></span>${archBtn("tutto")}${pills()}</header><div class="dl">
     ${gruppi.length ? gruppi.map(([, html]) => html).join("")
-      : `<div class="dempty"><b>${T("Niente in scadenza", "Nothing due")}</b><span>${T("Le azioni con una data e i promemoria compaiono qui, anche quelli senza obiettivo.", "Actions with a date and reminders show up here, even those without a goal.")}</span></div>`}
-    <button class="darch" data-darch><span>${T("Archivio", "Archive")}</span>${ICO("chev", 16, 2)}</button></div>`;
+      : `<div class="dempty"><b>${T("Niente in scadenza", "Nothing due")}</b><span>${T("Le azioni con una data e i promemoria compaiono qui, anche quelli senza obiettivo.", "Actions with a date and reminders show up here, even those without a goal.")}</span></div>`}</div>`;
   // un tocco sulla riga riapre l'azione per modificarla (5 dicembre 2026); il cerchio la spunta come prima
   $$("#main [data-aedit]").forEach(r => r.onclick = e => { if (e.target.closest("[data-done]")) return; openEdit(r.dataset.aedit); });
   bindProm();
@@ -9979,32 +10118,57 @@ function renderDue(){
    per titolo. Promemoria (ogni volta fatta) e azioni fatte; quelle fatte prima di oggi non hanno il momento e stanno nel giorno
    della scadenza (senza scadenza non ci sono). Vale il filtro Tutto / Personale / Lavoro. Un tocco sull'anello pieno di un
    promemoria lo rimette da fare. */
+/* 21 dicembre 2026 (chiesto da Francesco): ci sono anche obiettivi, progetti e traguardi raggiunti, e un filtro per tipo. «Archivio ›» sta sulla
+   riga del titolo di Obiettivi, Progetti, Azioni e Scadenze, a destra (prima era in fondo alla pagina), e si apre già sul tipo di quella pagina; da Scadenze su Tutto */
+const ARCHK = [["tutto", T("Tutto", "All")], ["obiettivo", T("Obiettivi", "Goals")], ["progetto", T("Progetti", "Projects")], ["traguardo", T("Traguardi", "Milestones")], ["azione", T("Azioni", "Actions")], ["promemoria", T("Promemoria", "Reminders")]];
+const ARCHV = {tutto: [T("Ancora niente", "Nothing yet"), T("Quello che spunti o raggiungi sta qui, nel giorno in cui l'hai fatto.", "What you tick off or reach stays here, on the day you did it.")],
+  obiettivo: [T("Nessun obiettivo raggiunto", "No goals reached"), T("Quando un obiettivo è raggiunto lo trovi qui.", "When you reach a goal, you'll find it here.")],
+  progetto: [T("Nessun progetto finito", "No projects finished"), T("Con l'ultima azione fatta, il progetto passa qui.", "Once its last action is done, a project moves here.")],
+  traguardo: [T("Nessun traguardo raggiunto", "No milestones reached"), T("I traguardi raggiunti stanno qui, anche se l'obiettivo è in corso.", "Milestones you reach stay here, even while the goal is in progress.")],
+  azione: [T("Nessuna azione fatta", "No actions done"), T("Quando spunti un'azione, la trovi qui.", "When you tick off an action, you'll find it here.")],
+  promemoria: [T("Nessun promemoria fatto", "No reminders done"), T("Quando spunti un promemoria, lo trovi qui.", "When you tick off a reminder, you'll find it here.")]};
+// sul telefono è un tondo con la scatola, come il filtro accanto: scritto, tagliava «Progetti e Rotte»
+const archBtn = k => phoneMQ.matches ? `<button class="hbtn" data-darch="${k}" aria-label="${T("Archivio", "Archive")}">${ICO("arch", 16, 2)}</button>` : `<button class="darch" data-darch="${k}"><span>${T("Archivio", "Archive")}</span>${ICO("chev", 14, 2)}</button>`;
+const archGiorno = at => { const d = new Date(at); return `${d.getDate()} ${MS3[d.getMonth()]}${annoD(d)}`; };
+function archApri(k){ guardForm(() => { state.archFrom = state.screen; state.gopen = false; state.screen = "scadenze"; state.dueArch = true; state.archK = k || "tutto"; state.dueQ = ""; K.suono.premi(); render(); }); }
+function archChiudi(){ state.dueArch = false; state.dueQ = ""; state.screen = state.archFrom || (phoneMQ.matches ? "scadenze" : "azioni"); render(); }
 const nrm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 function archItems(){
   const out = [];
   reminders.filter(p => okArea(p.area || "P")).forEach(p => (p.fatti || []).forEach(f => out.push({at: f.at, t: p.t, p, f, ora: true})));
   actions.filter(a => a.stato === "fatta" && okArea(areaOf(a)) && (a.fattaIl || a.due)).forEach(a =>
     out.push({at: a.fattaIl || dueDate(a.due).getTime() + (a.time || 0) * 60e3, t: a.t, a, ora: !!a.fattaIl}));
+  // quando: raggiuntoIl; quelli raggiunti prima del 21 dicembre 2026 non ce l'hanno e prendono l'ultima loro azione fatta, o stanno in fondo in «Senza data»
+  const quando = (x, sue) => x.raggiuntoIl || Math.max(0, ...actions.filter(a => a.fattaIl && sue(a)).map(a => a.fattaIl));
+  goals.filter(g => g.stato === "raggiunto" && okArea(g.area)).forEach(g => out.push({k: "obiettivo", id: g.id, at: quando(g, a => goalOf(a) === g), t: g.titolo, ar: g.area, sotto: T("Obiettivo", "Goal"), undo: true}));
+  milestones.filter(m => m.stato === "raggiunto").forEach(m => { const g = m.goal && G(m.goal), ar = g ? g.area : m.area; if (!okArea(ar) || !g && !chiusoP(m)) return;
+    out.push({k: g ? "traguardo" : "progetto", id: m.id, at: quando(m, a => a.ms === m.id), t: m.titolo, ar, sotto: g ? `${T("Traguardo", "Milestone")} · ${esc(g.breve || g.titolo)}` : T("Progetto", "Project"), undo: !g}); });
+  out.forEach(x => { x.k = x.k || (x.p ? "promemoria" : "azione"); if (x.id) x.ora = !!x.at; });
   return out.sort((x, y) => y.at - x.at);
 }
-const archRow = x => { const [ar, link] = x.a ? linkOf(x.a) : [];
+const archRow = x => { if (x.id) return `<div class="act drow" data-aopen="${x.id}"><span class="ring done" ${x.undo ? `data-gundo="${x.id}" role="checkbox" aria-checked="true" aria-label="${T("Rimetti in corso", "Put back in progress")}"` : ""}></span>
+    <span class="dmain"><span class="t">${esc(x.t)}</span><small><i style="background:${areaColor(x.ar)}"></i>${x.sotto}</small></span><span class="dd">${x.ora ? hhmm(hmOf(x.at)) : ""}</span></div>`;
+  const [ar, link] = x.a ? linkOf(x.a) : [];
   const undo = x.p && (x.p.fatti || []).at(-1) === x.f ? `data-pundo="${x.p.id}" role="checkbox" aria-checked="true" aria-label="${T("Segna come da fare", "Mark as not done")}"` : "";
   const tas = x.p ? promTas(x.p) : "", dd = `<span class="dd">${x.ora ? hhmm(hmOf(x.at)) : ""}</span>`;
   return `<div class="act drow ${tas ? "pt" : ""}"><span class="ring done" ${undo}></span>
     <span class="dmain"><span class="t">${esc(x.t)}</span><small>${x.p ? `${ICO("bell", 11, 2)}${T("Promemoria", "Reminder")}` : `<i style="background:${ar ? areaColor(ar) : "var(--faint)"}"></i>${esc(link)}`}</small></span>
     ${tas ? `<span class="ptx">${dd}${tas}</span>` : dd}</div>`; };
 function archHtml(){
-  const q = nrm(state.dueQ).trim(), xs = archItems().filter(x => !q || nrm(x.t + " " + (x.p && x.p.desc || "")).includes(q));   // anche nella descrizione del promemoria
-  if (!xs.length) return `<div class="dempty"><b>${q ? T("Niente con queste parole", "Nothing matches") : T("Ancora niente", "Nothing yet")}</b>${q ? "" : `<span>${T("Quando spunti un promemoria o un'azione, la trovi qui, nel giorno in cui l'hai fatta.", "When you tick off a reminder or an action, you'll find it here, on the day you did it.")}</span>`}</div>`;
+  const q = nrm(state.dueQ).trim(), tipo = ARCHV[state.archK] ? state.archK : "tutto", xs = archItems().filter(x => tipo === "tutto" || x.k === tipo).filter(x => !q || nrm(x.t + " " + (x.p && x.p.desc || "")).includes(q));   // anche nella descrizione del promemoria
+  if (!xs.length) return `<div class="dempty"><b>${q ? T("Niente con queste parole", "Nothing matches") : ARCHV[tipo][0]}</b>${q ? "" : `<span>${ARCHV[tipo][1]}</span>`}</div>`;
   const days = new Map();
   xs.forEach(x => { const d = new Date(x.at); d.setHours(0, 0, 0, 0); const k = d.getTime(); if (!days.has(k)) days.set(k, []); days.get(k).push(x); });
   return [...days].map(([k, ys]) => { const d = new Date(k), n = Math.round((d - TD) / 864e5);
-    const lbl = n === 0 ? T("Oggi", "Today") : n === -1 ? T("Ieri", "Yesterday") : `${GD3[d.getDay()]} ${d.getDate()} ${MS3[d.getMonth()]}${annoD(d)}`;
+    const lbl = ys[0].at <= 0 ? T("Senza data", "No date") : n === 0 ? T("Oggi", "Today") : n === -1 ? T("Ieri", "Yesterday") : `${GD3[d.getDay()]} ${d.getDate()} ${MS3[d.getMonth()]}${annoD(d)}`;
     return `<div class="dgh">${lbl}<span>${ys.length}</span></div><div class="dcard">${ys.map(archRow).join("")}</div>`; }).join("");
 }
 function renderArch(){
   $("#main").innerHTML = `<header class="top"><button class="ibtn dbk" data-darx aria-label="${T("Indietro", "Back")}">${ICO("al", 18, 1.9)}</button><h1>${T("Archivio", "Archive")}</h1><span class="sp"></span>${pills()}</header><div class="dl">
+    <div class="tabs arkt">${ARCHK.map(([k, l]) => `<button data-ark="${k}" class="${(state.archK || "tutto") === k ? "on" : ""}">${l}</button>`).join("")}</div>
     <input id="dsq" class="dsq" type="search" placeholder="${T("Cerca tra le cose fatte", "Search what you've done")}" value="${esc(state.dueQ || "")}" autocomplete="off" spellcheck="false"><div id="darl">${archHtml()}</div></div>`;
+  $$("#main [data-ark]").forEach(b => b.onclick = () => { state.archK = b.dataset.ark; render(); });
+  const at = $(".arkt"), on = at && at.querySelector("button.on"); if (on) at.scrollLeft = on.offsetLeft - (at.clientWidth - on.offsetWidth) / 2;   // sul telefono i tipi scorrono: quello scelto resta in vista
   const sq = $("#dsq"); sq.oninput = () => { state.dueQ = sq.value; $("#darl").innerHTML = archHtml(); bindProm(); };
   bindProm();
 }
@@ -10109,12 +10273,16 @@ function renderDatePick(q){
 }
 /* "+": aggiungi al volo. Sul Mac, passando sopra il "+" si sceglie il tipo; cliccandolo (o con N) parte un'azione.
    Obiettivo e progetto si creano qui con il minimo (3 dicembre 2026): poi "Salva" resta dove sei, "Salva e apri" porta alla loro pagina. */
-const QTYPES = [["azione",T("Azione", "Action")],["promemoria",T("Promemoria", "Reminder")],["traguardo",T("Traguardo", "Milestone")],["obiettivo",T("Obiettivo", "Goal")],["progetto",T("Progetto", "Project")],["journey","Journey"]];   // gli eventi si aggiungono dal calendario (2 dicembre 2026)
-const QDIAL = [["progetto",T("Progetto", "Project"),T("un lavoro con una consegna", "work with a due date"),ICO("folder2", 18, 1.8)],["journey","Journey",T("un percorso personale", "a personal path"),ICO("route", 18, 1.8)],"-",
-  ["obiettivo",T("Obiettivo", "Goal"),T(`un risultato entro il ${showD(SEASON.a)}`, `a result by ${showD(SEASON.a)}`),ICO("target", 18, 1.8)],["traguardo",T("Traguardo", "Milestone"),T("una tappa di un obiettivo", "a step toward a goal"),ICO("flag", 18, 1.8)],["promemoria",T("Promemoria", "Reminder"),T("una cosa da ricordare a un'ora", "something to remember at a time"),ICO("bell", 18, 1.8)],["azione",T("Azione", "Action"),T("una cosa da fare", "something to do"),ICO("chk", 18, 1.8)]];   // dall'alto: l'azione resta la più vicina al "+"
-const JICONS = ["route","compass","heart","leaf","plane","book","coin","bolt"];   // le icone tra cui scegliere per un journey
-const qDefaults = type => ({type, t:"", due: type === "traguardo" ? todayStr(14) : "", time:null, rep:"", rem:"", link: type === "azione" ? (state.filter === "L" ? "off:L" : "off:P") : "",
-  goal: (goals.find(g => g.stato !== "abbandonato") || goals[0] || {}).id, area: state.filter === "P" ? "P" : "L", mis:"traguardi", num:"", unita:"", cliente:"", journey:"", jico:"route"});
+// 21 dicembre 2026 (Francesco): il traguardo non c'è più, si crea dentro il suo obiettivo; il promemoria viene prima dell'azione
+const QTYPES = [["promemoria",T("Promemoria", "Reminder")],["azione",T("Azione", "Action")],["obiettivo",T("Obiettivo", "Goal")],["progetto",T("Progetto", "Project")],["journey",T("Grande Rotta", "Journey")]];   // gli eventi si aggiungono dal calendario (2 dicembre 2026)
+const QDIAL = [["progetto",T("Progetto", "Project"),T("un lavoro con una consegna", "work with a due date"),ICO("folder2", 18, 1.8)],["journey",T("Grande Rotta", "Journey"),T("una cosa che continua, senza fine", "something that goes on, with no end"),ICO("compass", 18, 1.8)],"-",
+  ["obiettivo",T("Obiettivo", "Goal"),T(`un risultato entro il ${showD(SEASON.a)}`, `a result by ${showD(SEASON.a)}`),ICO("target", 18, 1.8)],["promemoria",T("Promemoria", "Reminder"),T("una cosa da ricordare a un'ora", "something to remember at a time"),ICO("bell", 18, 1.8)],["azione",T("Azione", "Action"),T("una cosa da fare", "something to do"),ICO("chk", 18, 1.8)]];   // dall'alto: l'azione resta la più vicina al "+"
+/* l'invito di una pagina vuota: le parole e l'icona sono quelle del "+", e il pulsante apre la stessa creazione (area già scelta dal filtro) */
+const invito = (tipo, nuovo, frase) => { const [, , cosa, ico] = QDIAL.find(x => x[0] === tipo);
+  return `<div class="invito"><p class="why">${frase}</p><button class="ghost" data-qnew="${tipo}">${ico}<span>${nuovo}<small>${cosa}</small></span></button></div>`; };
+const JICONS = ["route","compass","heart","leaf","plane","book","coin","bolt"];   // le icone tra cui scegliere per una Grande Rotta
+const qDefaults = type => ({type, t:"", due:"", time:null, rep:"", rem:"", link: type === "azione" ? (state.filter === "L" ? "off:L" : "off:P") : "",
+  area: state.filter === "P" ? "P" : "L", mis:"traguardi", num:"", unita:"", cliente:"", journey:"", dentro:"", cal:"", jico:"compass"});
 /* modificare un'azione già creata (5 dicembre 2026): la stessa finestra del "+", già compilata */
 const linkKey = a => a.ms ? a.ms : a.goal ? "g:" + a.goal : "off:" + areaOf(a);
 const repKeyOf = r => !r || !r.unit ? "" : r.unit === "giorno" ? "g" : r.unit === "mese" ? "m" : r.unit === "anno" ? "a"
@@ -10148,7 +10316,7 @@ const URTI_L = {t: T("Il titolo", "The title"), titolo: T("Il titolo", "The titl
   rem: T("Il promemoria", "The reminder"), link: T("Di cosa fa parte", "What it's part of"), ms: T("Di cosa fa parte", "What it's part of"), dur: T("La durata", "The duration"), stato: T("Lo stato", "The status"), nota: T("La nota", "The note"), desc: T("La descrizione", "The description"),
   area: T("L'area", "The area"), perche: T("Il perché", "The why"), misura: T("La misura", "The measure"), cal: T("Il calendario", "The calendar"), da: T("L'inizio", "The start"), a: T("La fine", "The end"), date: T("Il momento in calendario", "The time in the calendar"),
   quando: T("Il giorno e l'ora", "The day and time"), loc: T("Il luogo", "The location"), busy: T("Occupato o libero", "Busy or free"), vis: T("La visibilità", "The visibility"), ans: T("La tua risposta", "Your answer"),
-  emoji: "L'emoji", referente: T("Il referente", "The contact"), oreMese: T("Le ore al mese", "The hours per month"), cliente: T("Il cliente", "The client"), journey: T("Il journey", "The journey"),
+  emoji: "L'emoji", referente: T("Il referente", "The contact"), oreMese: T("Le ore al mese", "The hours per month"), cliente: T("Il cliente", "The client"), journey: T("La Grande Rotta", "The journey"), progetto: T("Il progetto", "The project"),
   c: "La cifra", usd: "La cifra in dollari", ogni: "Ogni quanto", dom: "Di chi è", cat: "La categoria", data: "La prossima volta", d: "La data", m: "Il mese", y: "L'anno", at: "L'attività", cl: "Il cliente", con: "Il modo di pagare", avviso: "L'avviso", arch: "Se la paghi ancora", varia: "Se varia", bm: "Il mese"};
 const URTI_LUNGHI = ["nota", "desc", "perche"];
 /* un valore scritto per essere letto; undefined: non si sa dire in una parola, e l'avviso nomina solo il campo */
@@ -10162,7 +10330,7 @@ function urtoVal(k, v, x){
   if (k === "time") return hhmm(v); if (k === "dur") return dur(v); if (k === "stato") return STATI_AZ[v];
   if (k === "rep") { const r = REPS.find(y => y[0] === v); return r ? r[1] : undefined; } if (k === "rip") return repShort(v);
   if (k === "rem") { const r = [...REMS_T, ...REMS_D].find(y => y[0] === v); return r ? r[1] : undefined; }
-  if (k === "area") return AREA[v]; if (k === "cliente") return (C(v) || {}).nome; if (k === "journey") return (J(v) || {}).nome;
+  if (k === "area") return AREA[v]; if (k === "cliente") return (C(v) || {}).nome; if (k === "journey") return (J(v) || {}).nome; if (k === "progetto") return (M(v) || {}).titolo;
   if (URTI_LUNGHI.includes(k)) return mdPiano(v);
   return typeof v === "object" || typeof v === "boolean" ? undefined : String(v);
 }
@@ -10208,7 +10376,7 @@ function openEdit(id){
   state.qadd = {...qDefaults("azione"), edit: a.id, ...o, o, due0: o.due, rep0: o.rep, stato0: o.stato};
   state.qanim = true; K.suono.premi(); render();
 }
-function openQuick(type){ clearPops(); state.qadd = qDefaults(type); state.qanim = true; state.qfocus = true; K.suono.premi(); render(); }
+function openQuick(type, con){ clearPops(); state.qadd = {...qDefaults(type), ...con}; state.qanim = true; state.qfocus = true; K.suono.premi(); render(); }
 /* il menu del "+" vive fuori da render(): passarci sopra non ridisegna la pagina */
 const hoverMQ = matchMedia("(hover:hover) and (min-width:721px)");
 let dialT = 0;
@@ -10447,8 +10615,8 @@ function qEsci(){
   }
   state.qadd = null; render();
 }
-const QASK = {azione: T("Salvare l'azione?", "Save this action?"), promemoria: T("Salvare il promemoria?", "Save this reminder?"), traguardo: T("Salvare il traguardo?", "Save this milestone?"),
-  obiettivo: T("Salvare l'obiettivo?", "Save this goal?"), progetto: T("Salvare il progetto?", "Save this project?"), journey: T("Salvare il journey?", "Save this journey?")};
+const QASK = {azione: T("Salvare l'azione?", "Save this action?"), promemoria: T("Salvare il promemoria?", "Save this reminder?"),
+  obiettivo: T("Salvare l'obiettivo?", "Save this goal?"), progetto: T("Salvare il progetto?", "Save this project?"), journey: T("Salvare la Grande Rotta?", "Save this journey?")};
 function qAskHtml(q){
   const riga = !q.t.trim() ? `<p>${T("Manca il titolo: con Salva torni a scriverlo.", "The title is missing: Save takes you back to write it.")}</p>`
     : q.type === "promemoria" && !q.due && !q.senza ? `<p>${T("Manca il giorno: con Salva lo scegli.", "The day is missing: Save lets you pick it.")}</p>`
@@ -10460,14 +10628,14 @@ function qAskHtml(q){
 /* 15 dicembre 2026 (Francesco): «metti anche un pulsante elimina per togliere qualcosa di creato». Elimina c'è per tutto quello che si crea in Goals
    (il promemoria, gli eventi e Finance l'avevano già) e chiede sempre conferma, come «Eliminare l'evento?». Un'azione sparisce con tutti i suoi
    blocchi, anche passati (senza l'azione non si disegnano), e gsync toglie i loro eventi da Google. Un traguardo, un obiettivo e un progetto portano
-   via le loro azioni allo stesso modo (deciso da Francesco: «spariscono insieme»), un obiettivo anche i suoi traguardi; un journey o un cliente lascia i progetti.
+   via le loro azioni allo stesso modo (deciso da Francesco: «spariscono insieme»), un obiettivo anche i suoi traguardi; una Grande Rotta o un cliente lascia i progetti.
    state.delAsk = {k, id}; i pulsanti hanno data-via="k:id" */
 const DELK = {
   azione: [A, T("Eliminare l'azione?", "Delete this action?"), T("Azione eliminata", "Action deleted"), T("Elimina", "Delete")],
   traguardo: [M, T("Eliminare il traguardo?", "Delete this milestone?"), T("Traguardo eliminato", "Milestone deleted"), T("Elimina il traguardo", "Delete milestone")],
   obiettivo: [G, T("Eliminare l'obiettivo?", "Delete this goal?"), T("Obiettivo eliminato", "Goal deleted"), T("Elimina l'obiettivo", "Delete goal")],
   progetto: [M, T("Eliminare il progetto?", "Delete this project?"), T("Progetto eliminato", "Project deleted"), T("Elimina il progetto", "Delete project")],
-  journey: [J, T("Eliminare il journey?", "Delete this journey?"), T("Journey eliminato", "Journey deleted"), T("Elimina il journey", "Delete journey")],
+  journey: [J, T("Eliminare la Grande Rotta?", "Delete this journey?"), T("Grande Rotta eliminata", "Journey deleted"), T("Elimina la Grande Rotta", "Delete journey")],
   cliente: [C, T("Eliminare il cliente?", "Delete this client?"), T("Cliente eliminato", "Client deleted"), T("Elimina il cliente", "Delete client")]};
 const viaBtn = (k, id) => `<div class="qfdel gvia"><button class="btn ghost danger" data-via="${k}:${esc(id)}">${DELK[k][3]}</button></div>`;
 /* le azioni che spariscono: lei, o tutte quelle della cosa eliminata (anche fatte e scartate) */
@@ -10476,11 +10644,14 @@ const delAz = (k, id) => k === "azione" ? actions.filter(a => a.id === id) : k =
 function delDice(k, id){
   const via = new Set(delAz(k, id).map(a => a.id)), n = via.size, b = allBlocks().filter(x => via.has(x.a)).length, pr = milestones.filter(m => m[k] === id).length;
   if (k === "azione") return [b ? T(` sparisce, con ${b === 1 ? "il suo blocco" : `i suoi ${b} blocchi`} nel calendario.`, ` will be deleted, with its ${b === 1 ? "block" : `${b} blocks`} on the calendar.`) : T(" sparisce.", " will be deleted."), ""];
-  if (k === "journey" || k === "cliente") return [T(" sparisce.", " will be deleted."), pr ? T(pr === 1 ? "Il suo progetto resta." : `I suoi ${pr} progetti restano.`, pr === 1 ? "Its project stays." : `Its ${pr} projects stay.`) : ""];
+  const ob = k === "progetto" || k === "journey" ? goals.filter(g => g[k] === id).length : 0;   // gli obiettivi dentro un progetto o una Grande Rotta restano
+  if (k === "journey" || k === "cliente") { const c = [ob && T(ob === 1 ? "il suo obiettivo" : `i suoi ${ob} obiettivi`, ob === 1 ? "its goal" : `its ${ob} goals`), pr && T(pr === 1 ? "il suo progetto" : `i suoi ${pr} progetti`, pr === 1 ? "its project" : `its ${pr} projects`)].filter(Boolean).join(T(" e ", " and "));
+    return [T(" sparisce.", " will be deleted."), c ? c[0].toUpperCase() + c.slice(1) + T(ob + pr === 1 ? " resta." : " restano.", ob + pr === 1 ? " stays." : " stay.") : ""]; }
   const ms = k === "obiettivo" ? milestones.filter(m => m.goal === id).length : 0;
   const con = [ms && T(ms === 1 ? "il suo traguardo" : `i suoi ${ms} traguardi`, ms === 1 ? "its milestone" : `its ${ms} milestones`), n && T(n === 1 ? "la sua azione" : `le sue ${n} azioni`, n === 1 ? "its action" : `its ${n} actions`)].filter(Boolean).join(T(" e ", " and "));
   return [con ? T(` sparisce, con ${con}.`, ` will be deleted, with ${con}.`) : T(" sparisce.", " will be deleted."),
-    b ? T(b === 1 ? "Dal calendario esce 1 blocco." : `Dal calendario escono ${b} blocchi.`, b === 1 ? "1 block leaves the calendar." : `${b} blocks leave the calendar.`) : ""];
+    [b ? T(b === 1 ? "Dal calendario esce 1 blocco." : `Dal calendario escono ${b} blocchi.`, b === 1 ? "1 block leaves the calendar." : `${b} blocks leave the calendar.`) : "",
+      ob ? T(ob === 1 ? "Il suo obiettivo resta." : `I suoi ${ob} obiettivi restano.`, ob === 1 ? "Its goal stays." : `Its ${ob} goals stay.`) : ""].filter(Boolean).join(" ")];
 }
 function delFai(k, id){
   const via = new Set(delAz(k, id).map(a => a.id));
@@ -10488,7 +10659,7 @@ function delFai(k, id){
   blocks = blocks.filter(b => !via.has(b.a)); for (let i = FUT.length - 1; i >= 0; i--) if (via.has(FUT[i].a)) FUT.splice(i, 1);
   const arr = {traguardo: milestones, progetto: milestones, obiettivo: goals, journey: journeys, cliente: clients}[k];
   if (arr) arr.splice(arr.findIndex(x => x.id === id), 1);
-  legami();   // i traguardi di un obiettivo, e i progetti di un journey o di un cliente
+  legami();   // i traguardi di un obiettivo, e i progetti di una Grande Rotta o di un cliente
 }
 function delChiudi(){ state.delAsk = null; render(); }
 /* le schede aperte su una cosa che non c'è più (eliminata qui o da un altro dispositivo) si chiudono */
@@ -10522,7 +10693,7 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
 document.addEventListener("keydown", e => { if (state.delAsk && e.key === "Escape") { e.preventDefault(); e.stopPropagation(); delChiudi(); } }, true);
 let qFullBack = null;   // Indietro nella pagina intera di un'azione o di un promemoria (renderQuickAdd): salva, se c'è qualcosa da salvare
 function renderQuickAdd(){
-  const q = state.qadd, msOpen = milestones.filter(m => (!["raggiunto","abbandonato"].includes(m.stato) && !m.futuro || m.id === q?.link) && (m.goal ? G(m.goal) : m.da || m.id === q?.link));   // in Modifica c'è anche il traguardo dell'azione, se è già raggiunto (9 dicembre 2026)
+  const q = state.qadd, msOpen = milestones.filter(m => (!["raggiunto","abbandonato"].includes(m.stato) && !m.futuro || m.id === q?.link) && (m.goal ? G(m.goal) && (vivoG(G(m.goal)) || m.id === q?.link) : m.da || m.id === q?.link));   // in Modifica c'è anche il traguardo dell'azione, se è già raggiunto (9 dicembre 2026)
   /* 14 dicembre 2026, sera (Francesco, mockup/azione-a-tutto-schermo.html, «A · pillole sotto il titolo, come Superlist»): sul telefono
      un'azione e un promemoria, quando li apri e quando li crei, sono una pagina intera. In alto Indietro e Salva (o Aggiungi); sotto
      l'anello e il titolo grande (24 px); poi ogni campo è una pillola che si tocca per cambiarlo, piena con un valore, tratteggiata se
@@ -10538,7 +10709,7 @@ function renderQuickAdd(){
     let ring = "", pills = "", mid = "", fondo = "";
     if (!prom) {
       const linkOpts = [["off:L", T("Lavoro · il resto", "Work · the rest")], ["off:P", T("Personale · il resto", "Personal · the rest")],
-        ...goals.filter(g => g.stato !== "abbandonato" && !msOpen.some(m => m.goal === g.id)).map(g => ["g:" + g.id, g.breve || g.titolo]),
+        ...goals.filter(g => (vivoG(g) || q.link === "g:" + g.id) && !msOpen.some(m => m.goal === g.id)).map(g => ["g:" + g.id, g.breve || g.titolo]),
         ...msOpen.map(m => [m.id, m.goal ? G(m.goal).breve + " · " + m.titolo : m.breve || m.titolo])];
       const lk = q.link || "off:P", la = lk.startsWith("off:") ? lk.slice(4) : areaOf(lk.startsWith("g:") ? {goal: lk.slice(2)} : {ms: lk});
       const remL = !q.rem ? T("Ricordamelo", "Remind me") : q.rem.startsWith("d") ? (REMS_D.find(r => r[0] === q.rem) || [, T("Ricordamelo", "Remind me")])[1]
@@ -10572,13 +10743,13 @@ function renderQuickAdd(){
   if (q.pick) {   // sotto il selettore della data resta la pagina, ferma (senza i suoi id, che userebbe il selettore)
     if (full) $("#face").insertAdjacentHTML("beforeend", `<div class="qsheet qfull qsotto" aria-hidden="true">${fullHtml().replace(/ id="[^"]*"/g, "")}</div>`);
     renderDatePick(q); return; }
-  const chips = (key, opts) => `<div class="qchips">${opts.map(([k, l]) => `<button data-qk="${key}" data-qv="${k}" class="${q[key] === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
+  const chips = (key, opts) => `<div class="qchips">${opts.map(([k, l]) => `<button data-qk="${key}" data-qv="${esc(k)}" class="${q[key] === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
   const areaChips = `<div class="qlab">Area</div>${chips("area", [["L", `${adot("L")}${AREA.L}`], ["P", `${adot("P")}${AREA.P}`]])}`;
   const big = ["obiettivo","progetto","journey"].includes(q.type);
   const body = q.type === "azione" ? `<input class="qin" id="qt" placeholder="${T("Cosa devi fare?", "What do you need to do?")}" value="${esc(q.t)}" autocomplete="off">
       <div class="qlab">${T("Scadenza", "Deadline")}</div><button class="qdate ${q.due ? "set" : ""}" data-qpick>${ICO("calchk", 17, 1.8)}<span>${dueSummary(q)}</span>${ICO("chev", 15, 2)}</button>${qPassatoP(q, "qnote")}
       ${q.edit && blocksAhead(q.edit).length ? (bs => `<div class="qlab">${T("In calendario", "In the calendar")}</div><div class="qdate set" style="cursor:default">${ICO("clock", 17, 1.8)}<span style="${q.unplan ? "text-decoration:line-through;opacity:.55" : ""}">${bs.map(b => `${dayName(fromKey(b.date))} ${hhmm(b.s)} – ${hhmm(b.s + b.dur)}`).join(", ")}</span><button class="btn ghost" data-qunplan style="flex:none;width:auto;margin-left:auto;padding:5px 12px">${q.unplan ? T("Rimetti", "Put back") : T("Togli", "Remove")}</button></div>${q.unplan ? `<p class="qnote" style="margin:2px 2px 0;font-size:12.5px;color:var(--faint)">${T("Quando salvi esce dal calendario e resta tra le azioni, con la sua scadenza.", "When you save, it leaves the calendar and stays with your actions, keeping its deadline.")}</p>` : ""}`)(blocksAhead(q.edit)) : ""}
-      <div class="qlab">${T("Di cosa fa parte", "Part of")}</div><select class="qsel" id="qlink"><option value="off:L" ${q.link === "off:L" ? "selected" : ""}>${T("Lavoro · il resto", "Work · the rest")}</option><option value="off:P" ${q.link === "off:P" ? "selected" : ""}>${T("Personale · il resto", "Personal · the rest")}</option>${goals.filter(g => g.stato !== "abbandonato" && !msOpen.some(m => m.goal === g.id)).map(g => `<option value="g:${g.id}" ${q.link === "g:" + g.id ? "selected" : ""}>${esc(g.breve || g.titolo)}</option>`).join("")}${msOpen.map(m => `<option value="${m.id}" ${q.link === m.id ? "selected" : ""}>${esc(m.goal ? G(m.goal).breve + " · " + m.titolo : m.breve || m.titolo)}</option>`).join("")}</select>
+      <div class="qlab">${T("Di cosa fa parte", "Part of")}</div><select class="qsel" id="qlink"><option value="off:L" ${q.link === "off:L" ? "selected" : ""}>${T("Lavoro · il resto", "Work · the rest")}</option><option value="off:P" ${q.link === "off:P" ? "selected" : ""}>${T("Personale · il resto", "Personal · the rest")}</option>${goals.filter(g => (vivoG(g) || q.link === "g:" + g.id) && !msOpen.some(m => m.goal === g.id)).map(g => `<option value="g:${g.id}" ${q.link === "g:" + g.id ? "selected" : ""}>${esc(g.breve || g.titolo)}</option>`).join("")}${msOpen.map(m => `<option value="${m.id}" ${q.link === m.id ? "selected" : ""}>${esc(m.goal ? G(m.goal).breve + " · " + m.titolo : m.breve || m.titolo)}</option>`).join("")}</select>
       ${q.edit ? (() => { const inCal = !q.unplan && blocksAhead(q.edit).length > 0, a0 = A(q.edit) || {};
         // nel calendario: si sceglie solo Fatta o Scartata; per rimetterla da fare si usa Togli qui sopra
         const st = q.unplan && ["pianificata", "da_ripianificare"].includes(q.stato) ? "da_fare" : q.stato;
@@ -10591,20 +10762,21 @@ function renderQuickAdd(){
       <div class="qlab">${T("Quando", "When")}</div><div class="qchips">${promQuick().map(([l, d, m], i) => `<button data-qpq="${i}" class="${q.due === dueKey(d) && q.time === m ? "on" : ""}">${l}<small>${hhmm(m)}</small></button>`).join("")}${pzChip(q)}</div>
       <button class="qdate ${q.due || q.senza ? "set" : ""}" data-qpick>${ICO("bell", 17, 1.8)}<span>${q.due ? dueSummary(q) : q.senza ? PIAN_LBL : T("Scegli giorno e ora", "Pick day and time")}</span>${ICO("chev", 15, 2)}</button>${qPassatoP(q, "qnote")}
       ${areaChips}`
-    : q.type === "traguardo" ? `<input class="qin" id="qt" placeholder="${T("Il traguardo, per esempio: video 7 e 8 montati", "The milestone, e.g. videos 7 and 8 edited")}" value="${esc(q.t)}" autocomplete="off">
-      <div class="qlab">${T("Di quale obiettivo", "Which goal")}</div><select class="qsel" id="qgoal">${goals.filter(g => g.stato !== "abbandonato").map(g => `<option value="${g.id}" ${q.goal === g.id ? "selected" : ""}>${esc(g.breve || g.titolo)}</option>`).join("")}</select>
-      <div class="qlab">${T("Entro", "Due by")}</div><button class="qdate ${q.due ? "set" : ""}" data-qpick>${ICO("calchk", 17, 1.8)}<span>${dueSummary(q)}</span>${ICO("chev", 15, 2)}</button>`
     : q.type === "obiettivo" ? `<input class="qin" id="qt" placeholder="${T(`Cosa vuoi ottenere entro il ${showD(SEASON.a)}?`, `What do you want to achieve by ${showD(SEASON.a)}?`)}" value="${esc(q.t)}" autocomplete="off">
       ${areaChips}
+      ${(() => { if (!dentroOk(q.dentro, q.area)) q.dentro = ""; return `<div class="qlab">${T("Di cosa fa parte", "Part of")}</div><select class="qsel" id="qdentro">${dentroVoci(q.area, q.dentro)}</select>`; })()}
+      ${(() => { const l = CALS[q.area]; if (!l.includes(q.cal)) q.cal = l[0]; return l.length > 1 ? `<div class="qlab">${T("Blocchi nel calendario", "Blocks in the calendar")}</div>${chips("cal", l.map(c => [c, esc(c)]))}` : ""; })()}
       <div class="qlab">${T("Come lo misuri", "How you measure it")}</div>${chips("mis", [["traguardi", T("Con i traguardi", "With milestones")], ["numero", T("Con un numero", "With a number")]])}
       ${q.mis === "numero" ? `<div class="qrow"><input class="qsel num" id="qnum" type="number" min="1" placeholder="10" value="${esc(q.num)}"><input class="qsel" id="qunit" placeholder="${T("video, clienti, km…", "videos, clients, km…")}" value="${esc(q.unita)}" autocomplete="off"></div>` : ""}`
-    : q.type === "journey" ? `<input class="qin" id="qt" placeholder="${T("Il percorso, per esempio: Corpo e testa", "The path, e.g. Body and mind")}" value="${esc(q.t)}" autocomplete="off">
+    : q.type === "journey" ? `<input class="qin" id="qt" placeholder="${T("La rotta, per esempio: Corpo e testa", "The journey, e.g. Body and mind")}" value="${esc(q.t)}" autocomplete="off">
+      ${areaChips}
       <div class="qlab">${T("Icona", "Icon")}</div><div class="qchips qicons">${JICONS.map(k => `<button data-qk="jico" data-qv="${k}" class="${q.jico === k ? "on" : ""}" aria-label="${k}">${ICO(k, 18, 1.8)}</button>`).join("")}</div>
-      <p class="qnote" style="margin:0 2px;font-size:12.5px;color:var(--faint)">${T("Un journey è personale: raccoglie i progetti personali, come il cliente per il lavoro.", "A journey is personal: it gathers personal projects, the way a client does for work.")}</p>`
+      <p class="qnote" style="margin:0 2px;font-size:12.5px;color:var(--faint)">${T("Non ha una consegna: raccoglie gli obiettivi e i progetti che ne fanno parte.", "It has no due date: it gathers the goals and projects that belong to it.")}</p>`
     : `<input class="qin" id="qt" placeholder="${T("Cosa devi consegnare?", "What do you need to deliver?")}" value="${esc(q.t)}" autocomplete="off">
       ${areaChips}
       ${q.area === "L" ? `<div class="qlab">${T("Cliente", "Client")}</div><select class="qsel" id="qcl"><option value="">${T("Nessun cliente", "No client")}</option>${clients.map(c => `<option value="${esc(c.id)}" ${q.cliente === c.id ? "selected" : ""}>${esc(c.nome)}</option>`).join("")}</select>`
-        : `<div class="qlab">Journey</div><select class="qsel" id="qjo"><option value="">${T("Nessun journey", "No journey")}</option>${journeys.map(j => `<option value="${j.id}" ${q.journey === j.id ? "selected" : ""}>${esc(j.nome)}</option>`).join("")}</select>`}
+        : ""}
+      ${(() => { if (!rotteDi(q.area).some(j => j.id === q.journey)) q.journey = ""; return `<div class="qlab">${T("Grande Rotta", "Journey")}</div><select class="qsel" id="qjo"><option value="">${T("Nessuna Grande Rotta", "No journey")}</option>${rotteDi(q.area).map(j => `<option value="${esc(j.id)}" ${q.journey === j.id ? "selected" : ""}>${esc(j.nome)}</option>`).join("")}</select>`; })()}
       <div class="qlab">${T("Consegna", "Due date")}</div><button class="qdate ${q.due ? "set" : ""}" data-qpick>${ICO("calchk", 17, 1.8)}<span>${q.due ? dueSummary(q) : T("Scegli la data di consegna", "Pick the due date")}</span>${ICO("chev", 15, 2)}</button>`;
   const foot = big ? `<button class="btn ann" data-qx>${T("Annulla", "Cancel")}</button><span class="sp"></span><button class="btn alt" data-qopen>${T("Salva e apri", "Save and open")}</button><button class="btn main" data-qsave>${T("Salva", "Save")}</button>`
     : `${q.edit && q.type === "promemoria" ? `<button class="btn ghost danger" data-pdel>${T("Elimina", "Delete")}</button><span class="sp"></span>` : q.edit ? `<button class="btn ghost danger" data-via="azione:${q.edit}">${T("Elimina", "Delete")}</button><span class="sp"></span>` : ""}<button class="btn ann" data-qx>${T("Annulla", "Cancel")}</button><button class="btn main" data-qsave>${q.edit ? T("Salva", "Save") : T("Aggiungi", "Add")}</button>`;
@@ -10618,6 +10790,7 @@ function renderQuickAdd(){
     else { K.anima(sh, [{transform:"translateY(100%)"}, {transform:"none"}], {ms: Math.max(220, K.dur(sh.offsetHeight, 1)), ease:"kit.land", tieni:false}); K.anima($("#qback"), [{opacity:0}, {opacity:1}], {ms:200, ease:"m3.standard", tieni:false}); } }
   state.qanim = false;
   const t = $("#qt"); if (t) { t.oninput = () => { q.t = t.value; }; t.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); save(e.metaKey || e.ctrlKey); } }; if (state.qfocus) { requestAnimationFrame(() => t.focus()); state.qfocus = false; } }
+  const qty = sh.querySelector(".qtypes"), qon = qty && qty.querySelector("button.on"); if (qon) qty.scrollLeft = qon.offsetLeft - (qty.clientWidth - qon.offsetWidth) / 2;   // sul telefono i tipi scorrono: quello scelto si vede sempre
   const close = () => { state.qadd = null; render(); };
   const qb = $("#qback"); if (qb) qb.onclick = qEsci; const qx = sh.querySelector("[data-qx]"); if (qx) qx.onclick = qEsci;
   /* Indietro, su una cosa che c'è già, salva da solo e non ti tiene mai dentro: senza titolo chiude e lo dice. Su una nuova chiede (qEsci) */
@@ -10659,11 +10832,11 @@ function renderQuickAdd(){
   $$("#qsheet [data-qpick]").forEach(b => b.onclick = () => { q.prev = {due: q.due, time: q.time, rep: q.rep, rem: q.rem, senza: q.senza}; q.pick = true; q.dpScroll = null; q.dpWeeks = 0; K.suono.premi(); render(); });
   const ql = $("#qlink"); if (ql) ql.onchange = e => { q.link = e.target.value; };
   const qu0 = sh.querySelector("[data-qunplan]"); if (qu0) qu0.onclick = () => { q.unplan = !q.unplan; K.suono.scelta(1, 1.3); render(); };
-  const qg = $("#qgoal"); if (qg) qg.onchange = e => { q.goal = e.target.value; };
   const qn = $("#qnum"); if (qn) qn.oninput = e => { q.num = e.target.value; };
   const qu = $("#qunit"); if (qu) { qu.oninput = e => { q.unita = e.target.value; }; qu.onkeydown = e => { if (e.key === "Enter") save(e.metaKey || e.ctrlKey); }; }
-  const qc = $("#qcl"); if (qc) qc.onchange = e => { q.cliente = e.target.value; };
-  const qj = $("#qjo"); if (qj) qj.onchange = e => { q.journey = e.target.value; };
+  const qc = $("#qcl"); if (qc) qc.onchange = e => { q.cliente = e.target.value; if (q.cliente && q.journey) { q.journey = ""; render(); $("#qcl")?.focus(); } };
+  const qde = $("#qdentro"); if (qde) qde.onchange = e => { q.dentro = e.target.value; };
+  const qj = $("#qjo"); if (qj) qj.onchange = e => { q.journey = e.target.value; if (q.journey && q.cliente) { q.cliente = ""; render(); $("#qjo")?.focus(); } };   // di un cliente o di una Grande Rotta, non di tutti e due
   // 9 dicembre 2026: in Modifica anche durata e stato (e cosa aspetti, se è in attesa)
   $$("#qsheet [data-qdur]").forEach(b => b.onclick = () => { q.dur = +b.dataset.qdur; K.suono.scelta(1, 1.3); render(); });
   $$("#qsheet [data-qst]").forEach(b => b.onclick = () => { q.stato = b.dataset.qst; K.suono.scelta(1, 1.3); render(); if (q.stato === "in_attesa") $("#qnotaEd textarea")?.focus(); });
@@ -10716,19 +10889,15 @@ function renderQuickAdd(){
         time: q.due && q.time != null ? q.time : undefined, rem: q.due && q.rem ? q.rem : undefined, rip: q.due && q.rep ? repFromKey(q.rep, dueDate(q.due)) : q.rip0 || undefined,
         fase: q.fase && q.fase[0] === q.link ? q.fase[1] : undefined});   // rip0 e fase: scelte nella colonna, prima di aprire i dettagli con la freccia
       state.qadd = null; render(); sorrisoMini(T("Aggiunta", "Added"), q.t.trim()); return; }
-    if (q.type === "traguardo") {
-      if (!goals.some(g => g.id === q.goal && g.stato !== "abbandonato")) return;   // 14 dicembre 2026: senza un obiettivo a cui legarlo non nasce niente (prima un traguardo fantasma, e un errore)
-      milestones.push({id: "t" + (++uid), goal: q.goal, titolo: q.t.trim(), breve: q.t.trim(), da: todayStr(0), a: q.due, stato: "in_linea", futuro: true});
-      state.qadd = null; render(); sorrisoMini(T("Traguardo aggiunto", "Milestone added"), G(q.goal).breve); return; }
     // obiettivo e progetto: lo stesso oggetto che crea il modulo completo
     if (q.type === "progetto" && !q.due) { sh.querySelector("[data-qpick]").click(); return; }
-    const id = q.type === "journey" ? (journeys.push({id: "j" + (++uid), nome: q.t.trim(), ico: q.jico}), journeys[journeys.length - 1].id)
+    const id = q.type === "journey" ? (journeys.push({id: "j" + (++uid), nome: q.t.trim(), ico: q.jico, area: q.area}), journeys[journeys.length - 1].id)
       : q.type === "obiettivo"
-      ? createGoal({...newGoalDefaults(), area: q.area, cal: CALS[q.area][0], titolo: q.t, mis: q.mis, num: q.num, unita: q.unita, ms: []})
-      : createProj({...newProjDefaults(), area: q.area, cal: CALS[q.area][0], titolo: q.t, cliente: q.area === "L" ? q.cliente : "", journey: q.area === "P" ? q.journey : "", consLbl: q.due, az: []});
+      ? createGoal({...newGoalDefaults(), area: q.area, cal: CALS[q.area].includes(q.cal) ? q.cal : CALS[q.area][0], titolo: q.t, mis: q.mis, num: q.num, unita: q.unita, dentro: q.dentro, ms: []})
+      : createProj({...newProjDefaults(), area: q.area, cal: CALS[q.area][0], titolo: q.t, cliente: q.area === "L" ? q.cliente : "", journey: q.journey, consLbl: q.due, az: []});
     state.qadd = null;
     if (andOpen) { K.suono.premi(); guardForm(() => openItem(id)); return; }
-    render(); sorrisoMini(q.type === "obiettivo" ? T("Obiettivo creato", "Goal created") : q.type === "journey" ? T("Journey creato", "Journey created") : T("Progetto creato", "Project created"), q.t.trim());
+    render(); sorrisoMini(q.type === "obiettivo" ? T("Obiettivo creato", "Goal created") : q.type === "journey" ? T("Grande Rotta creata", "Journey created") : T("Progetto creato", "Project created"), q.t.trim());
   }
   sh.querySelector("[data-qsave]").onclick = () => save(false);
   const qo = sh.querySelector("[data-qopen]"); if (qo) qo.onclick = () => save(true);
@@ -10837,8 +11006,10 @@ function bindProm(){
     const chiudi = () => { promDone(p); render(); };
     K.attendi(ms + 180).then(() => row ? K.via(row, {togli:false}).then(chiudi) : chiudi()); });
   $$("#main [data-pundo]").forEach(r => r.onclick = e => { e.stopPropagation(); const p = PR(r.dataset.pundo); if (!p) return; promUndo(p); K.suono.premi(); render(); });
-  $$("#main [data-darch]").forEach(b => b.onclick = () => { state.archFrom = state.screen; state.screen = "scadenze"; state.dueArch = true; state.dueQ = ""; K.suono.premi(); render(); });
-  $$("#main [data-darx]").forEach(b => b.onclick = () => { state.dueArch = false; state.dueQ = ""; state.screen = phoneMQ.matches ? "scadenze" : state.archFrom || "azioni"; render(); });
+  $$("#main [data-darch]").forEach(b => b.onclick = e => { e.stopPropagation(); archApri(b.dataset.darch); });
+  $$("#main [data-gundo]").forEach(r => r.onclick = e => { e.stopPropagation(); rimetti(r.dataset.gundo); });
+  $$("#main [data-aopen]").forEach(r => r.onclick = () => { const m = M(r.dataset.aopen); state.dueArch = false; K.suono.premi(); if (m && m.goal) { state.msSel = m.id; openItem(m.goal); } else openItem(r.dataset.aopen); });
+  $$("#main [data-darx]").forEach(b => b.onclick = archChiudi);
   $$("#main [data-pedit]").forEach(r => r.onclick = e => { if (e.target.closest("[data-pdone], [data-pcopy]")) return; openPromEdit(r.dataset.pedit); });
   // il tassello della descrizione: un tocco la copia (10 dicembre 2026)
   $$("#main [data-pcopy]").forEach(b => b.onclick = e => { e.stopPropagation(); const p = PR(b.dataset.pcopy); if (!p || !p.desc) return;
@@ -10881,7 +11052,8 @@ function renderActions(onlyRip){
     sec(T("Settimana prossima", "Next week"), b2),
     sec(T("Più avanti", "Later"), b3),
     sec(T("Senza scadenza", "No deadline"), none, {card:"dim", h:"", row:{nog:true}}),
-  ].join("") || `<div class="card"><div class="empty">${T("Niente da mettere in calendario.", "Nothing to schedule.")}</div></div>`;
+  ].join("") || (vis.some(a => a.stato !== "fatta") ? `<div class="card"><div class="empty">${T("Niente da mettere in calendario.", "Nothing to schedule.")}</div></div>`
+    : invito("azione", T("Nuova azione", "New action"), actions.some(a => !["fatta","scartata"].includes(a.stato)) ? T("Nessuna azione da fare in quest'area.", "No actions to do in this area.") : T("Nessuna azione da fare.", "No actions to do.")));
 
   const prog = vis.filter(a => a.stato === "in_corso"), wait = vis.filter(a => a.stato === "in_attesa");
   const plan = vis.filter(a => a.stato === "pianificata"), done = vis.filter(a => a.stato === "fatta");
@@ -10892,7 +11064,7 @@ function renderActions(onlyRip){
   const promRw = p => { const du = !p.due ? `<span></span>` : `<span class="du ${promLate(p) ? "late" : ""}">${promLbl(p)}${p.rip && p.rip.unit ? ICO("rep", 11, 2.2) : ""}</span>`, tas = promTas(p);
       return `<div class="rw nog prom ${tas ? "pt" : ""}" data-pedit="${p.id}"><span class="ring" data-pdone="${p.id}" role="checkbox" aria-checked="false" aria-label="${T("Segna come fatto", "Mark as done")}"></span>
       <div><div class="tt">${esc(p.t)}</div></div>${tas ? `<span class="ptx">${du}${tas}</span>` : du}</div>`; };
-  const promAside = (pl.length || arch ?`<div class="gh">${T("Promemoria", "Reminders")}${pl.length ? `<span class="n">${pl.length}</span>` : ""}${arch ? `<button class="parch" data-darch><span>${T("Archivio", "Archive")}</span>${ICO("chev", 13, 2)}</button>` : ""}</div>${pl.length ? `<div class="card">${pl.map(promRw).join("")}</div>` : ""}` : "")
+  const promAside = (pl.length || arch ?`<div class="gh">${T("Promemoria", "Reminders")}${pl.length ? `<span class="n">${pl.length}</span>` : ""}${arch ? `<button class="parch" data-darch="promemoria"><span>${T("Archivio", "Archive")}</span>${ICO("chev", 13, 2)}</button>` : ""}</div>${pl.length ? `<div class="card">${pl.map(promRw).join("")}</div>` : ""}` : "")
     + (pz.length ? `<div class="gh">${PIAN_LBL}<span class="n">${pz.length}</span></div><div class="card dim">${pz.map(promRw).join("")}</div>` : "");
   const aside = onlyRip ? "" : `<div class="aside">
     ${promAside}
@@ -10904,7 +11076,7 @@ function renderActions(onlyRip){
   </div>`;
   const n = todo.length + rip.length;
   $("#main").innerHTML = `
-    <header class="top"><h1>${onlyRip ? T("Da ripianificare", "To reschedule") : phoneMQ.matches ? T("Piano", "Plan") : T("Azioni", "Actions")}</h1>${onlyRip ? hmeta(rip.length, rip.length === 1 ? T("azione saltata", "missed action") : T("azioni saltate", "missed actions")) : hmeta(n, T("da mettere in calendario", "to schedule"))}<span class="sp"></span>${phoneMQ.matches && !onlyRip ? ordBtn("azioni") : ""}${onlyRip ? "" : pills()}</header>
+    <header class="top"><h1>${onlyRip ? T("Da ripianificare", "To reschedule") : phoneMQ.matches ? T("Piano", "Plan") : T("Azioni e Promemoria", "Actions & Reminders")}</h1>${onlyRip ? hmeta(rip.length, rip.length === 1 ? T("azione saltata", "missed action") : T("azioni saltate", "missed actions")) : hmeta(n, T("da mettere in calendario", "to schedule"))}<span class="sp"></span>${onlyRip ? "" : archBtn("azione")}${phoneMQ.matches && !onlyRip ? ordBtn("azioni") : ""}${onlyRip ? "" : pills()}</header>
     ${onlyRip ? `<p class="ripnote">${T("Il blocco in calendario è passato senza che le facessi. Rimettile oggi o scegli tu quando.", "Their calendar block passed without you doing them. Put them back today or choose when.")}</p>` : ""}
     <div class="scroll azs"><div class="az ${onlyRip ? "solo" : ""}"><div>${left}</div>${aside}</div></div>`;
   bindProm();
@@ -10933,14 +11105,14 @@ function renderReview(){
     ${oggi.map(b => { const a = A(b.a), ch = state.sera[a.id] || (a.stato === "fatta" ? "fatta" : a.stato === "in_corso" ? "in_corso" : a.stato === "da_ripianificare" ? "slitta" : null); return `<div class="rrow"><span class="tm">${hhmm(b.s)} – ${hhmm(b.s+b.dur)}</span><div class="x">${esc(a.t)}<small>${esc(linkOf(a)[1])}</small></div><div class="choice">${[["fatta",T("Fatta", "Done")],["in_corso",T("In corso", "In progress")],["slitta",T("Slitta", "Slips")]].map(([k,l]) => `<button class="${ch===k?"on":""}" data-sa="${a.id}" data-c="${k}">${l}</button>`).join("")}</div></div>`; }).join("")}
     <div class="rfoot"><button class="btn main" id="rclose">${T("Chiudi la giornata", "Close the day")}</button></div>`;
   const dom = () => {
-    const items = [...goals.filter(g => g.stato !== "abbandonato" && okArea(g.area)).map(g => ({g, id:g.id, titolo:g.titolo, area:g.area, stato:g.stato, proposto:g.proposto || g.stato})), ...milestones.filter(m => !m.goal && okArea(m.area)).map(m => ({id:m.id, titolo:m.titolo, area:m.area, stato:m.stato, proposto:m.stato, sola:true}))];
+    const items = [...goals.filter(g => vivoG(g) && okArea(g.area)).map(g => ({g, id:g.id, titolo:g.titolo, area:g.area, stato:g.stato, proposto:g.proposto || g.stato})), ...milestones.filter(m => !m.goal && okArea(m.area) && !chiusoP(m)).map(m => ({id:m.id, titolo:m.titolo, area:m.area, stato:m.stato, proposto:m.stato, sola:true}))];
     return `<p class="lead">${GIORNI[revDay()]}${EN ? "," : ""} ${dM(addD(WEEK0, revDay()).getDate(), MESI[addD(WEEK0, revDay()).getMonth()])}</p><p>${T(`Fine della settimana ${SEASON.settimana} di ${SN}. Conferma gli stati, poi prepara la prossima.`, `End of week ${SEASON.settimana} of ${SN}. Confirm the statuses, then plan the next one.`)}</p>
       ${items.map(x => { const mine = a => x.sola ? a.ms === x.id : goalOf(a) === x.g;
         const done = blocks.filter(b => mine(A(b.a)) && A(b.a).stato === "fatta").reduce((s,b)=>s+b.dur,0), plan = blocks.filter(b => mine(A(b.a))).reduce((s,b)=>s+b.dur,0);
         const sel = state.rev[x.id] || x.proposto;
         const mk = blocks.filter(b => mine(A(b.a))).sort((p, q) => p.d - q.d || p.s - q.s).map(b => { const st = A(b.a).stato; return `<i class="${st === "fatta" ? "" : st === "da_ripianificare" ? "m" : "p"}" style="width:${b.dur/60*22}px" title="${esc(A(b.a).t)}"></i>`; }).join("");
         return `<div class="rg"><div class="t">${adot(x.area)}${esc(x.titolo)}</div>${mk ? `<div class="hmarks">${mk}</div>` : ""}<div class="k">${ore(done/60)}${T(" di ", " of ")}${ore(plan/60)}${T(" h fatte", " h done")}</div>
-          ${x.proposto!==x.stato?`<div class="p">${T(`Kairos propone «${STATI_OB[x.proposto]}»: il ritmo è sotto il previsto.`, `Kairos suggests “${STATI_OB[x.proposto]}”: the pace is below plan.`)}</div>`:""}
+          ${x.proposto!==x.stato?`<div class="p">${x.proposto === "raggiunto" ? T(`Kairos propone «${STATI_OB.raggiunto}»: hai finito tutto.`, `Kairos suggests “${STATI_OB.raggiunto}”: you've finished everything.`) : T(`Kairos propone «${STATI_OB[x.proposto]}»: il ritmo è sotto il previsto.`, `Kairos suggests “${STATI_OB[x.proposto]}”: the pace is below plan.`)}</div>`:""}
           <div class="choice">${Object.keys(STATI_OB).map(k => `<button class="${sel===k?"on":""}" data-r="${x.id}" data-k="${k}">${STATI_OB[k]}</button>`).join("")}</div></div>`; }).join("")}
       <p style="color:var(--faint);margin:22px 0 8px;font-size:12px">${T("Nota della settimana", "Note for the week")}</p><textarea class="field" id="rnota" placeholder="${T("Cosa ha funzionato, cosa no, cosa cambio", "What worked, what didn't, what I'll change")}">${esc(state.revNota ?? (RV[wk] && RV[wk].nota) ?? "")}</textarea>
       <div class="rfoot"><button class="btn" id="rsave">${T("Salva", "Save")}</button><button class="btn main" id="toplan">${T("Pianifica la settimana dopo →", "Plan next week →")}</button></div>`;
@@ -10963,8 +11135,8 @@ function renderReview(){
     toast(sl ? T(`Giornata chiusa · ${sl} da ripianificare domattina`, `Day closed · ${sl} to reschedule tomorrow morning`) : T("Giornata chiusa", "Day closed")); render(); };
   const rs = $("#rsave");
   if (rs) rs.onclick = () => { const stati = {};
-    goals.filter(g => g.stato !== "abbandonato" && okArea(g.area)).forEach(g => { const v = state.rev[g.id] || g.proposto; if (v && STATI_OB[v]) { g.stato = v; g.proposto = v; stati[g.id] = v; } });
-    milestones.filter(m => !m.goal && okArea(m.area)).forEach(m => { const v = state.rev[m.id]; if (v && STATI_OB[v]) { m.stato = v; stati[m.id] = v; } });
+    goals.filter(g => vivoG(g) && okArea(g.area)).forEach(g => { const v = state.rev[g.id] || g.proposto; if (v && STATI_OB[v]) { statoA(g, v); g.proposto = v; stati[g.id] = v; } });
+    milestones.filter(m => !m.goal && okArea(m.area)).forEach(m => { const v = state.rev[m.id]; if (v && STATI_OB[v]) { statoA(m, v); stati[m.id] = v; } });
     RV[wk] = {...(RV[wk] || {}), stati: {...((RV[wk] || {}).stati || {}), ...stati}, nota: $("#rnota").value, salvata: Date.now()};
     /* 8 dicembre 2026: la settimana si chiude con la Scaletta, una campanella per giorno che sale e accelera (sette giorni, mezzo secondo) */
     [0, 110, 205, 290, 365, 430, 485].forEach((dopo, i) => K.suono.giorno(i, dopo));
@@ -11597,7 +11769,7 @@ const scrPrendi = () => { const n = {}, out = []; $$("#main").forEach(m => m.que
   if (el.id !== "pscroll" && (el.scrollTop > 0 || el.scrollLeft > 0)) out.push([k, el.scrollTop, el.scrollLeft]); })); return out; };
 const scrRimetti = l => { if (!l || !l.length) return; const at = new Map(l.map(x => [x[0], x])), n = {};
   $$("#main").forEach(m => m.querySelectorAll(SCORRE).forEach(el => { const c = el.dataset.col ? "col:" + el.dataset.col : el.classList[0], x = at.get(c + "|" + (n[c] = (n[c] || 0) + 1)); if (x) { el.scrollTop = x[1]; el.scrollLeft = x[2]; } })); };
-const POSTO = ["screen", "pv", "filter", "gtab", "right", "projOpen", "projMode", "projDay", "pScroll", "pScrollFor", "gdetFor", "gdetScroll", "peekSide", "rview", "showDone", "kPrev", "archFrom", "dueArch", "tl", "calView", "calScreen", "setTab"];
+const POSTO = ["screen", "pv", "filter", "gtab", "right", "projOpen", "projMode", "projDay", "pScroll", "pScrollFor", "gdetFor", "gdetScroll", "peekSide", "rview", "showDone", "kPrev", "archFrom", "dueArch", "archK", "tl", "calView", "calScreen", "setTab"];
 function postoSegna(){ if (EMBED) return;
   const p = {g: iso(TD), face: state.face, st: {}, anchor: iso(state.anchor), day: iso(addD(WEEK0, state.day)), scr: state.face === "kai" ? scrPrendi() : [], fin: window.KF && KF.posto ? KF.posto() : null};
   POSTO.forEach(k => { if (state[k] !== undefined) p.st[k] = state[k]; });
@@ -11637,7 +11809,7 @@ renderBar(); render(); if (eraQui) scrRimetti(eraQui.scr);
 /* una scheda aperta e non toccata (anche quella della notifica di prima) si può sostituire; una dove hai cambiato qualcosa no */
 const qPulita = q => { if (!q) return true; if (q.pick || q.unplan) return false; const t = (q.t || "").trim();
   if (!q.edit) return !t && q.due === qDefaults(q.type).due && !((q.type === "azione" ? q.nota : q.type === "promemoria" ? q.desc : "") || "").trim()
-    && !(q.type === "obiettivo" && q.mis === "numero" && (q.num || q.unita.trim()));   // nuova: niente di scritto e nessun giorno scelto (il traguardo nasce già con un giorno)
+    && !(q.type === "obiettivo" && q.mis === "numero" && (q.num || q.unita.trim()));   // nuova: niente di scritto e nessun giorno scelto
   if (q.type === "azione") { const a = A(q.edit); return !!a && t === (a.t || "").trim() && q.due === q.due0 && q.rep === q.rep0 && q.stato === q.stato0
     && q.dur === a.dur && (q.nota || "") === (a.nota || "") && q.link === linkKey(a) && (q.rem || "") === (a.rem || "") && q.time === (a.time != null ? a.time : null); }
   if (q.type === "promemoria") { const p = PR(q.edit); return !!p && t === (p.t || "").trim() && q.due === q.due0 && q.rep === q.rep0
