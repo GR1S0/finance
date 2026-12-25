@@ -1,5 +1,5 @@
 // Kairos Finance: il guscio resta disponibile offline; i dati li tiene store.js (IndexedDB).
-const C = 'kairos-13-fin', ME = 'fin', OTHER = "https://kairos.francescogrisoni.com/";   // OTHER: l'indirizzo dell'altra app
+const C = 'kairos-13-fin', ME = 'fin', OTHER = "https://goals.francescogrisoni.com/";   // OTHER: l'indirizzo dell'altra app
 const SHELL = ['/', '/index.html', '/icon-192.png'];
 const PUSH = 'kairos-push';   // 13 dicembre 2026: quello che serve a rinnovare l'iscrizione alle notifiche (più sotto): resta anche quando cambia la versione
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).catch(() => {})); });
