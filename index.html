@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "fin"; window.KAIROS_OTHER = "https://goals.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "bcce4389a1cf";</script>
+<script>window.KAIROS_VER = "7aa78ee71165";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -5406,7 +5406,8 @@ window.KF = (() => {
 .ymc p[data-id]:hover,.ymc p[data-ent]:hover{background:var(--hover);color:var(--ink)}
 
 /* Panoramica: una scheda per pagina */
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 48px} .pgrid > *{min-width:0}
+/* 1 gennaio 2027 (Francesco): le quattro card alte uguali; sotto i 1000 px solo le due affiancate, se no si allungano troppo. stretch perché il .pgrid di Goals, che vale anche qui, le allinea in alto */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;align-items:stretch;gap:16px;margin:0 0 48px} .pgrid > *{min-width:0} @media (max-width:1000px){ .pgrid{grid-auto-rows:auto} }
 .pcard{position:relative;overflow:hidden;border-radius:16px;padding:18px 22px 0;cursor:pointer;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);
   background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,var(--col)) 0%,var(--col) 70%)}
 .pcard .ph{display:flex;align-items:center;gap:10px} .pcard .ph b{font-size:14px;font-weight:600}
@@ -5594,7 +5595,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   .er{flex-wrap:wrap;padding:8px 14px;row-gap:0}
   .er .nx{order:3;width:100%;font-size:11.5px}
   .p30 .row .dd{order:3;width:100%;font-size:11.5px;padding-left:20px} .p30 .row .nx{display:none}
-  .pgrid{grid-template-columns:1fr;gap:12px;margin-bottom:36px} .pcard{padding:16px 18px 0} .pcard .n{font-size:38px} .pcard .pb{padding:16px 112px 16px 0} .pcard .psim{right:4px;top:-2px} .pcard .psim .aimg{width:130px;height:130px}
+  .pgrid{grid-template-columns:1fr;grid-auto-rows:auto;gap:12px;margin-bottom:36px} .pcard{padding:16px 18px 0} .pcard .n{font-size:38px} .pcard .pb{padding:16px 112px 16px 0} .pcard .psim{right:4px;top:-2px} .pcard .psim .aimg{width:130px;height:130px}
   .top .nav3:has(.yseg){margin-left:0;width:100%} .yseg{width:100%} .yseg button{flex:1;justify-content:center}
   .ytab .yr0,.ytab .yr1{grid-template-columns:52px repeat(4,minmax(0,1fr));gap:6px;padding:0 8px;font-size:12px} .ytab .yr1 > b{font-size:15px} .ytab .yr1 small{display:none}
   .ym{grid-template-columns:1fr}
