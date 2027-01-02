@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "fin"; window.KAIROS_OTHER = "https://goals.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "9a40928f6619";</script>
+<script>window.KAIROS_VER = "7d2c8a9d5d2c";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3508,12 +3508,16 @@ body.light :is(.board.nocol .pc[data-ar],.plist .goal[data-ar]) .aadd :is(.aain,
    mockup/senza-barra-plancia.html, senza-barra-calendar.html, senza-barra-finance.html, senza-barra-blocco.html. Non è più una colonna: sono moduli staccati
    (.vet) sopra la pagina, che le lascia il posto col margine (--lato); nel Piano le colonne le passano sotto. Solo dal tablet in su: il telefono non ha questa barra ===== */
 @media (min-width:721px){
-body{--lato:258px;--vetro:color-mix(in srgb,var(--float) 62%,transparent);--sfoca:blur(28px) saturate(170%);--lastra:color-mix(in srgb,var(--ink) 7%,transparent);--lastra-su:color-mix(in srgb,var(--ink) 13%,transparent);--sopra:var(--lastra);
+body{--lato:258px;--vetro:color-mix(in srgb,var(--float) 62%,transparent);--sfoca:blur(28px) saturate(170%);--vetro-lato:color-mix(in srgb,var(--float) 50%,transparent);--sfoca-lato:blur(7px);--grigio-lato:var(--muted);--lastra:color-mix(in srgb,var(--ink) 7%,transparent);--lastra-su:color-mix(in srgb,var(--ink) 13%,transparent);--sopra:var(--lastra);
   --filo:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.16);--orlo:var(--filo),0 2px 6px rgba(8,8,12,.24),0 16px 40px rgba(8,8,12,.42);--orlo-barra:var(--filo),0 2px 5px rgba(8,8,12,.2),0 5px 18px rgba(8,8,12,.3)}
-body.light{--vetro:color-mix(in srgb,var(--bg) 70%,transparent);--lastra:rgba(255,255,255,.55);--sopra:color-mix(in srgb,var(--ink) 5%,transparent);--lastra-su:color-mix(in srgb,var(--ink) 9%,transparent);
+body.light{--vetro:color-mix(in srgb,var(--bg) 70%,transparent);--vetro-lato:color-mix(in srgb,var(--bg) 62%,transparent);--grigio-lato:color-mix(in srgb,var(--muted) 90%,var(--ink));--lastra:rgba(255,255,255,.55);--sopra:color-mix(in srgb,var(--ink) 5%,transparent);--lastra-su:color-mix(in srgb,var(--ink) 9%,transparent);
   --filo:inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 1px rgba(20,20,32,.07);--orlo:var(--filo),0 2px 6px rgba(20,20,32,.06),0 16px 40px rgba(20,20,32,.16);--orlo-barra:var(--filo),0 2px 5px rgba(20,20,32,.04),0 5px 18px rgba(20,20,32,.07)}
 .kapp{--vacc:var(--acc)} .capp{--vacc:var(--cal)} .fapp{--vacc:#F7C948} body.light .fapp{--vacc:#A9790A}
 .vet{position:relative;flex:none;padding:10px 8px 8px;border-radius:22px;background:var(--vetro);-webkit-backdrop-filter:var(--sfoca);backdrop-filter:var(--sfoca);box-shadow:var(--orlo-barra);pointer-events:auto}
+/* la barra di sinistra ha un vetro suo, più trasparente e poco sfocato, coi colori veri (2 gennaio 2027, Francesco: «un po' meno protagonista, ruba troppo lo sguardo», poi
+   «voglio che si veda di più sotto»; 2 «Quasi nitida» di mockup/vetro-barra.html; era quello dei pannelli, che restano com'erano). Le scritte grigie salgono di un tono: con meno
+   copertura, in chiaro scendevano a 2,5 di contrasto */
+:where(.kapp,.capp,.fapp).nb > :is(.rail,.csb){--vetro:var(--vetro-lato);--sfoca:var(--sfoca-lato);--faint:var(--grigio-lato)}
 /* la barra: 248 px di moduli, più il posto per le ombre. Tra un modulo e l'altro si clicca la pagina */
 :root body :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb){grid-row:2;grid-column:1;justify-self:start;position:relative;z-index:6;width:282px;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:8px 24px 10px 10px;overflow:visible;border:0;background:none;pointer-events:none}
 :where(.kapp,.capp,.fapp).nb > :is(main,.cmain){grid-column:1;grid-row:2;min-height:0} :is(.kapp,.fapp).nb.ko > main,.capp.nb:not(.min) > .cmain{padding-left:var(--lato)}
@@ -3534,12 +3538,13 @@ body.light{--vetro:color-mix(in srgb,var(--bg) 70%,transparent);--lastra:rgba(25
 :root body :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb):is(:hover,.resta),:root body :is(.kapp,.fapp).nb:not(.ko):has(.ntsb:hover,.nbedge:not(.r):hover) > .rail,:root body .capp.nb.min:has(.ntsb:hover,.nbedge:not(.r):hover) > .csb{transform:none;transition-delay:0s;--vx:0px;--vo:1;--vv:visible}
 /* 2 gennaio 2027 (Francesco: «si vede una riga netta di effetto glass e poi parte la sfocatura. Cerchiamo di rendere tutto più sfumato»): era una sfocatura sola, di 16 px,
    che si scioglieva in 70 px proprio dove finiscono i moduli, e le lettere nitide spuntavano di colpo sopra quelle sfocate. Ora sono quattro (.velo, li mette render),
-   16, 7, 3 e 1 px, ognuna più larga e più leggera di quella sopra: dal bordo dei moduli (258 px) la pagina torna nitida in 170 px. ::before è solo la tinta, che sfuma
+   4, 2, 1 e mezzo px (erano 16, 7, 3 e 1 fino alla 2 di mockup/vetro-barra.html), ognuna più larga e più leggera di quella sopra: dal bordo dei moduli (258 px) la pagina torna nitida in 170 px. ::before è solo la tinta, che sfuma
    con la stessa curva e anche in alto. Mai metterli in un contenitore con un'opacità o una maschera: smettono di sfocare */
 :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb)::before,:is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb) > .velo{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;pointer-events:none;transform:translateX(var(--vx));opacity:var(--vo);visibility:var(--vv);transition:inherit}
-:is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb)::before{width:428px;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 46%,transparent) 54%,color-mix(in srgb,var(--bg) 40%,transparent) 62%,color-mix(in srgb,var(--bg) 24%,transparent) 74%,color-mix(in srgb,var(--bg) 8%,transparent) 88%,transparent);-webkit-mask:linear-gradient(transparent,#000 40px);mask:linear-gradient(transparent,#000 40px)}
+:is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb)::before{width:428px;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 18%,transparent) 54%,color-mix(in srgb,var(--bg) 16%,transparent) 62%,color-mix(in srgb,var(--bg) 9%,transparent) 74%,color-mix(in srgb,var(--bg) 3%,transparent) 88%,transparent);-webkit-mask:linear-gradient(transparent,#000 40px);mask:linear-gradient(transparent,#000 40px)}
+body.light :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb)::before{background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 24%,transparent) 54%,color-mix(in srgb,var(--bg) 21%,transparent) 62%,color-mix(in srgb,var(--bg) 12%,transparent) 74%,color-mix(in srgb,var(--bg) 4%,transparent) 88%,transparent)}
 .velo{display:none} :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb) > .velo{display:block;left:var(--da);width:calc(var(--a) - var(--da));-webkit-backdrop-filter:blur(var(--r));backdrop-filter:blur(var(--r));-webkit-mask:linear-gradient(90deg,#000 calc(var(--pieno) - var(--da)),transparent);mask:linear-gradient(90deg,#000 calc(var(--pieno) - var(--da)),transparent)}
-.velo.v1{--r:1px;--da:300px;--pieno:380px;--a:428px} .velo.v2{--r:3px;--da:260px;--pieno:325px;--a:385px} .velo.v3{--r:7px;--da:215px;--pieno:280px;--a:340px} .velo.v4{--r:16px;--da:0px;--pieno:235px;--a:295px}
+.velo.v1{--r:.5px;--da:300px;--pieno:380px;--a:428px} .velo.v2{--r:1px;--da:260px;--pieno:325px;--a:385px} .velo.v3{--r:2px;--da:215px;--pieno:280px;--a:340px} .velo.v4{--r:4px;--da:0px;--pieno:235px;--a:295px}
 /* le righe: progetti, rotte, spese, Impostazioni e Profilo. Come le caselle: a 8 px dal bordo del vetro, angoli 14 (22 - 8), 6 px tra l'una e l'altra
    (1 gennaio 2027, Francesco, A di mockup/angoli-righe-barra.html; erano 11, a 5 px in fondo, e quella accesa toccava quella sotto il mouse).
    Sotto il mouse --sopra: in chiaro un grigio al 5 %, perché il bianco di --lastra sul vetro chiaro non si vedeva (Francesco: «Sì, grigia») */
@@ -3574,7 +3579,7 @@ body.light{--vetro:color-mix(in srgb,var(--bg) 70%,transparent);--lastra:rgba(25
 .capp.nb > .csb .rfon .crow{height:36px;gap:9px;padding:0 8px;border-radius:14px;color:var(--ink);font-size:13px;font-weight:500} .capp.nb > .csb .rfon .crow:hover{background:var(--sopra)} .capp.nb > .csb .rfon .crow.on{background:var(--lastra-su)} .capp.nb > .csb .rfon .ci{width:20px;height:20px;background:none}
 /* in chiaro le caselle hanno il filo: il velo bianco sul vetro bianco non si vedeva */
 body.light :where(.kapp,.capp,.fapp).nb > .rail .ncas .nav:not(.on),body.light .capp.nb > .csb .bolc .crow.off{box-shadow:inset 0 0 0 1px var(--line)}
-@media (prefers-reduced-transparency:reduce){ body,body.light{--vetro:var(--float);--sfoca:none} }
+@media (prefers-reduced-transparency:reduce){ body,body.light{--vetro:var(--float);--sfoca:none;--vetro-lato:var(--float);--sfoca-lato:none} }
 /* ----- il vetro nel resto dell'app, come nei mockup: una luce tenue del colore dell'app dietro la pagina, e di vetro i pannelli a destra e i menu. Sta da solo: si può togliere senza toccare la barra ----- */
 :is(.kapp,.capp,.fapp).nb{background:radial-gradient(56% 60% at 8% -8%,color-mix(in srgb,var(--vacc) 13%,transparent),transparent 72%),radial-gradient(50% 60% at 104% 104%,color-mix(in srgb,var(--vacc) 9%,transparent),transparent 72%),var(--bg)}
 :root body :where(.kapp,.capp,.fapp).nb > .ntb{background:none;border-bottom-color:transparent} :root body :where(.kapp,.capp,.fapp).nb > :is(main,.cmain){background:none}
