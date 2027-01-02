@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "fin"; window.KAIROS_OTHER = "https://goals.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "4f86eb753d22";</script>
+<script>window.KAIROS_VER = "cef307928761";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -34,7 +34,10 @@ html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--fui,"K Object"),system-ui,sans-serif;font-size:13.5px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:left}
 svg{display:block}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none}
+/* Personale o Lavoro: il germoglio o la cima, mai un pallino (2 gennaio 2027, Francesco: «su tutte le app questi pallini non devono più esserci»).
+   La classe è doppia per vincere su «.seg i» e «.dvm button > i» */
+.adot.adot{display:inline-grid;place-items:center;flex:none;width:auto;height:auto;margin:0;padding:0;border-radius:0;background:none;overflow:visible;color:var(--c);font-style:normal} .adot.adot svg{display:block;color:inherit;margin:0}
+:is(.cvsel,.cvsel:hover,.cvsel:focus-within) .cvbtn :is(.adot,.ar) svg{color:inherit;transform:none}   /* nei selettori gira la freccia, non l'icona */
 .ring{width:16px;height:16px;border-radius:36%;border:1.5px solid var(--faint);flex:none;--km-forma:sq}
 @supports (corner-shape:squircle){ .ring{border-radius:50%;corner-shape:squircle} }
 .ring.rip{border-color:var(--warn);border-style:dashed}
@@ -200,7 +203,7 @@ main{min-width:0;display:flex;flex-direction:column;overflow:hidden;position:rel
 .pch h3:hover span,.board .pc.hov:hover .pch h3[data-go] span,#main .gc:hover .gt{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--ink) 45%,transparent);text-underline-offset:4px}
 .pcm{font-size:12px;color:var(--faint);margin:5px 0 8px 16px}
 /* 3 dicembre 2026: senza il pallino il testo e i segmenti partono dal bordo del titolo */
-.pch:not(:has(.dot)) .pcm,.pch:not(:has(.dot)) .bar,.pch:not(:has(.dot)) .seg{margin-left:0}
+.pch.pch .pcm,.pch.pch .bar,.pch.pch .seg{margin-left:0}
 /* l'avviso "nessun blocco": a destra, all'altezza del titolo; sopra o al clic dice cosa manca */
 .pch{position:relative}
 .pch:has(.pwarn) h3{padding-right:28px}
@@ -384,9 +387,9 @@ main{min-width:0;display:flex;flex-direction:column;overflow:hidden;position:rel
 .choice button.on{background:var(--ink);color:var(--bg)}
 .rg{padding:14px 0;border-bottom:1px solid var(--line)}
 .rg .t{display:flex;gap:9px;align-items:center;font-weight:600}
-.rg .k{font-size:12px;color:var(--faint);margin:4px 0 8px 16px}
-.rg .p{font-size:12px;color:var(--warn);margin:0 0 6px 16px}
-.rg .choice{margin-left:10px}
+.rg .k{font-size:12px;color:var(--faint);margin:4px 0 8px 27px}
+.rg .p{font-size:12px;color:var(--warn);margin:0 0 6px 27px}
+.rg .choice{margin-left:18px}
 .field{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--col);color:var(--ink);font:inherit;min-height:84px;resize:vertical}
 .rfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 
@@ -845,7 +848,7 @@ select.fi{appearance:none;background-image:linear-gradient(45deg,transparent 50%
 .dove{flex:none;font-size:11.5px;font-weight:600;color:var(--wait);white-space:nowrap} .dove:hover{text-decoration:underline;text-underline-offset:3px}
 .dvm{max-height:min(440px,56vh);overflow-y:auto;overscroll-behavior:contain} .dvm hr{border:0;border-top:1px solid var(--line);margin:5px 8px}
 .dvm button{display:flex;align-items:center;gap:8px;width:100%;padding:7px 8px;border-radius:8px;font-size:12.5px;color:var(--ink)} .dvm button:hover{background:var(--hover)}
-.dvm button > i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--a)} .dvm button > svg{flex:none;color:var(--muted);margin:0 -3px}
+.dvm button > svg{flex:none;color:var(--muted);margin:0 -3px}
 .dvm button > small{margin-left:auto;padding-left:10px;font-size:11px;color:var(--faint)}
 .dplist{margin:0 16px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--wait) 10%,var(--col))}
 .dplist .act{padding:12px 10px;font-size:15px} .dplist .act .t{flex:1;min-width:0;line-height:1.4;white-space:normal} .dplist .act .d{display:inline;font-size:12.5px} .dplist .dove{font-size:13px;padding:8px 0 8px 4px;margin:-8px 0}
@@ -1034,7 +1037,6 @@ body .ev.k.cc.da_ripianificare .tm{color:var(--muted);opacity:1}
 .pgrp.off .pgl b{font-size:15px;color:var(--muted);text-shadow:none}
 .pgc{position:relative;z-index:1;display:flex;gap:12px;flex:1;min-height:0}
 .pfoto .pc{background:#26262D;box-shadow:0 12px 30px rgba(14,14,18,.45),inset 0 1px 0 rgba(255,255,255,.05)}
-.pfoto .pc .pch .dot{display:none}
 .pban{position:relative;height:96px;border-radius:16px;overflow:hidden;margin:14px 0 4px;display:flex;align-items:flex-end;padding:12px 14px}
 .pban > .ph{position:absolute;inset:0;background-size:cover;background-position:center}
 .pban b{position:relative;z-index:1;font-size:19px;color:#fff;text-shadow:0 2px 12px rgba(14,14,18,.6)}
@@ -1869,14 +1871,14 @@ body.light .wkad:not(.one) .adico{font-weight:600}
 /* pulsanti compatti dell'intestazione su telefono */
 .hbtn .hbl{display:none}
 .hbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-width:36px;padding:0 10px;border-radius:999px;background:var(--col);color:var(--ink);font-size:12.5px;white-space:nowrap}
-.hbtn:hover{background:var(--hover)} .hbtn svg{color:var(--muted)} .hbtn .dot{margin:0;width:9px;height:9px}
+.hbtn:hover{background:var(--hover)} .hbtn svg{color:var(--muted)}
 .pmenu [data-fpick],.pmenu [data-cvpick]{display:flex;align-items:center;gap:8px} .pmenu [data-fpick].on,.pmenu [data-cvpick].on{font-weight:600;color:var(--ink)}
 .todayic{position:relative;width:38px;height:38px;color:var(--muted)} .todayic b{position:absolute;left:0;right:0;top:15px;font-size:10px;font-weight:700;color:var(--ink);text-align:center;line-height:1}
 .cvm{width:38px;height:38px;color:var(--muted)}
 @media (max-width:720px){
   .top{flex-wrap:nowrap}
   .top h1{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;padding-bottom:.22em;margin-bottom:-.22em}   /* 27 dicembre 2026: la coda di g e p («Progetti», «Rotte Maggiori», «Da pianificare») era tagliata; il titolo non si sposta */
-  .hbtn{height:44px;min-width:44px} .hbtn svg{width:20px;height:20px} .hbtn .dot{width:11px;height:11px}   /* 30 dicembre 2026 (Francesco: «i pulsanti mobile tipo clienti vanno ingranditi»): erano 36 px, con l'icona da 15 – 17 */
+  .hbtn{height:44px;min-width:44px} .hbtn svg{width:20px;height:20px}   /* 30 dicembre 2026 (Francesco: «i pulsanti mobile tipo clienti vanno ingranditi»): erano 36 px, con l'icona da 15 – 17 */
   .top .hbtn + .hbtn{margin-left:-2px}
   .top .sp:has(+ :is([data-darch],[data-cli])){margin-left:-10px}   /* un solo spazio tra titolo e pulsanti: a 360 px «Progetti e Rotte» ci sta intero */
   .arow.rdc .head{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 12px 10px 16px;min-height:0;gap:10px}
@@ -2005,7 +2007,6 @@ body.light #urti{background:#FDFDFE;box-shadow:0 12px 32px rgba(20,20,32,.13),0 
 }
 /* il nome dell'area sopra i suoi riquadri, nel Piano sul telefono (5 dicembre 2026) */
 .pgh{display:flex;align-items:center;gap:7px;margin:16px 4px 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-.pgh i{width:8px;height:8px;border-radius:50%;background:var(--lav)} .pgh i[data-ar=P]{background:#FF8A2E}
 /* Piano sul telefono: il banner "Da ripianificare" */
 .ripban{display:flex;align-items:center;gap:10px;margin:0 16px 12px;width:calc(100% - 32px);padding:11px 12px 11px 12px;border-radius:14px;background:color-mix(in srgb,var(--warn) 11%,var(--col));color:var(--warn);text-align:left}
 .ripban .ri{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--warn) 20%,transparent)}
@@ -2160,7 +2161,7 @@ body.light .qbcas:not(.avv,.vuo){box-shadow:inset 0 0 0 1px var(--line)}   /* co
 .qpills{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px 0}
 .qpill{position:relative;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;color:var(--ink);white-space:nowrap;max-width:100%;font-variant-numeric:tabular-nums}
 .qpill > span{overflow:hidden;text-overflow:ellipsis}
-.qpill .ico{color:var(--muted);flex:none} .qpill.data .ico{color:var(--acc)} .qpill .dot{flex:none}
+.qpill .ico{color:var(--muted);flex:none} .qpill.data .ico{color:var(--acc)}
 .qpill.vuota{box-shadow:none;border:1px dashed color-mix(in srgb,var(--faint) 60%,transparent);color:var(--faint)} .qpill.vuota .ico{color:var(--faint)}
 body.light .qpill.vuota{border-color:var(--faint)}
 .qpill.cal{color:var(--cal);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cal) 55%,transparent)} .qpill.cal .ico{color:var(--cal)}
@@ -2458,7 +2459,7 @@ body[data-ptr=anello] .kptr.press::before{width:12px;height:12px}
 /* nel foglio: obiettivo e progetto, il minimo per crearli subito */
 .qrow{display:flex;gap:6px} .qrow .qsel{flex:1;min-width:0} .qrow .qsel.num{flex:0 0 92px}
 .qsel::placeholder{color:var(--faint)}
-.qchips .dot{margin-right:6px}
+.qchips button:has(> .adot){display:inline-flex;align-items:center;gap:7px}
 .qfoot .btn.alt{background:var(--col);color:var(--ink)} .qfoot .sp{flex:1}
 /* Mac: il foglio dell'aggiunta è un riquadro sopra il "+" */
 @media (min-width:721px){
@@ -2735,9 +2736,6 @@ body.light .ntb .ntf:hover{color:#E8B023}
   transform:translateX(calc(100% + 16px));opacity:0;transition:transform .2s ease .3s,opacity .2s ease .3s}
 .kapp.nb:not(.withday):has(.ntday:hover) > #day.day,.kapp.nb:not(.withday) > #day.day:hover,.kapp.nb:not(.withday) > #day.day.resta,.kapp.nb:not(.withday):has(.nbedge.r:hover) > #day.day{transform:none;opacity:1;transition-delay:0s}
 .ntb .ntc:hover{color:var(--cal)} .ntb .ntf:hover{color:#F7C948}   /* 7 dicembre 2026: il pulsante di Kairos Finance, oro come Finance */
-.fsel .dot{width:10px;height:10px;padding:0!important;border-radius:34%;flex:none}
-@supports (corner-shape:squircle){ .fsel .dot{border-radius:50%;corner-shape:squircle} }
-.fsel .fall{background:linear-gradient(90deg,var(--pers) 50%,var(--lav) 50%)}
 .fsel .cvmenu{min-width:150px}
 .fsel .fic{transition:none} .fsel .fic path{transform-box:fill-box;transform-origin:center;transition:transform .22s ease}
 .fsel:hover .cvbtn .fic,.fsel:focus-within .cvbtn .fic{transform:none}
@@ -3465,7 +3463,7 @@ body.light :is(.sgrp,.dcard,.pcard:not([data-go]),.prow,.fcol,.kpis div,.stats d
 body.light :is(.rail,.csb) :is(.bol,.bolm,.bolc),
 body.light .rail .ncas.ncas.ncas .nav.nav.nav:not(.on):not(:hover),
 body.light[data-azl] .az .card:not(.rip){background:var(--foglio)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
-body.light .fapp :is(.pcard,.box,.list,.empty,.ymc,.scgr,.ytab,.sctot > div,.fc,.dom,.hero.e > .kpi.tot){--col:var(--foglio);box-shadow:inset 0 0 0 1px var(--line)!important}
+body.light .fapp :is(.box,.list,.empty,.ymc,.scgr,.ytab,.sctot > div,.fc,.dom,.hero.e > .kpi.tot){--col:var(--foglio);box-shadow:inset 0 0 0 1px var(--line)!important}
 body.light .capp :is(.wk,.wkb,.wkad,.wkh,.dayv){background-color:var(--foglio)!important}
 body.light .capp :is(.wkb .tl.we,.wkb .tl.we.on,.wkad .adsep.we,.wkad .adsep.we.on,.mc.we),body.light .capp .wkh button.we{background-color:var(--festivo)!important}
 body.light .wkad .adico{background:none!important}
@@ -3480,9 +3478,9 @@ body.light :is(.pills,.tabs,.ftabs,.fpills,.hchip,.srch,.hbtn,.nav3.pillola){box
    29 dicembre 2026 (Francesco: «colore come in chiaro», la 4 di mockup/progetti-scuro.html): in Goals valgono anche al buio, prima lì erano veli scuri. «:root body» pesa
    quanto «body.light», quindi vince sulle stesse regole nei due temi; «body.light» resta dove una cosa è solo del chiaro (Finance, i campi per scrivere) */
 @supports (color:oklch(from red l c h)){
-body.light .fapp .pcard{--tc:var(--c)}
+:root body .fapp .pcard{--tc:var(--c)}
 :root body :is(.gc[data-ar]:not(.ab),.board.nocol .pc[data-ar],.plist .goal[data-ar],.arow.rdc .head),body.light .fapp .hero :is(.fc,.kpi).tin{--tc:var(--ac)}
-body.light .fapp :is(.pcard,.hero .fc.tin,.hero.e > .kpi.tot.tin),
+:root body .fapp .pcard,body.light .fapp :is(.hero .fc.tin,.hero.e > .kpi.tot.tin),
 :root body :is(.gc.gc.gc[data-ar]:not(.ab),.board.nocol .pc[data-ar],.plist .goal[data-ar],.arow.rdc .head){
   --ink:#F7F7FA;--muted:#ECECF1;--faint:#E6E6EC;--line:color-mix(in srgb,#F7F7FA 24%,transparent);--warn:#FFD3CD;--acc:#FFD3CD;--wait:#F6DE9E;--ok:#A6E0B7;--cal:#D6CBFF;color:var(--ink);
   background:linear-gradient(150deg,oklch(from var(--tc) calc(.49 + var(--su,0)) calc(c * .8) h) 0%,oklch(from var(--tc) calc(.43 + var(--su,0)) calc(c * .8) calc(h - 12)) 50%,oklch(from var(--tc) calc(.36 + var(--su,0)) calc(c * .8) calc(h - 28)) 100%)!important;
@@ -3500,8 +3498,11 @@ body.light :is(.board.nocol .pc[data-ar],.plist .goal[data-ar]) .aadd :is(.aain,
 /* il titolo che resta in cima mentre scorri il Piano sul telefono: lo stesso colore della casella, pieno */
 :root body .plist .goal[data-ar].su .pch{background:oklch(from var(--tc) .46 calc(c * .8) calc(h - 6));box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 16%,transparent)}
 :root body .gc[data-ar]:not(.ab) .ric{color:var(--ink)!important}
-body.light .fapp .pcard .nci,body.light .fapp .pcard .nci *{color:var(--ink)!important} body.light .fapp .pcard .nci{background:color-mix(in srgb,#F7F7FA 18%,transparent)!important}
-body.light .fapp .pcard .pn{border-top-color:color-mix(in srgb,var(--ink) 20%,transparent)!important}
+/* le quattro card di Panoramica, nei due temi e anche sul telefono (2 gennaio 2027, Francesco: «colore E2 ma con luce come la E pura», mockup/icone-finance-mac-3.html; prima la tinta di Goals, e solo in
+   chiaro, al buio un velo): il fondo è un po' più scuro della tinta di Goals e più carico, e dietro l'immagine c'è una luce dello stesso colore. --k: il grigio-blu di Resoconti ha poco colore, qui ne prende di più */
+:root body .fapp .pcard{--k:1;background:radial-gradient(62% 95% at 84% 26%,oklch(from var(--tc) .74 calc(c * var(--k)) calc(h + 6) / .5),transparent 72%),
+  linear-gradient(150deg,oklch(from var(--tc) .45 calc(c * .95 * var(--k)) h),oklch(from var(--tc) .38 calc(c * .95 * var(--k)) calc(h - 14)) 52%,oklch(from var(--tc) .29 calc(c * .9 * var(--k)) calc(h - 32)))!important}
+:root body .fapp .pcard[data-go=anni]{--k:1.7}
 }
 /* ===== 1 gennaio 2027: la barra a sinistra di vetro, nelle tre app (Francesco: P1 per Goals, K2 per il Calendar, F3 per Finance, e si può ancora bloccare).
    mockup/senza-barra-plancia.html, senza-barra-calendar.html, senza-barra-finance.html, senza-barra-blocco.html. Non è più una colonna: sono moduli staccati
@@ -3557,9 +3558,10 @@ body.light{--vetro:color-mix(in srgb,var(--bg) 70%,transparent);--lastra:rgba(25
 :where(.kapp,.capp,.fapp).nb > .rail .ncas .nci{width:30px;height:30px;border-radius:50%;background:var(--lastra-su);color:var(--ink)} :where(.kapp,.capp,.fapp).nb > .rail .ncas .nci svg{width:17px;height:17px} :where(.kapp,.capp,.fapp).nb > .rail .ncas .nav.on .nci{background:var(--vacc);color:var(--bg)}
 :root body :where(.kapp,.capp,.fapp).nb > .rail .ncas .nav .b{position:absolute;top:14px;right:10px;margin:0} :where(.kapp,.capp,.fapp).nb > .rail .nsm{margin-left:auto;font-size:12px;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
 :where(.kapp,.capp,.fapp).nb > .rail .ncas > .navind{border-radius:14px;background:color-mix(in srgb,var(--vacc) 20%,transparent)}
-/* Finance: il tondo ha il colore della pagina; sotto, le prossime spese */
-.fapp.nb > .rail .ncas .nav:not(.lar) .nl{font-size:12.5px} .fapp.nb > .rail .ncas .nci{background:color-mix(in srgb,var(--c) 24%,transparent);color:color-mix(in srgb,var(--c) 78%,var(--ink))} .fapp.nb > .rail .ncas .nav.on .nci{background:var(--c);color:var(--bg)}
-.fapp.nb > .rail .ncas > .navind{background:color-mix(in srgb,var(--c) 26%,transparent)} .fapp.nb > .rail .ncas .nav:not(.lar){padding-left:9px} .fapp.nb > .rail .cosa .pd{width:8px;height:8px;flex:none;border-radius:50%;background:var(--c)}
+/* Finance: icone grigie e oro solo dove sei, come il corallo in Goals (2 gennaio 2027, Francesco, mockup/icone-finance-mac-3.html; prima ogni tondo aveva il colore della sua pagina); sotto, le prossime spese */
+.fapp.nb > .rail .ncas .nav:not(.lar) .nl{font-size:12.5px} .fapp.nb > .rail .ncas .nav.on .nci{background:var(--fin-g);color:var(--fin-on)}
+.fapp.nb > .rail .ncas > .navind{background:color-mix(in srgb,var(--fin) 20%,transparent)} body.light .fapp .hero .tin .lbl .ar{color:var(--ink)}
+.fapp.nb > .rail .ncas .nav:not(.lar){padding-left:9px} .fapp.nb > .rail .cosa .ar{width:20px}
 /* il Calendario: il mese, poi ogni calendario una casella accesa del suo colore. Spento perde il colore */
 :root body .capp.nb > .csb .cgrp{padding:10px 8px 8px;border:0} .capp.nb > .csb .mmin{display:block;padding:10px 8px 8px} .capp.nb > .csb .mmin .mmpop{padding:0;border:0;background:none;box-shadow:none} .capp.nb > .csb .mmin .bolm{margin:0;padding:0} .capp.nb > .csb .mmin .mmh{padding:0 0 4px 8px}
 .capp.nb > .csb .bolc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0}
@@ -5263,7 +5265,6 @@ window.KF = (() => {
 &.withday{grid-template-columns:minmax(0,1fr) 300px}
 & > .ntb{grid-column:1/-1}
 & > .rail,& > main,& > .rsb{grid-row:2;min-height:0}
-.ntb .fsel .dot{width:10px;height:10px;border-radius:34%;background:var(--c)} .ntb .fsel .fall{background:linear-gradient(90deg,var(--pers) 50%,var(--lav) 50%)}
 & > .rsb{width:auto;padding:18px 16px 40px;overflow-y:auto;border-left:1px solid var(--line);background:var(--side);display:block}
 &:not(.withday) > .rsb{position:fixed;right:8px;top:64px;bottom:8px;width:300px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
   transform:translateX(calc(100% + 16px));opacity:0;transition:transform .2s ease .3s,opacity .2s ease .3s}
@@ -5272,7 +5273,6 @@ window.KF = (() => {
 .fscroll{height:100%;overflow-y:auto;overscroll-behavior:contain}
 .ntb .ntf:hover{color:var(--fin)}
 .avt{background:var(--fin-g);color:var(--fin-on)}   /* senza foto, l'iniziale sull'oro, come sul corallo in Goals e sul viola nel Calendario (26 dicembre 2026) */
-[data-s=pan]{--c:var(--c-pan)} [data-s=ent]{--c:var(--c-ent)} [data-s=spese]{--c:var(--c-spese)} [data-s=tasse]{--c:var(--c-tasse)} [data-s=anni]{--c:var(--c-anni)}
 .num{font-variant-numeric:tabular-nums}
 
 /* ---------- pagina ---------- */
@@ -5284,7 +5284,7 @@ window.KF = (() => {
 .hmeta.hm2 b{font:600 15px/1.25 var(--fui)} .hmeta.hm2 b + b{font-weight:400;color:var(--muted)}
 .top .nav3{margin-left:auto;display:flex;gap:4px;align-items:center}
 .lbl{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.ar{display:inline-grid;place-items:center;flex:none;color:var(--c);font-style:normal} .ar svg{display:block} .seg .ar{height:auto;border-radius:0;background:none;overflow:visible}   /* l'icona di una delle due parti, al posto del pallino (2 gennaio 2027). In .seg si tolgono le regole di .seg i, che in Goals è un pezzo dell'avanzamento */
 .h2{display:flex;align-items:baseline;gap:12px;margin:0 0 14px}
 .h2 h2{font:600 20px var(--fd);letter-spacing:-.01em;margin:0}
 .h2 .lk{margin-left:auto;color:var(--muted);font-size:12.5px} .h2 .lk:hover{color:var(--ink)}
@@ -5367,7 +5367,6 @@ window.KF = (() => {
 .row .t .s{margin-left:10px}
 .row .s{color:var(--faint);font-size:12px;white-space:nowrap}
 .row .v{min-width:84px;text-align:right;font-variant-numeric:tabular-nums}
-.row .dot{flex:none}
 .row[data-id],.row[data-ent]{cursor:pointer;text-align:left;width:100%}
 .row .chev{color:var(--faint);opacity:0;margin-right:-4px;transition:opacity .12s}
 .row:hover .chev{opacity:1}
@@ -5405,7 +5404,7 @@ window.KF = (() => {
 .ymc h5 span{font-variant-numeric:tabular-nums}
 .ymc.cur h5{color:var(--fin)}
 .ymc p{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);padding:2px 0;margin:0}
-.ymc p i:not(.dot){font-style:normal;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ymc p i:not(.ar){font-style:normal;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .ymc p span{font-variant-numeric:tabular-nums}
 .ymc p.base{color:var(--faint)}
 .ymc p small{color:var(--faint);font-size:11px}
@@ -5419,14 +5418,14 @@ window.KF = (() => {
 .pcard{position:relative;overflow:hidden;border-radius:16px;padding:18px 22px 0;cursor:pointer;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);
   background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,var(--col)) 0%,var(--col) 70%)}
 .pcard .ph{display:flex;align-items:center;gap:10px} .pcard .ph b{font-size:14px;font-weight:600}
-.pcard .ph .nci{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.pcard .ph .nci{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:color-mix(in srgb,var(--ink) 18%,transparent)}   /* un tondo come nella barra (2 gennaio 2027); il fondo della card è in index.html, accanto alla tinta di Goals */
 .pcard .pb{padding:22px 166px 20px 0}
 .pcard .psim{position:absolute;right:10px;top:-2px} .pcard .ph,.pcard .pb,.pcard .pn{position:relative;z-index:1} .pcard:hover .psim{transform:translateY(-3px) rotate(-3deg) scale(1.03)}
 .pcard .n{display:block;font:600 46px/1 var(--fd);letter-spacing:-.02em} .pcard .n small{font:400 14px var(--fui);color:var(--muted);margin-left:8px;letter-spacing:0}
 .pcard .w{display:block;color:var(--muted);font-size:13px;margin-top:10px}
-.pcard .pn{display:flex;justify-content:space-between;gap:12px;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent);padding:13px 0 15px;font-size:13px;margin-top:auto}
+.pcard .pn{display:flex;justify-content:space-between;gap:12px;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent);padding:13px 0 15px;font-size:13px;margin-top:auto}
 .pcard .pn span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .pcard .pn span:last-child{white-space:nowrap;flex:none}
-.p30 .row .dot{background:var(--c);width:8px;height:8px;flex:none} .p30 .row .dd{width:74px;flex:none;color:var(--muted);font-size:12.5px} .p30 .row .nx{width:110px} .p30 .row .v.plus{color:var(--fin)}
+.p30 .row .dd{width:74px;flex:none;color:var(--muted);font-size:12.5px} .p30 .row .nx{width:110px} .p30 .row .v.plus{color:var(--fin)}
 .p30 .row:not(button){cursor:default}
 /* Scadenze, la pagina del telefono (25 dicembre 2026): i gruppi come in Scadenze di Goals (.dgh, .dcard, .drow in index.html) */
 .sctot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px} .sctot > div{background:var(--col);border-radius:16px;padding:14px 16px}
@@ -5434,7 +5433,7 @@ window.KF = (() => {
 .scgh{display:flex;align-items:center;gap:8px;margin:18px 4px 8px;font-size:11px;line-height:14px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)} .top + .scgh{margin-top:0} .scgh span{color:var(--muted)}
 .scgr{background:var(--col);border-radius:16px;padding:4px}
 .scr{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:12px;text-align:left;cursor:pointer} .scr + .scr{box-shadow:0 -1px 0 var(--line2)} .scr:active{background:var(--hover)}
-.scr .dot{background:var(--c);width:8px;height:8px;flex:none}
+.arch .ar{opacity:.55}
 .scr .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:0} .scr .tx b{font-size:15px;line-height:1.3;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .scr .tx small{font-size:12px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scr .v{font-size:14px;white-space:nowrap;flex:none} .scr .v.plus{font-weight:600}
 
@@ -5527,7 +5526,6 @@ button.srow:hover{background:var(--hover)}
 .fapx.veil.ff{place-items:end end;background:rgba(12,12,16,.38)} .fapx.veil.ff .sheet{max-height:calc(100vh - 110px);transform-origin:bottom right;animation:fdalpiu 260ms cubic-bezier(.1,.75,.15,1)}
 .sheet{width:480px;max-width:calc(100% - 24px);max-height:calc(100vh - 40px);overflow:auto;background:var(--card);color:var(--ink);border-radius:16px;padding:18px 20px 16px;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 24px 70px rgba(0,0,0,.55);font-size:13.5px}
 .shh{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.shh .dot{width:9px;height:9px}
 .shh input{flex:1;min-width:0;background:none;border:0;outline:0;font:600 22px var(--fd);color:var(--ink);letter-spacing:-.01em;padding:2px 0;border-bottom:1px solid transparent}
 .shh input:focus{border-bottom-color:var(--line)}
 .shh input::placeholder{color:var(--faint)}
@@ -5710,6 +5708,10 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   // 8 dicembre 2026: i nomi delle due parti sono privati (risorse/personali.json, "finanza"): si leggono quando servono, dopo lo sblocco
   const domN = (k, alt) => ((window.KAIROS_PERSONALI || {}).finanza || {})[k] || alt;
   const DOM = {G: {get n() { return domN("G", "Personale"); }, c: "var(--pers)"}, B: {get n() { return domN("B", "Lavoro"); }, c: "var(--lav)"}};
+  // 2 gennaio 2027 (Francesco: «su tutte le app questi pallini non devono più esserci»): le due parti si riconoscono dalle icone di Goals, il germoglio e la cima, non da un pallino.
+  // Di una scadenza dice di chi è: entrate e tasse sono sempre della partita IVA
+  const segno = (d, px = 16) => `<i class="ar" style="--c:${DOM[d].c}">${H && H.AREA ? H.AREA(d === "G" ? "P" : "L", px) : ""}</i>`;
+  const domX = x => (x.id != null && (byId(x.id) || {}).dom) || "B";
   let TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
   const MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
   const MES3 = ["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
@@ -5866,15 +5868,17 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   /* ---------- icone ---------- */
   const sv = (p, s = 18, w = 1.8) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
   const IC = {
-    pan: sv('<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>', 17),
-    spese: sv('<path d="M7 3.5h10A1.5 1.5 0 0 1 18.5 5v15.5l-2.5-1.6-2.5 1.6-2.5-1.6-2.5 1.6-2.5-1.6V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M9 8.5h6M9 12h6M9 15.5h3"/>', 17),
+    // 2 gennaio 2027 (Francesco; mockup/icone-finance-mac-3.html, riga «Ora»): le cinque pagine hanno icone della stessa misura, 16 di lato le quadrate e circa 17 le tonde.
+    // In Spese ricorrenti e Resoconti l'arco finisce proprio sull'angolo della freccia
+    pan: sv('<rect x="4" y="4" width="6.5" height="16" rx="2.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2.2"/>', 17),
+    spese: sv('<path d="M3.7 10.9A8.4 8.4 0 0 1 19.9 8.3M19.9 3.8v4.5h-4.5"/><path d="M20.3 13.1A8.4 8.4 0 0 1 4.1 15.7M4.1 20.2v-4.5h4.5"/>', 17),
     gear: sv('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>', 17, 1.6),
     back: sv('<path d="M14.5 6l-6 6 6 6"/>', 18, 2), plus: sv('<path d="M12 5v14M5 12h14"/>', 21, 2.2),
     x: sv('<path d="M6 6l12 12M18 6L6 18"/>', 16, 2),
     box: sv('<rect x="3.5" y="4.5" width="17" height="4.5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/>', 15, 1.7),
-    ent: sv('<path d="M12 4v10M7.5 9.5L12 14l4.5-4.5"/><path d="M4 14.5v3A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5v-3"/>', 17),
-    anni: sv('<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.2 4.5v3.6h3.6"/><path d="M12 8v4.3l2.8 1.9"/>', 17),
-    tasse: sv('<path d="M4 9.5L12 4l8 5.5"/><path d="M5.5 10v7M10 10v7M14 10v7M18.5 10v7M3.5 20h17"/>', 17),
+    ent: sv('<path d="M12 3.7v9.8M8 9.7l4 4 4-4"/><path d="M4 14.3V16a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-1.7"/>', 17),
+    anni: sv('<path d="M3.72 12A8.28 8.28 0 1 0 12 3.72a8.97 8.97 0 0 0-6.2 2.52L3.72 8.32"/><path d="M3.72 3.72v4.6h4.6"/><path d="M12 7.6v4.7l3.1 2.1"/>', 17),
+    tasse: sv('<rect x="4" y="4" width="16" height="16" rx="5.5"/><path d="M9 15l6-6"/><path d="M9.2 9.2h.01M14.8 14.8h.01" stroke-width="2.8"/>', 17),
     chev: sv('<path d="M9.5 6l6 6-6 6"/>', 15, 2),
     casa: sv('<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 01-1.5 1.5H15v-6h-6v6H5.5A1.5 1.5 0 014 19z"/>', 23), scad: sv('<path d="M6.5 16.5V11a5.5 5.5 0 0111 0v5.5l1.5 1.5h-14z"/><path d="M10 20.5a2 2 0 004 0"/>', 23),   // la casa e la campanella della barra di Goals
     lock: sv('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>', 17),
@@ -5893,7 +5897,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
 
   /* ---------- pezzi ---------- */
   const filName = () => FIL().find(f => f[0] === S.dom)[1];
-  const mseg = () => `<div class="seg mseg">${FIL().map(([k, n]) => `<button data-dom="${k}" class="${S.dom === k ? "on" : ""}">${k !== "tutto" ? `<i class="dot" style="--c:${DOM[k].c}"></i>` : ""}${esc(n)}</button>`).join("")}</div>`;
+  const mseg = () => `<div class="seg mseg">${FIL().map(([k, n]) => `<button data-dom="${k}" class="${S.dom === k ? "on" : ""}">${k !== "tutto" ? segno(k) : ""}${esc(n)}</button>`).join("")}</div>`;
   /* 14 dicembre 2026 · i prossimi giorni, tre correzioni. (1) Sono «days» giorni da oggi compreso, non uno in più: con 30, dal 13 aprile al
      12 maggio, come dice la colonna; prima una spesa del 13 compariva due volte (13 aprile e 13 maggio). (2) Una spesa senza giorno conta
      nel mese in corso anche se il suo «primo del mese» è passato, ma solo se è un rinnovo: una spesa di ogni mese senza giorno contava
@@ -5912,7 +5916,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   const piHTML = x => `<button class="pi" data-id="${x.r.id}" style="--c:${DOM[x.r.dom].c}"><b>${esc(x.r.t)}${usdT(x.r)}</b><span class="a">${x.r.c ? eurS(x.r) : "—"}</span><small>${esc(sub(x.r))}</small></button>`;
   // le prime cinque nella barra di sinistra, sotto le caselle (1 gennaio 2027, F3 di mockup/senza-barra-finance.html): le stesse della colonna a destra, prima quelle con un giorno
   const barraSpese = ps => { const x = [...ps.filter(x => !x.nod), ...ps.filter(x => x.nod)].slice(0, 5);
-    return x.length ? `<div class="rlist"><div class="vet"><h4>Prossime spese</h4><div class="bol">${x.map(x => `<button class="nav cosa" data-id="${x.r.id}" data-tip="${esc(x.r.t)}" style="--c:${DOM[x.r.dom].c}"><i class="pd"></i><span class="nl">${esc(x.r.t)}</span><span class="rfin">${x.nod ? MES3[x.dt.getMonth()] : fD(x.dt)}</span></button>`).join("")}</div></div></div>` : ""; };
+    return x.length ? `<div class="rlist"><div class="vet"><h4>Prossime spese</h4><div class="bol">${x.map(x => `<button class="nav cosa" data-id="${x.r.id}" data-tip="${esc(x.r.t)}" style="--c:${DOM[x.r.dom].c}">${segno(x.r.dom, 18)}<span class="nl">${esc(x.r.t)}</span><span class="rfin">${x.nod ? MES3[x.dt.getMonth()] : fD(x.dt)}</span></button>`).join("")}</div></div></div>` : ""; };
   function listaProssimi() {
     const ps = prossimi(), by = {}; ps.filter(x => !x.nod).forEach(x => (by[x.dt.toDateString()] ||= []).push(x));
     const nod = ps.filter(x => x.nod);
@@ -5929,7 +5933,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     const parts = S.dom === "tutto"
       ? ["G", "B"].map(d => { const v = sum(attive().filter(r => r.dom === d).map(mens)); return {d, lbl: DOM[d].n, c: DOM[d].c, v, sub: `${Math.round(v / tot * 100)}% del totale`}; })
       : [...new Set(rs.map(r => r.cat))].map(c => { const v = sum(rs.filter(r => r.cat === c).map(mens)); return {lbl: c, v, sub: `${Math.round(v / (m || 1) * 100)}% di ${filName()}`}; }).sort((a, b) => b.v - a.v).slice(0, 3);
-    const lab = p => `<span class="lbl">${p.c ? `<i class="dot" style="--c:${p.c}"></i>` : ""}${esc(p.lbl)}</span>`;
+    const lab = p => `<span class="lbl">${p.d ? segno(p.d) : ""}${esc(p.lbl)}</span>`;
     const AC = {G: "#FF8A2E", B: "var(--lav)"};
     const tin = d => d ? ` tin" style="--ac:${AC[d]}` : "";
     const fc = p => `<div class="fc ${p.d ? "" : "nob"}${tin(p.d)}" ${p.d && S.dom === "tutto" ? `data-dom="${p.d}" role="button"` : ""}>${p.d ? obj(p.d, 128) : ""}${lab(p)}<b class="num">${eur(p.v, 0)}</b><span class="sub">${esc(p.sub)}</span></div>`;
@@ -5939,14 +5943,14 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   function boxMese(lbl, mo, rs) {
     const y = annoDi(mo), rin = rs.filter(r => aRate(r, mo, y)).sort((a, b) => b.c - a.c), base = baseMese(rs);
     return `<div class="box"><span class="lbl">${lbl}</span><div class="big2">${Cap(MESI[mo])} <small class="num">${eur(pesoMese(mo, rs, y), 0)}</small></div>
-      <div class="nxt">${rin.slice(0, 3).map(r => `<div class="two" data-id="${r.id}"><span><i class="dot" style="--c:${DOM[r.dom].c}"></i><b>${esc(r.t)}${usdT(r)}</b></span><span class="num">${eurS(r)}</span></div>`).join("")}
+      <div class="nxt">${rin.slice(0, 3).map(r => `<div class="two" data-id="${r.id}"><span>${segno(r.dom, 15)}<b>${esc(r.t)}${usdT(r)}</b></span><span class="num">${eurS(r)}</span></div>`).join("")}
         ${rin.length > 3 ? `<div class="two base"><span>${rin.length === 4 ? "e un altro" : `e altri ${rin.length - 3}`}</span><span class="num">${eur(sum(rin.slice(3).map(r => r.c)))}</span></div>` : ""}
         <div class="two base"><span>Le spese di ogni mese</span><span class="num">${eur(base)}</span></div></div></div>`;
   }
   function boxProssimo() {
     const ps = prossimi(400).filter(x => x.r.ogni > 1), x = ps[0]; if (!x) return `<div class="box"><span class="lbl">Il prossimo rinnovo</span><p class="txt">Nessun rinnovo con una data.</p></div>`;
     return `<div class="box"><span class="lbl">Il prossimo rinnovo</span><div class="big2">${x.nod ? Cap(MESI[x.dt.getMonth()]) : fD(x.dt)} <small class="when">${x.nod ? "giorno da definire" : traTxt(x.dt)}</small></div>
-      <div class="nxt"><div class="two" data-id="${x.r.id}"><span><i class="dot" style="--c:${DOM[x.r.dom].c}"></i><b>${esc(x.r.t)}${usdT(x.r)}</b></span><span class="num">${eurS(x.r)}</span></div>
+      <div class="nxt"><div class="two" data-id="${x.r.id}"><span>${segno(x.r.dom, 15)}<b>${esc(x.r.t)}${usdT(x.r)}</b></span><span class="num">${eurS(x.r)}</span></div>
         ${ps.slice(1, 3).map(y => `<div class="two base" data-id="${y.r.id}"><span>${quando(y)} · ${esc(y.r.t)}${usdT(y.r)}</span><span class="num">${eurS(y.r)}</span></div>`).join("")}</div></div>`;
   }
   function pesanti(rs) {
@@ -5966,10 +5970,10 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
       <p class="note">Ogni mese partono <b>${eur(sum(fissi.map(r => r.c)))}</b> (${nSp(fissi.length)}). Il resto sono i rinnovi, mese per mese qui sotto.</p>
       <div class="ym">${MESI.map((n, i) => { const rin = rs.filter(r => aRate(r, i, annoDi(i))).sort((a, b) => b.c - a.c);
         return `<div class="ymc ${i === TODAY.getMonth() ? "cur" : ""}" data-ym="${i}"><h5>${Cap(n)}<span>${eur(pesi[i], 0)}</span></h5>
-          ${rin.map(r => `<p data-id="${r.id}"><i class="dot" style="--c:${DOM[r.dom].c}"></i><i>${esc(r.t)}${usdT(r)}${r.tipo === "budget" ? ` <small>· budget</small>` : pluri(r) ? ` <small>· ${ogniTxt(r.ogni).toLowerCase()}</small>` : ""}</i><span>${r.c ? eurS(r) : "—"}</span></p>`).join("") || `<p class="base"><i>Solo le spese di ogni mese</i></p>`}</div>`; }).join("")}</div>
+          ${rin.map(r => `<p data-id="${r.id}">${segno(r.dom, 14)}<i>${esc(r.t)}${usdT(r)}${r.tipo === "budget" ? ` <small>· budget</small>` : pluri(r) ? ` <small>· ${ogniTxt(r.ogni).toLowerCase()}</small>` : ""}</i><span>${r.c ? eurS(r) : "—"}</span></p>`).join("") || `<p class="base"><i>Solo le spese di ogni mese</i></p>`}</div>`; }).join("")}</div>
       ${nod.length ? `<div class="h2" style="margin-top:36px"><h2>Senza un mese</h2></div>
         <p class="note" style="margin:-6px 0 14px">Non hanno un mese: aprile e dagli la prossima data, entrano nell'anno da sole.</p>
-        <div class="list">${nod.map(r => `<button class="row" data-id="${r.id}"><i class="dot" style="--c:${DOM[r.dom].c}"></i><span class="t">${esc(r.t)}${usdT(r)}</span><span class="s">${ogniTxt(r.ogni).toLowerCase()}</span><span class="v">${eurS(r)}</span><span class="chev">${IC.chev}</span></button>`).join("")}</div>` : ""}
+        <div class="list">${nod.map(r => `<button class="row" data-id="${r.id}">${segno(r.dom)}<span class="t">${esc(r.t)}${usdT(r)}</span><span class="s">${ogniTxt(r.ogni).toLowerCase()}</span><span class="v">${eurS(r)}</span><span class="chev">${IC.chev}</span></button>`).join("")}</div>` : ""}
     </section>`;
   }
 
@@ -6181,8 +6185,8 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
         <div class="nxt">${cls.slice(0, 3).map(x => `<div class="two"><span><b>${esc(x.c)}</b>&nbsp;· ${Math.round(x.v / (d.E || 1) * 100)}%</span><span class="num">${eur(x.v, 0)}</span></div>`).join("") || `<div class="two base"><span>Nessun incasso segnato</span><span></span></div>`}
           ${cls.length > 3 ? `<div class="two base"><span>${cls.length === 4 ? "e un altro" : `e altri ${cls.length - 3}`}</span><span class="num">${eur(sum(cls.slice(3).map(x => x.v)), 0)}</span></div>` : ""}</div></div>
       <div class="box"><span class="lbl">Spese ricorrenti</span><div class="big2"><span class="num">${eur(d.Sp, 0)}</span> <small>${eur(d.Sp / 12, 0)} al mese</small></div>
-        <div class="nxt"><div class="two"><span><i class="dot" style="--c:${DOM.G.c}"></i><b>${esc(DOM.G.n)}</b></span><span class="num">${eur(spG, 0)}</span></div>
-          <div class="two"><span><i class="dot" style="--c:${DOM.B.c}"></i><b>${esc(DOM.B.n)}</b></span><span class="num">${eur(spB, 0)}</span></div>
+        <div class="nxt"><div class="two"><span>${segno("G", 15)}<b>${esc(DOM.G.n)}</b></span><span class="num">${eur(spG, 0)}</span></div>
+          <div class="two"><span>${segno("B", 15)}<b>${esc(DOM.B.n)}</b></span><span class="num">${eur(spB, 0)}</span></div>
           <div class="two base"><span>Il mese più caro: ${MESI[caro]}</span><span class="num">${eur(d.spe[caro], 0)}</span></div></div></div>
       <div class="box"><span class="lbl">Tasse e contributi pagati</span><div class="big2"><span class="num">${eur(d.T, 0)}</span> <small>${d.E ? Math.round(d.T / d.E * 100) + "% delle entrate" : ""}</small></div>
         <div class="nxt"><div class="two"><span><b>Contributi INPS</b></span><span class="num">${eur(tInps, 0)}</span></div>
@@ -6232,7 +6236,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     const {tot, gruppi} = scadGruppi();
     const quandoS = (x, g) => x.nod ? "giorno da definire" : `${g === "Questa settimana" ? GGL[(x.dt.getDay() + 6) % 7] + " " : ""}${x.dt.getDate()} ${MES3[x.dt.getMonth()]}`;
     const cosa = x => x.k === "ent" ? "incasso" : x.k === "tasse" ? "stima" : ogniTxt(x.ogni).toLowerCase();
-    const riga = (x, g) => `<button class="scr" ${x.k === "tasse" ? `data-go="tasse"` : x.k === "ent" ? `data-ent="${esc(x.ent)}"` : `data-id="${esc(x.id)}"`} style="--c:var(--c-${x.k})"><i class="dot"></i><span class="tx"><b>${esc(x.t)}</b><small>${quandoS(x, g)} · ${cosa(x)}</small></span><span class="v num ${x.v > 0 ? "plus" : ""}">${x.st ? "≈ " + eur(-x.v, 0) : `${x.v > 0 ? "+" : "−"} ${eur(Math.abs(x.v))}`}</span></button>`;
+    const riga = (x, g) => `<button class="scr" ${x.k === "tasse" ? `data-go="tasse"` : x.k === "ent" ? `data-ent="${esc(x.ent)}"` : `data-id="${esc(x.id)}"`} style="--c:var(--c-${x.k})">${segno(domX(x), 18)}<span class="tx"><b>${esc(x.t)}</b><small>${quandoS(x, g)} · ${cosa(x)}</small></span><span class="v num ${x.v > 0 ? "plus" : ""}">${x.st ? "≈ " + eur(-x.v, 0) : `${x.v > 0 ? "+" : "−"} ${eur(Math.abs(x.v))}`}</span></button>`;
     return `<div class="page"><div class="top"><h1>Scadenze</h1>${pset}</div>
     ${gruppi.length ? `<div class="scgh">I prossimi 30 giorni</div><div class="sctot"><div><span class="lbl">Entrano</span><b class="num">${eur(tot.entra, 0)}</b></div><div><span class="lbl">Escono</span><b class="num">${eur(tot.esce, 0)}</b></div></div>
     ${gruppi.map(g => `<div class="scgh">${g.gruppo}<span>${g.xs.length}</span></div><div class="scgr">${g.xs.map(x => riga(x, g.gruppo)).join("")}</div>`).join("")}`
@@ -6265,7 +6269,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     <section class="blk solomac">
       <div class="h2"><h2>I prossimi 30 giorni</h2><span class="leg"><span>entrano <b class="num" style="color:var(--ink)">${eur(entra, 0)}</b></span><span>escono <b class="num" style="color:var(--ink)">${eur(esce, 0)}</b></span></span></div>
       <div class="p30 list">${ev.map(x =>
-        `<${x.st ? "div" : "button"} class="row er" ${x.id != null ? `data-id="${x.id}"` : ""} ${x.ent != null ? `data-ent="${x.ent}"` : ""} style="--c:var(--c-${x.k})"><span class="dd">${x.nod ? MES3[x.dt.getMonth()] : fD(x.dt)}</span><i class="dot"></i><span class="t">${esc(x.t)}</span><span class="f">${{ent: "Entrata", spese: "Spesa", tasse: "Tasse"}[x.k]}</span><span class="nx ${x.nod ? "tbd" : ""}">${x.nod ? "giorno da definire" : traTxt(x.dt)}</span><span class="v ${x.v > 0 ? "plus" : ""}">${x.v > 0 ? "+" : "−"} ${eur(Math.abs(x.v))}</span>${x.st ? "" : chevB}</${x.st ? "div" : "button"}>`).join("") || `<p class="note" style="margin:10px 12px">Niente nei prossimi 30 giorni.</p>`}</div>
+        `<${x.st ? "div" : "button"} class="row er" ${x.id != null ? `data-id="${x.id}"` : ""} ${x.ent != null ? `data-ent="${x.ent}"` : ""} style="--c:var(--c-${x.k})"><span class="dd">${x.nod ? MES3[x.dt.getMonth()] : fD(x.dt)}</span>${segno(domX(x), 17)}<span class="t">${esc(x.t)}</span><span class="f">${{ent: "Entrata", spese: "Spesa", tasse: "Tasse"}[x.k]}</span><span class="nx ${x.nod ? "tbd" : ""}">${x.nod ? "giorno da definire" : traTxt(x.dt)}</span><span class="v ${x.v > 0 ? "plus" : ""}">${x.v > 0 ? "+" : "−"} ${eur(Math.abs(x.v))}</span>${x.st ? "" : chevB}</${x.st ? "div" : "button"}>`).join("") || `<p class="note" style="margin:10px 12px">Niente nei prossimi 30 giorni.</p>`}</div>
     </section>
     ${mesiEU(all)}
     </div>`;
@@ -6283,7 +6287,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   }
   const VISTE = [["a", "Per categoria"], ["b", "Per frequenza"], ["c", "Per scadenza"]];
   const vseg = () => `<div class="seg vseg">${VISTE.map(([k, l]) => `<button data-sp="${k}" class="${S.sp === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
-  const dotOf = r => S.dom === "tutto" ? `<i class="dot" style="--c:${DOM[r.dom].c}"></i>` : "";
+  const dotOf = r => S.dom === "tutto" ? segno(r.dom, 17) : "";
   const chevB = `<span class="chev">${IC.chev}</span>`;
   function vSpese() {
     const doms = S.dom === "tutto" ? ["G", "B"] : [S.dom], arch = R.filter(r => r.arch && doms.includes(r.dom)), rs = rows();
@@ -6299,7 +6303,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   function spCat(doms) {
     const tutte = sum(attive().filter(r => doms.includes(r.dom)).map(mens)) || 1;
     return doms.map(d => { const rs = attive().filter(r => r.dom === d), cats = [...new Set(rs.map(r => r.cat))];
-      return `<div class="grp"><h3><i class="dot" style="--c:${DOM[d].c};width:9px;height:9px"></i>${esc(DOM[d].n)}</h3><p class="sub num">${eur(sum(rs.map(mens)))} al mese · ${eur(sum(rs.map(mens)) * 12)} l'anno</p>
+      return `<div class="grp"><h3>${segno(d, 18)}${esc(DOM[d].n)}</h3><p class="sub num">${eur(sum(rs.map(mens)))} al mese · ${eur(sum(rs.map(mens)) * 12)} l'anno</p>
         ${cats.map(c => { const it = rs.filter(r => r.cat === c);
           return `<div class="cath"><b>${esc(c)}</b><span class="num">${eur(sum(it.map(mens)))} al mese · ${(q => q < 1 ? "meno dell'1" : Math.round(q))(sum(it.map(mens)) / tutte * 100)}%</span></div><div class="list">${it.map(r => { const nx = prossimaTxt(r);
             return `<button class="row er" data-id="${r.id}"><span class="t">${esc(r.t)}${usdT(r)}</span>${r.nota ? `<i class="flag" data-ftip="${esc(r.nota)}"></i>` : ""}<span class="f">${ogniTxt(r.ogni)}</span><span class="nx ${/definire/.test(nx) ? "tbd" : ""}">${esc(nx)}</span><span class="v">${r.c ? eurS(r) : "—"}</span>${chevB}</button>`; }).join("")}</div>`; }).join("")}</div>`; }).join("");
@@ -6337,7 +6341,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     const doms = S.dom === "tutto" ? ["G", "B"] : [S.dom], arch = R.filter(r => r.arch && doms.includes(r.dom));
     return `<div class="page"><div class="shd"><h1>Archivio</h1></div>
       <p class="note" style="margin:6px 0 24px">Le spese che non paghi più: fuori dai conti. Con Ripristina tornano attive.</p>
-      ${arch.length ? `<div class="list arch">${arch.map(r => `<div class="row"><i class="dot" style="--c:${DOM[r.dom].c};opacity:.55"></i><span class="t">${esc(r.t)}${usdT(r)}</span><span class="s">${esc(r.cat)} · ${ogniTxt(r.ogni).toLowerCase()}</span><span class="v">${eurS(r)}</span><button class="rip" data-rip="${r.id}">Ripristina</button></div>`).join("")}</div>`
+      ${arch.length ? `<div class="list arch">${arch.map(r => `<div class="row">${segno(r.dom)}<span class="t">${esc(r.t)}${usdT(r)}</span><span class="s">${esc(r.cat)} · ${ogniTxt(r.ogni).toLowerCase()}</span><span class="v">${eurS(r)}</span><button class="rip" data-rip="${r.id}">Ripristina</button></div>`).join("")}</div>`
         : `<p class="note">Niente in archivio${S.dom === "tutto" ? "" : " per " + esc(filName())}.</p>`}</div>`;
   }
 
@@ -6376,7 +6380,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
       </div>
       <div class="sgh">Le cifre esatte</div><div class="sgrp">${srow("Il commercialista", "Qui sono stime, per vedere quando e quanto in anticipo. Le cifre da pagare le dà lui", `<em>le cifre vere</em>`)}</div>`;
     const spese = `<div class="sgh">Di chi</div><div class="sgrp">${["G", "B"].map(d => { const n = attive().filter(r => r.dom === d).length;
-        return `<div class="srow"><span class="nm"><i class="dot" style="--c:${DOM[d].c};width:9px;height:9px"></i><b>${esc(DOM[d].n)}</b></span><em>${nSp(n)}</em></div>`; }).join("")}</div>
+        return `<div class="srow"><span class="nm">${segno(d, 18)}<b>${esc(DOM[d].n)}</b></span><em>${nSp(n)}</em></div>`; }).join("")}</div>
       ${["G", "B"].map(d => { const cs = [...new Set(attive().filter(r => r.dom === d).map(r => r.cat))]; if (!cs.length) return "";
         return `<div class="sgh">Categorie di ${esc(DOM[d].n)}</div><div class="sgrp">${cs.map(c => { const n = attive().filter(r => r.dom === d && r.cat === c).length;
           return `<div class="srow"><span><b>${esc(c)}</b></span><em>${nSp(n)}</em></div>`; }).join("")}</div>`; }).join("")}`;
@@ -6418,7 +6422,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     if (!S.sez) S.sez = SEZ.some(s => s[0] === S.home) ? S.home : "pan";
     if (S.anno == null) S.anno = TODAY.getFullYear();
     const old = face.querySelector(".fscroll"), keep = old && !S.top ? old.scrollTop : 0; S.top = false;
-    const fsel = `<div class="cvsel fsel" style="${SENZA_FILTRO.includes(S.sez) ? "visibility:hidden" : ""}"><button class="cvbtn" aria-haspopup="menu" aria-label="Filtro: ${esc(filName())}">${S.dom !== "tutto" ? `<span class="dot" style="background:${DOM[S.dom].c}"></span>` : ""}${esc(filName())}${H.FIC}</button><div class="pmenu cvmenu" role="menu">${FIL().map(([k, l]) => `<span role="menuitem" tabindex="0" data-dom="${k}" class="${S.dom === k ? "on" : ""}">${k === "tutto" ? `<span class="dot fall"></span>` : `<span class="dot" style="background:${DOM[k].c}"></span>`}${esc(l)}</span>`).join("")}</div></div>`;
+    const fsel = `<div class="cvsel fsel" style="${SENZA_FILTRO.includes(S.sez) ? "visibility:hidden" : ""}"><button class="cvbtn" aria-haspopup="menu" aria-label="Filtro: ${esc(filName())}">${S.dom !== "tutto" ? segno(S.dom) : ""}${esc(filName())}${H.FIC}</button><div class="pmenu cvmenu" role="menu">${FIL().map(([k, l]) => `<span role="menuitem" tabindex="0" data-dom="${k}" class="${S.dom === k ? "on" : ""}">${k === "tutto" ? "" : segno(k)}${esc(l)}</span>`).join("")}</div></div>`;
     const nav = (k, n, ic, cls = "") => `<button class="nav ${cls} ${onSez(k) ? "on" : ""}" data-s="${k}"><span class="nci">${ic}</span><span class="nl">${n}</span>${k === "pan" ? `<span class="nsm">${MESI[TODAY.getMonth()]} ${TODAY.getFullYear()}</span>` : ""}</button>`;
     // 1 gennaio 2027 (Francesco, mockup/pannelli-telefono.html): sul telefono il primo tasto dice la pagina in cui sei e apre le altre, come in Goals; in Scadenze dice quella da cui vieni e ci torna
     if (S.sez !== "scad") S.prima = S.sez;
@@ -6605,8 +6609,8 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     const AVV = [["def", `Come nelle Impostazioni (${({"0": "il giorno", "1": "1 giorno prima", "3": "3 giorni prima", "7": "1 settimana prima"})[S.avv]})`], ["0", "Il giorno"], ["1", "1 giorno prima"], ["3", "3 giorni prima"], ["7", "1 settimana prima"], ["14", "2 settimane prima"], ["no", "Nessun avviso"]];
     const hint = !E.data ? "Non ha una data: scegline una e la spesa entra nei mesi." : E.nod && !E.ytouched ? "C'è solo il mese: scegli il giorno." : dub ? "C'è solo il mese: conferma l'anno." : +E.ogni === 1 ? "Poi ogni mese lo stesso giorno, da sola." : "Quando passa, si sposta da sola alla volta dopo.";
     v.innerHTML = `<div class="sheet" role="dialog" aria-label="${nuova ? "Nuova spesa" : esc(E.t)}">
-      <div class="shh"><i class="dot" style="--c:${DOM[E.dom].c}"></i><input data-f="t" value="${esc(E.t)}" placeholder="Nome della spesa" autocomplete="off"><button class="x" data-x aria-label="Chiudi">${IC.x}</button></div>
-      <div class="fld"><span>Di chi</span><div class="seg">${["G", "B"].map(d => `<button data-sdom="${d}" class="${E.dom === d ? "on" : ""}"><i class="dot" style="--c:${DOM[d].c}"></i>${esc(DOM[d].n)}</button>`).join("")}</div></div>
+      <div class="shh">${segno(E.dom, 20)}<input data-f="t" value="${esc(E.t)}" placeholder="Nome della spesa" autocomplete="off"><button class="x" data-x aria-label="Chiudi">${IC.x}</button></div>
+      <div class="fld"><span>Di chi</span><div class="seg">${["G", "B"].map(d => `<button data-sdom="${d}" class="${E.dom === d ? "on" : ""}">${segno(d)}${esc(DOM[d].n)}</button>`).join("")}</div></div>
       <div class="fld"><span>Categoria</span>${E.catNew ? `<input class="in" data-f="cat" value="${esc(E.cat)}" placeholder="Nome della categoria" autocomplete="off">`
         : `<select class="in" data-fs="cat">${cats.map(c => `<option ${c === E.cat ? "selected" : ""}>${esc(c)}</option>`).join("")}<option value="__new">+ Nuova categoria…</option></select>`}</div>
       <div class="sdiv"></div>
@@ -6732,7 +6736,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   function drawEnt(first) {
     const v = veil(), nuova = EE.id == null, clienti = [...new Set(ENT.map(e => e.cl))].sort();
     v.innerHTML = `<div class="sheet" role="dialog" aria-label="${nuova ? "Nuova entrata" : esc(EE.cl)}">
-      <div class="shh"><i class="dot" style="--c:var(--fin)"></i><input data-g="cl" value="${esc(EE.cl)}" placeholder="Cliente" autocomplete="off" list="fclienti"><datalist id="fclienti">${clienti.map(c => `<option value="${esc(c)}">`).join("")}</datalist><button class="x" data-x aria-label="Chiudi">${IC.x}</button></div>
+      <div class="shh">${segno("B", 20)}<input data-g="cl" value="${esc(EE.cl)}" placeholder="Cliente" autocomplete="off" list="fclienti"><datalist id="fclienti">${clienti.map(c => `<option value="${esc(c)}">`).join("")}</datalist><button class="x" data-x aria-label="Chiudi">${IC.x}</button></div>
       <div class="fld"><span>Cosa</span><input class="in" data-g="t" value="${esc(EE.t)}" placeholder="Il lavoro, la fattura" autocomplete="off"></div>
       <div class="sdiv"></div>
       <div class="fld"><span>Quanto</span><div class="ln"><span class="cash"><input class="in" data-g="c" inputmode="decimal" value="${EE.c === "" ? "" : esc(String(EE.c).replace(".", ","))}" placeholder="0"><i>€</i></span><span class="calc num" id="calc2">${calcEnt()}</span></div></div>
@@ -7277,7 +7281,7 @@ const hrange = (a, b) => ORE.v !== "12" ? `${hhmm(a)} – ${hhmm(b)}` : ap(a) ==
 const dur = m => m >= 60 ? (m % 60 ? `${Math.floor(m/60)} h ${m%60}` : `${m/60} h`) : `${m} min`;
 const ore = h => (Math.round(h*10)/10).toString().replace(".", EN ? "." : ",");
 const areaColor = a => a === "P" ? "var(--pers)" : "var(--lav)";
-const adot = a => `<span class="dot" style="background:${areaColor(a)}"></span>`;
+const adot = (a, px = 16) => `<i class="adot" style="--c:${areaColor(a)}">${ICO(ICO_AREA[a === "P" ? "P" : "L"], px, 1.8)}</i>`;
 const st = (k, map=STATI_AZ) => `<span class="st ${k}"><i></i>${map[k]}</span>`;
 const ringCls = a => ({da_ripianificare:"rip", in_corso:"half", in_attesa:"wait", bloccata:"bloc", fatta:"done", pianificata:"plan"}[a.stato] || "");
 const OPEN = ["da_fare","in_corso","in_attesa","bloccata"];
@@ -7578,7 +7582,7 @@ const FIN_31 = KMARK("cal31", "31");   // 9 dicembre 2026: privato anche il 31 (
 const FINBTN = () => `<button class="ibtn ntk ntf" data-fin title="${T("Apri Kairos Finance", "Open Kairos Finance")}" aria-label="${T("Apri Kairos Finance", "Open Kairos Finance")}">${KF.ICONA}</button>`;
 const FINHOST = {render: () => render(), face: f => { casa(f); goFace(f); }, passi: () => histSync(), suono: () => K.suono.premi(),
   profilo: () => profiloHtml(), profiloLega: r => profiloLega(r), profiloTit: () => T("Profilo", "Profile"), avatar: px => AVATAR(px),   // 26 dicembre 2026: il Profilo è la stessa pagina nelle tre app
-  PANEL: (l, o, px) => PANEL(l, o, px), get FIC() { return FIC; }, KAI: FIN_KAI, CAL31: FIN_31, get PLUS() { return ICO("plus", 22, 2.4); },
+  PANEL: (l, o, px) => PANEL(l, o, px), AREA: (a, px) => ICO(ICO_AREA[a], px, 1.8), get FIC() { return FIC; }, KAI: FIN_KAI, CAL31: FIN_31, get PLUS() { return ICO("plus", 22, 2.4); },
   // 10 dicembre 2026: le notifiche di Finance su questo dispositivo (Impostazioni › Notifiche di Finance). az: "on", "off" o niente
   notif(){ const st = PUSH.st;
     if (window.KAIROS_MAC) return {testo: T("Sul Mac non arrivano ancora: arrivano sul telefono, dall'app Kairos Finance", "Not on the Mac yet: they arrive on the phone, from the Kairos Finance app")};
@@ -7678,8 +7682,8 @@ const FLAB = EN ? {tutto:"All", P:"Personal", L:"Work"} : {tutto:"Tutto", P:"Per
 /* 5 dicembre 2026: nella barra in alto il filtro è un selettore come quello della vista del Calendario; al posto della freccia
    il segno del filtro, tre righe che passando sopra si rovesciano (la più corta va in cima), come la freccia che gira */
 const FIC = `<svg class="fic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path class="f1" d="M4 7h16"/><path class="f2" d="M7 12h10"/><path class="f3" d="M10 17h4"/></svg>`;
-const FSEL = () => `<div class="cvsel fsel"><button class="cvbtn" aria-haspopup="menu" aria-label="${T("Filtro", "Filter")}: ${FLAB[state.filter]}">${state.filter !== "tutto" ? adot(state.filter) : ""}${FLAB[state.filter]}${FIC}</button><div class="pmenu cvmenu" role="menu">${[["tutto",FLAB.tutto],["P",FLAB.P],["L",FLAB.L]].map(([k, l]) => `<span role="menuitem" tabindex="0" data-fsel="${k}" class="${state.filter === k ? "on" : ""}">${k === "tutto" ? `<span class="dot fall"></span>` : adot(k)}${l}</span>`).join("")}</div></div>`;
-const pills = () => phoneMQ.matches ? `<button class="hbtn" data-fmenu aria-label="${T("Filtro", "Filter")}: ${FLAB[state.filter]}">${state.filter !== "tutto" ? adot(state.filter) : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>`}<span class="hbl">${FLAB[state.filter]}</span></button>` : `<div class="pills">${[["tutto",FLAB.tutto],["P",FLAB.P],["L",FLAB.L]].map(([k,l]) => `<button data-f="${k}" class="${state.filter===k?"on":""}">${k!=="tutto"?adot(k):""}${l}</button>`).join("")}</div>`;
+const FSEL = () => `<div class="cvsel fsel"><button class="cvbtn" aria-haspopup="menu" aria-label="${T("Filtro", "Filter")}: ${FLAB[state.filter]}">${state.filter !== "tutto" ? adot(state.filter) : ""}${FLAB[state.filter]}${FIC}</button><div class="pmenu cvmenu" role="menu">${[["tutto",FLAB.tutto],["P",FLAB.P],["L",FLAB.L]].map(([k, l]) => `<span role="menuitem" tabindex="0" data-fsel="${k}" class="${state.filter === k ? "on" : ""}">${k === "tutto" ? "" : adot(k)}${l}</span>`).join("")}</div></div>`;
+const pills = () => phoneMQ.matches ? `<button class="hbtn" data-fmenu aria-label="${T("Filtro", "Filter")}: ${FLAB[state.filter]}">${state.filter !== "tutto" ? adot(state.filter, 20) : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>`}<span class="hbl">${FLAB[state.filter]}</span></button>` : `<div class="pills">${[["tutto",FLAB.tutto],["P",FLAB.P],["L",FLAB.L]].map(([k,l]) => `<button data-f="${k}" class="${state.filter===k?"on":""}">${k!=="tutto"?adot(k):""}${l}</button>`).join("")}</div>`;
 /* passaggio di pagina con la View Transitions API: il contenuto vecchio esce in fretta (kit.leave), il nuovo
    entra dal lato verso cui vai (kit.land), durata dalla distanza; la barra resta ferma. Senza API o con
    "riduci movimento": cambio secco. */
@@ -9698,7 +9702,7 @@ const dpRow = a => { const b = a.stato === "pianificata" && blocksAhead(a.id)[0]
   return `<div class="act" ${b ? "" : `draggable="true"`} data-a="${a.id}" title="${esc(mdRiga(a.nota))}"><span class="ring ${ringCls(a)}" data-done="${a.id}" role="checkbox" aria-checked="false" aria-label="${T("Segna come fatta", "Mark as done")}"></span><span class="t">${esc(a.t)}${fermaS(a)}</span><span class="d ${b ? "cal" : ""}">${b ? promLblD(fromKey(b.date), b.s) : dur(a.dur)}</span><button class="dove" data-dove="${a.id}" aria-haspopup="menu">${T("Dove va?", "Where does it go?")}</button></div>`; };
 const dpQuante = n => n === 1 ? T("azione senza obiettivo", "action without a goal") : T("azioni senza obiettivo", "actions without a goal");
 function dpMenu(){
-  const voce = (k, ar, t, s = "") => `<button data-va="${esc(k)}"><i style="--a:${areaColor(ar)}"></i>${esc(t)}${s ? `<small>${esc(s)}</small>` : ""}</button>`;
+  const voce = (k, ar, t, s = "") => `<button data-va="${esc(k)}">${adot(ar)}${esc(t)}${s ? `<small>${esc(s)}</small>` : ""}</button>`;
   return `<div class="dvm">${["L", "P"].map(ar => { const v = goals.filter(g => g.area === ar && vivoG(g)).map(g => voce(g.id, ar, g.breve || g.titolo))
       .concat(milestones.filter(m => !m.goal && m.da && m.area === ar && !["raggiunto", "abbandonato"].includes(m.stato)).map(m => voce(m.id, ar, m.breve || m.titolo, T("progetto", "project"))), ar === "L" ? clients.map(c => voce(c.id, ar, c.nome, T("cliente", "client"))) : []);
     return v.length ? `<div class="ph">${AREA[ar]}</div>${v.join("")}` : ""; }).join("")}<hr><button data-va="prom">${ICO("bell", 14, 1.8)}${T("È un promemoria", "It's a reminder")}</button></div>`;
@@ -9786,7 +9790,7 @@ function azmPannello(a){
   if (v === "scadenza") return `<div class="azp"><div class="ph">${T("Scadenza", "Deadline")}</div><div class="dvm">${Array.from({length: 8}, (_, i) => addD(TD, i)).map((d, i) => voce("g:" + dueKey(d), "", i < 2 ? dayName(d) : dayShort(d), "", a.due === dueKey(d))).join("")}<hr>${voce("altro", "", T("Un altro giorno…", "Another day…"))}${a.due ? voce("g:", "", T("Togli la scadenza", "Remove the deadline")) : ""}</div></div>`;
   if (v === "durata") return `<div class="azp"><div class="ph">${T("Durata", "Duration")}</div><div class="dvm">${DURS.map(([m, l]) => voce("d:" + m, "", l, "", a.dur === m)).join("")}</div></div>`;
   if (v === "sposta") { const qui = goalOf(a), x = qui ? qui.id : a.ms;
-    const ob = (k, ar, t, s = "") => `<button data-azv="v:${esc(k)}"><i style="--a:${areaColor(ar)}"></i><span>${esc(t)}</span>${s ? `<small>${s}</small>` : ""}</button>`;
+    const ob = (k, ar, t, s = "") => `<button data-azv="v:${esc(k)}">${adot(ar)}<span>${esc(t)}</span>${s ? `<small>${s}</small>` : ""}</button>`;
     return `<div class="azp"><div class="dvm">${["L", "P"].map(ar => { const l = goals.filter(g => g.area === ar && vivoG(g) && g.id !== x).map(g => ob(g.id, ar, g.breve || g.titolo))
       .concat(milestones.filter(m => !m.goal && m.da && m.area === ar && m.id !== x && !["raggiunto", "abbandonato"].includes(m.stato)).map(m => ob(m.id, ar, m.breve || m.titolo, T("progetto", "project"))));
       return l.length ? `<div class="ph">${AREA[ar]}</div>${l.join("")}` : ""; }).join("") || `<div class="ph">${T("Non ci sono altri obiettivi", "There are no other goals")}</div>`}</div></div>`; }
@@ -9887,7 +9891,7 @@ function renderPlan(){
     ${gr.warn ? `<button class="pwarn" data-pw aria-label="${T("Nessun blocco questa settimana", "No blocks this week")}" data-tip="${T("Nessun blocco questa settimana", "No blocks this week")}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></button>` : ""}<div class="pcm">${gr.meta}</div>${segs(gr.n, gr.f, -1, gr.sc).replace(/^<span class="(seg|bar)/, `<span data-k="${gr.key}" class="pbar $1`)}`;   /* 3 dicembre 2026: segmenti come negli Obiettivi */
   const body = (state.pv === "elenco" || ph)
     ? `<div class="scroll" id="pscroll"><div class="plist"><button class="pseason" id="pseason"><b>${esc(SEASON.nome)}</b><span class="w">${Array.from({length:SN},(_,i)=>`<i class="${i<SEASON.settimana-1?"f":i===SEASON.settimana-1?"c":""}"></i>`).join("")}</span><em>${SEASON.settimana}/${SN} · ${T("obiettivi", "goals")} ›</em></button>${(false ? ["L","P","off"] : ["all"]).map(k => { const gs = k === "all" ? groups : k === "off" ? groups.filter(g => g.off) : groups.filter(g => !g.off && g.area === k); if (!gs.length) return "";
-      return `${k === "L" || k === "P" ? `<div class="pban"><div class="ph" style="${fotoBg(k)}"></div><b>${AREA[k]}</b></div>` : ""}${gs.map((gr, i) => `${ph && state.filter !== "L" && state.filter !== "P" && (i === 0 || gs[i - 1].area !== gr.area) ? `<div class="pgh"><i data-ar="${gr.area}"></i>${AREA[gr.area]}</div>` : ""}<section class="goal hov" data-ar="${gr.area}"><div class="pch">${head(gr)}</div><div class="acts">${actList(gr.key, gr.open)}</div></section>`).join("")}`; }).join("")}</div></div>`
+      return `${k === "L" || k === "P" ? `<div class="pban"><div class="ph" style="${fotoBg(k)}"></div><b>${AREA[k]}</b></div>` : ""}${gs.map((gr, i) => `${ph && state.filter !== "L" && state.filter !== "P" && (i === 0 || gs[i - 1].area !== gr.area) ? `<div class="pgh">${adot(gr.area)}${AREA[gr.area]}</div>` : ""}<section class="goal hov" data-ar="${gr.area}"><div class="pch">${head(gr)}</div><div class="acts">${actList(gr.key, gr.open)}</div></section>`).join("")}`; }).join("")}</div></div>`
     : false   // Piano con le foto: messo da parte il 1 dicembre 2026, da ripensare
     ? `<div class="board pfoto">${["L","P"].map(ar => { const gs = groups.filter(g => !g.off && g.area === ar); if (!gs.length) return "";
         return `<div class="pgrp"><div class="ph" style="${fotoBg(ar, "linear-gradient(180deg,rgba(14,14,18,.10),rgba(14,14,18,.35) 40%,rgba(14,14,18,.80))")}"></div><div class="pgl"><b>${AREA[ar]}</b><span class="cn">${gs.length}</span></div><div class="pgc">${gs.map(gr => `<section class="pc hov"><div class="pch">${head(gr)}</div><div class="pcb">${actList(gr.key, gr.open)}</div></section>`).join("")}</div></div>`; }).join("")}
@@ -12543,7 +12547,7 @@ function renderReview(){
         const done = blocks.filter(b => mine(A(b.a)) && A(b.a).stato === "fatta").reduce((s,b)=>s+b.dur,0), plan = blocks.filter(b => mine(A(b.a))).reduce((s,b)=>s+b.dur,0);
         const sel = state.rev[x.id] || x.proposto;
         const mk = blocks.filter(b => mine(A(b.a))).sort((p, q) => p.d - q.d || p.s - q.s).map(b => { const st = A(b.a).stato; return `<i class="${st === "fatta" ? "" : st === "da_ripianificare" ? "m" : "p"}" style="width:${b.dur/60*22}px" title="${esc(A(b.a).t)}"></i>`; }).join("");
-        return `<div class="rg"><div class="t">${adot(x.area)}${esc(x.titolo)}</div>${mk ? `<div class="hmarks">${mk}</div>` : ""}<div class="k">${ore(done/60)}${T(" di ", " of ")}${ore(plan/60)}${T(" h fatte", " h done")}</div>
+        return `<div class="rg"><div class="t">${adot(x.area, 18)}${esc(x.titolo)}</div>${mk ? `<div class="hmarks">${mk}</div>` : ""}<div class="k">${ore(done/60)}${T(" di ", " of ")}${ore(plan/60)}${T(" h fatte", " h done")}</div>
           ${x.proposto!==x.stato?`<div class="p">${x.proposto === "raggiunto" ? T(`Kairos propone «${STATI_OB.raggiunto}»: hai finito tutto.`, `Kairos suggests “${STATI_OB.raggiunto}”: you've finished everything.`) : T(`Kairos propone «${STATI_OB[x.proposto]}»: il ritmo è sotto il previsto.`, `Kairos suggests “${STATI_OB[x.proposto]}”: the pace is below plan.`)}</div>`:""}
           <div class="choice">${Object.keys(STATI_OB).map(k => `<button class="${sel===k?"on":""}" data-r="${x.id}" data-k="${k}">${STATI_OB[k]}</button>`).join("")}</div></div>`; }).join("")}
       <p style="color:var(--faint);margin:22px 0 8px;font-size:12px">${T("Nota della settimana", "Note for the week")}</p><textarea class="field" id="rnota" placeholder="${T("Cosa ha funzionato, cosa no, cosa cambio", "What worked, what didn't, what I'll change")}">${esc(state.revNota ?? (RV[wk] && RV[wk].nota) ?? "")}</textarea>
