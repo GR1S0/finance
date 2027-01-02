@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "fin"; window.KAIROS_OTHER = "https://goals.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "cef307928761";</script>
+<script>window.KAIROS_VER = "9a40928f6619";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3520,8 +3520,8 @@ body.light{--vetro:color-mix(in srgb,var(--bg) 70%,transparent);--lastra:rgba(25
 .kapp.nb.ko > main > .board{margin-left:calc(-1*var(--lato));padding-left:calc(var(--lato) + 22px);scroll-padding-left:calc(var(--lato) + 22px)}
 /* su un tablet con la giornata aperta la barra torna stretta com'era (210 px): se no alla pagina restavano meno di 300 px */
 @media (max-width:1000px){ .kapp.nb.ko.withday{--lato:210px} :root body .kapp.nb.ko.withday > .rail{width:234px} .kapp.nb.ko.withday > .rail .nsm{display:none} :root body .kapp.nb.ko.withday > .rail .ncas .nav:not(.lar){padding-left:8px;padding-right:6px} }
-/* lo stesso in Finance, coi nomi delle caselle su due righe, e nel Calendario, che torna ai suoi 232 px */
-@media (max-width:1000px){ .fapp.nb.ko.withday{--lato:210px} :root body .fapp.nb.ko.withday > .rail{width:234px} .fapp.nb.ko.withday > .rail .nsm{display:none} .fapp.nb.ko.withday > .rail .ncas .nav:not(.lar) .nl{white-space:normal;line-height:1.1}
+/* lo stesso nel Calendario, che torna ai suoi 232 px */
+@media (max-width:1000px){
   .capp.nb.rs:not(.min){--lato:232px} :root body .capp.nb.rs:not(.min) > .csb{width:256px} }
 /* in mezzo scorre, e finisce sotto i vetri di sopra e di sotto, che lo sfocano: le pagine, il mese, Impostazioni e Profilo restano in vista anche in una finestra bassa.
    Niente sfumatura con una maschera: dentro una maschera il vetro non sfoca più quello che ha dietro */
@@ -3578,9 +3578,9 @@ body.light :where(.kapp,.capp,.fapp).nb > .rail .ncas .nav:not(.on),body.light .
 /* ----- il vetro nel resto dell'app, come nei mockup: una luce tenue del colore dell'app dietro la pagina, e di vetro i pannelli a destra e i menu. Sta da solo: si può togliere senza toccare la barra ----- */
 :is(.kapp,.capp,.fapp).nb{background:radial-gradient(56% 60% at 8% -8%,color-mix(in srgb,var(--vacc) 13%,transparent),transparent 72%),radial-gradient(50% 60% at 104% 104%,color-mix(in srgb,var(--vacc) 9%,transparent),transparent 72%),var(--bg)}
 :root body :where(.kapp,.capp,.fapp).nb > .ntb{background:none;border-bottom-color:transparent} :root body :where(.kapp,.capp,.fapp).nb > :is(main,.cmain){background:none}
-:root body :is(.kapp.withday > #day.day,.capp.rs > .rsb,.fapp.withday > .rsb){margin:8px 10px 10px 0;border:0!important;border-radius:22px;background:var(--lastra);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent),inset 0 1px 0 color-mix(in srgb,var(--ink) 8%,transparent)} #day.day{--side:transparent}
-:root body :is(.kapp.nb:not(.withday) > #day.day,.capp.nb:not(.rs) > .rsb,.fapp.nb:not(.withday) > .rsb,:where(.kapp,.capp,.fapp).nb .pmenu:not(.mmpop),:where(.kapp,.capp,.fapp).nb .kpanel){background:var(--vetro);-webkit-backdrop-filter:var(--sfoca);backdrop-filter:var(--sfoca);box-shadow:var(--orlo);border-color:transparent}
-:root body :is(.kapp.nb:not(.withday) > #day.day,.capp.nb:not(.rs) > .rsb,.fapp.nb:not(.withday) > .rsb,:where(.kapp,.capp,.fapp).nb .kpanel){border-radius:22px} :root body :where(.kapp,.capp,.fapp).nb .pmenu:not(.mmpop){border-radius:16px}
+:root body :is(.kapp.withday > #day.day,.capp.rs > .rsb){margin:8px 10px 10px 0;border:0!important;border-radius:22px;background:var(--lastra);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent),inset 0 1px 0 color-mix(in srgb,var(--ink) 8%,transparent)} #day.day{--side:transparent}
+:root body :is(.kapp.nb:not(.withday) > #day.day,.capp.nb:not(.rs) > .rsb,:where(.kapp,.capp,.fapp).nb .pmenu:not(.mmpop),:where(.kapp,.capp,.fapp).nb .kpanel){background:var(--vetro);-webkit-backdrop-filter:var(--sfoca);backdrop-filter:var(--sfoca);box-shadow:var(--orlo);border-color:transparent}
+:root body :is(.kapp.nb:not(.withday) > #day.day,.capp.nb:not(.rs) > .rsb,:where(.kapp,.capp,.fapp).nb .kpanel){border-radius:22px} :root body :where(.kapp,.capp,.fapp).nb .pmenu:not(.mmpop){border-radius:16px}
 }
 </style>
 </head>
@@ -5262,13 +5262,8 @@ window.KF = (() => {
   --c-pan:#5FBF8C;--c-ent:#2C9C93;--c-spese:#D9718B;--c-tasse:#7462D6;--c-anni:#8E9AAB;
   position:relative;height:100%;display:grid;grid-template-rows:56px minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
 .fapx{--fin:#F7C948;--fin-g:linear-gradient(150deg,#FFEBA6 0%,#F7C948 45%,#D9951A 100%);--fin-gl:linear-gradient(180deg,#FCE3A1 0%,#F7C948 45%,#E8AF31 100%);--fin-on:#452A08;--fin-hi:.55;--line2:color-mix(in srgb,var(--line) 70%,transparent)}
-&.withday{grid-template-columns:minmax(0,1fr) 300px}
 & > .ntb{grid-column:1/-1}
-& > .rail,& > main,& > .rsb{grid-row:2;min-height:0}
-& > .rsb{width:auto;padding:18px 16px 40px;overflow-y:auto;border-left:1px solid var(--line);background:var(--side);display:block}
-&:not(.withday) > .rsb{position:fixed;right:8px;top:64px;bottom:8px;width:300px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
-  transform:translateX(calc(100% + 16px));opacity:0;transition:transform .2s ease .3s,opacity .2s ease .3s}
-&:not(.withday):has(.ntrs:hover) > .rsb,&:not(.withday) > .rsb:hover,&:not(.withday) > .rsb.resta,&:not(.withday):has(.nbedge.r:hover) > .rsb{transform:none;opacity:1;transition-delay:0s}
+& > .rail,& > main{grid-row:2;min-height:0}
 & > main{grid-column:1;display:block;overflow:hidden}   /* la barra a sinistra è quella di vetro delle tre app: le sue regole stanno in index.html (1 gennaio 2027) */
 .fscroll{height:100%;overflow-y:auto;overscroll-behavior:contain}
 .ntb .ntf:hover{color:var(--fin)}
@@ -5301,7 +5296,8 @@ window.KF = (() => {
 .fc .sub{color:var(--muted);font-size:12.5px}
 .hero.e{--s1:13.5px;--s3:34px;--s5:88px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch;margin-bottom:16px}
 .hero .kpi.tot .lbl{font-size:var(--s1);letter-spacing:.08em}
-.hero .kpi.tot > b{display:block;font:600 var(--s5)/.95 var(--fd);letter-spacing:-.03em;margin:12px 0 14px}
+.hero .kpi.tot{container-type:inline-size}
+.hero .kpi.tot > b{display:block;white-space:nowrap;font:600 min(var(--s5),calc(100cqw / var(--ch,3)))/.95 var(--fd);letter-spacing:-.03em;margin:12px 0 14px}
 .hero .kpi.tot .yr{display:flex;align-items:baseline;gap:9px;font-size:var(--s1);color:var(--muted)}
 .hero .kpi.tot .yr b{font:600 var(--s3)/1 var(--fd);letter-spacing:-.015em;color:color-mix(in srgb,var(--ink) 78%,var(--muted))}
 .hero .kpi.tot .obj{margin:-8px 0 -8px}
@@ -5318,18 +5314,19 @@ window.KF = (() => {
 /* i riquadri sotto */
 .mese{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .mese.m3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1000px){ .mese.m3{grid-template-columns:repeat(2,minmax(0,1fr))} .mese.m3 > :first-child{grid-column:1/-1} }   /* in tre non ci stanno nome e cifra: il primo largo, gli altri due sotto (2 gennaio 2027) */
 .mese .box{display:flex;flex-direction:column}
 .box{background:var(--col);border-radius:14px;padding:20px 22px}
 .box .txt{color:var(--muted);font-size:12.5px;margin-top:8px;line-height:1.5}
 .box .nxt .two.tot{border-top:1px solid var(--line);color:var(--ink)} .box .nxt .two.tot b{font-weight:600}
 .box .when{color:var(--fin)}
-.big2{font:600 28px var(--fd);letter-spacing:-.01em;margin-top:8px;display:flex;align-items:baseline;gap:10px}
+.big2{font:600 28px var(--fd);letter-spacing:-.01em;margin-top:8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
 .big2 small{font:400 13px var(--fui);color:var(--muted)}
 .nxt{display:flex;flex-direction:column;margin-top:12px}
 .nxt .two{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;color:var(--muted);padding:6px 0;border-top:1px solid var(--line)}
 .nxt .two:first-child{border-top:0}
 .nxt .two span:first-child{display:flex;align-items:center;gap:8px;min-width:0}
-.nxt .two b{color:var(--ink);font-weight:400}
+.nxt .two b{color:var(--ink);font-weight:400} .nxt .two .num{flex:none;white-space:nowrap}
 .nxt .two.base{color:var(--faint)}
 .nxt [data-id],.nxt [data-ent]{cursor:pointer} .nxt [data-id]:hover b,.nxt [data-ent]:hover b{text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
 
@@ -5414,7 +5411,7 @@ window.KF = (() => {
 
 /* Panoramica: una scheda per pagina */
 /* 1 gennaio 2027 (Francesco): le quattro card alte uguali; sotto i 1000 px solo le due affiancate, se no si allungano troppo. stretch perché il .pgrid di Goals, che vale anche qui, le allinea in alto */
-.pgrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;align-items:stretch;gap:16px;margin:0 0 48px} .pgrid > *{min-width:0} @media (max-width:1000px){ .pgrid{grid-auto-rows:auto} }
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));grid-auto-rows:1fr;align-items:stretch;gap:16px;margin:0 0 48px} .pgrid > *{min-width:0} @media (max-width:1000px){ .pgrid{grid-auto-rows:auto} }
 .pcard{position:relative;overflow:hidden;border-radius:16px;padding:18px 22px 0;cursor:pointer;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);
   background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,var(--col)) 0%,var(--col) 70%)}
 .pcard .ph{display:flex;align-items:center;gap:10px} .pcard .ph b{font-size:14px;font-weight:600}
@@ -5503,17 +5500,6 @@ button.srow:hover{background:var(--hover)}
 .mseg,.pho,.ftab{display:none}
 
 /* il pannello dei prossimi 30 giorni */
-.rsb h4{font-size:13px;font-weight:600;display:flex;align-items:baseline;gap:8px;margin:0}
-.rsb h4 .num{margin-left:auto}
-.rsb .sub{color:var(--faint);font-size:12px;margin:2px 0 6px}
-.dh{font-size:11.5px;color:var(--muted);margin:16px 2px 6px;display:flex;gap:6px}
-.dh b{color:var(--ink);font-weight:600}
-.pi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;align-items:center;padding:8px 10px 8px 12px;border-radius:7px;margin-bottom:4px;width:100%;text-align:left;
-  background:var(--card);box-shadow:inset 3px 0 0 var(--c)}
-.pi:hover{background:var(--hover)}
-.pi b{font-weight:600;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pi .a{font-variant-numeric:tabular-nums;font-size:12.5px}
-.pi small{grid-column:1/-1;color:var(--muted);font-size:11px}
 
 /* il + (le regole di .kfab, .kpanel e .kit sono quelle di Kairos; qui solo il colore e il posto) */
 .kfabw{position:absolute;right:26px;bottom:26px;z-index:45}
@@ -5577,7 +5563,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
 /* ---------- telefono ---------- */
 @media (max-width:720px){
   &{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) !important}
-  & > .ntb,& > .rail,& > .rsb,& > .nbedge,& > .kfabw{display:none !important}
+  & > .ntb,& > .rail,& > .nbedge,& > .kfabw{display:none !important}
   & > main{grid-row:1;grid-column:1/-1 !important}
   .page{padding:18px 16px 130px}
   .top{margin-bottom:20px}
@@ -5669,9 +5655,9 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   const ATT = {pub: "Pubblicità", it: "Consulenza informatica"};
   let CAMBIO = .94;
   const SAVED = ["cent", "home", "avv", "grossi", "soglia", "inc", "tax", "riep", "attDef"];
-  const S = {sez: null, prev: "pan", dom: "tutto", pl: true, pr: false, sp: "a", ev: "m", tv: "p", anno: null, stab: "gen",
+  const S = {sez: null, prev: "pan", dom: "tutto", pl: true, sp: "a", ev: "m", tv: "p", anno: null, stab: "gen",
     cent: true, home: "pan", avv: "3", grossi: true, soglia: 100, inc: true, tax: true, riep: true, attDef: "it", top: false};
-  try { S.pl = localStorage.getItem("fin-l") !== "0"; S.pr = localStorage.getItem("fin-r") === "1"; } catch (e) {}
+  try { S.pl = localStorage.getItem("fin-l") !== "0"; } catch (e) {}
   let loaded = false;
   function load(d) {
     d = d || {};
@@ -5725,8 +5711,11 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   const mens = r => r.c / r.ogni;
   const sum = a => a.reduce((s, x) => s + x, 0);
   // la regola dei centesimi (7 dicembre 2026): i prezzi in euro al centesimo, le stime e i totali all'euro. Senza Centesimi, tutto all'euro
+  // la cifra non si stacca mai dal suo €, e sotto zero il meno ha lo spazio come negli elenchi («− 249 €», 2 gennaio 2027; prima «-249 €»)
   const eur = (v, dec) => { const r = Math.round(v * 100) / 100, d = dec ?? (Number.isInteger(r) || !S.cent ? 0 : 2), x = d ? r : Math.round(r);
-    return x.toLocaleString("it-IT", {minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: true}) + " €"; };
+    return (x < 0 ? "−\u00a0" : "") + Math.abs(x).toLocaleString("it-IT", {minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: true}) + "\u00a0€"; };
+  // la cifra in testa alla pagina: --ch è quanto è larga, in em, e lo stile la rimpicciolisce se la card è stretta (2 gennaio 2027)
+  const grande = t => `<b class="num" style="--ch:${(t.length * .36 + 1.2).toFixed(2)}">${t}</b>`;
   const eurS = r => (r.usd ? "≈ " : "") + eur(r.c);
   const usdT = r => r.usd ? `<i class="usd" data-ftip="Si paga in dollari: ${esc(String(r.usd).replace(".", ","))} $ · cambio ${String(CAMBIO).replace(".", ",")}">$</i>` : "";
   const ogniTxt = n => (OGNI.find(o => o[0] === n) || [0, `Ogni ${n} mesi`])[1];
@@ -5912,19 +5901,9 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     return out.sort((a, b) => a.dt - b.dt);
   }
   const quando = x => x.nod ? `${MES3[x.dt.getMonth()]}, giorno da definire` : fD(x.dt);
-  const sub = r => `${r.cat} · ${pluri(r) && !r.y ? ogniTxt(r.ogni).toLowerCase() + ", anno da confermare" : ogniTxt(r.ogni).toLowerCase()}`;
-  const piHTML = x => `<button class="pi" data-id="${x.r.id}" style="--c:${DOM[x.r.dom].c}"><b>${esc(x.r.t)}${usdT(x.r)}</b><span class="a">${x.r.c ? eurS(x.r) : "—"}</span><small>${esc(sub(x.r))}</small></button>`;
-  // le prime cinque nella barra di sinistra, sotto le caselle (1 gennaio 2027, F3 di mockup/senza-barra-finance.html): le stesse della colonna a destra, prima quelle con un giorno
+  // le prime cinque nella barra di sinistra, sotto le caselle (1 gennaio 2027, F3 di mockup/senza-barra-finance.html): quelle dei prossimi 30 giorni, prima quelle con un giorno. L'elenco intero è in Panoramica: la colonna a destra non c'è più (2 gennaio 2027, Francesco)
   const barraSpese = ps => { const x = [...ps.filter(x => !x.nod), ...ps.filter(x => x.nod)].slice(0, 5);
     return x.length ? `<div class="rlist"><div class="vet"><h4>Prossime spese</h4><div class="bol">${x.map(x => `<button class="nav cosa" data-id="${x.r.id}" data-tip="${esc(x.r.t)}" style="--c:${DOM[x.r.dom].c}">${segno(x.r.dom, 18)}<span class="nl">${esc(x.r.t)}</span><span class="rfin">${x.nod ? MES3[x.dt.getMonth()] : fD(x.dt)}</span></button>`).join("")}</div></div></div>` : ""; };
-  function listaProssimi() {
-    const ps = prossimi(), by = {}; ps.filter(x => !x.nod).forEach(x => (by[x.dt.toDateString()] ||= []).push(x));
-    const nod = ps.filter(x => x.nod);
-    return Object.values(by).map(g => { const dt = g[0].dt, diff = Math.round((dt - TODAY) / 864e5);
-      return `<div class="dh"><b>${dt.getDate()} ${MES3[dt.getMonth()]}</b>${diff === 0 ? "oggi" : diff === 1 ? "domani" : GGL[(dt.getDay() + 6) % 7]}</div>${g.map(piHTML).join("")}`; }).join("")
-      + (nod.length ? `<div class="dh"><b>Senza giorno</b>da definire</div>${nod.map(piHTML).join("")}` : "")
-      || `<p class="sub">Niente nei prossimi 30 giorni.</p>`;
-  }
 
   /* ---------- Spese ricorrenti: la parte in alto ---------- */
   const obj = (d, px) => `<span class="obj"><img class="aimg" src="${KIMG(`img/aree/${OBJ[d]}-320.png`)}" width="${px}" height="${px}" alt=""></span>`;
@@ -5938,7 +5917,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     const tin = d => d ? ` tin" style="--ac:${AC[d]}` : "";
     const fc = p => `<div class="fc ${p.d ? "" : "nob"}${tin(p.d)}" ${p.d && S.dom === "tutto" ? `data-dom="${p.d}" role="button"` : ""}>${p.d ? obj(p.d, 128) : ""}${lab(p)}<b class="num">${eur(p.v, 0)}</b><span class="sub">${esc(p.sub)}</span></div>`;
     const d = S.dom === "tutto" ? null : S.dom;
-    return `<section class="hero e"><div class="kpi tot${tin(d)}"><span class="lbl">Ogni mese</span><b class="num">${eur(m, 0)}</b><span class="yr"><b class="num">${eur(m * 12, 0)}</b>l'anno</span>${d ? obj(d, 96) : ""}</div><div class="cards">${parts.map(fc).join("")}</div></section>`;
+    return `<section class="hero e"><div class="kpi tot${tin(d)}"><span class="lbl">Ogni mese</span>${grande(eur(m, 0))}<span class="yr"><b class="num">${eur(m * 12, 0)}</b>l'anno</span>${d ? obj(d, 96) : ""}</div><div class="cards">${parts.map(fc).join("")}</div></section>`;
   }
   function boxMese(lbl, mo, rs) {
     const y = annoDi(mo), rin = rs.filter(r => aRate(r, mo, y)).sort((a, b) => b.c - a.c), base = baseMese(rs);
@@ -6010,7 +5989,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   const isFut = e => pD(e.d) > TODAY;
   function heroEnt(es) {
     const y = TODAY.getFullYear(), inc = es.filter(e => !isFut(e) && pD(e.d).getFullYear() === y), tot = sum(inc.map(e => e.c)), q = quota(), parte = tot * q / 100, mesi = TODAY.getMonth() + 1;
-    return `<section class="hero e"><div class="kpi tot"><span class="lbl">Incassato nel ${y}</span><b class="num">${eur(tot, 0)}</b><span class="yr"><b class="num">${eur(tot / mesi, 0)}</b>al mese, in media</span></div>
+    return `<section class="hero e"><div class="kpi tot"><span class="lbl">Incassato nel ${y}</span>${grande(eur(tot, 0))}<span class="yr"><b class="num">${eur(tot / mesi, 0)}</b>al mese, in media</span></div>
       <div class="cards"><div class="fc nob"><span class="lbl">Da mettere da parte</span><b class="num">${eur(parte, 0)}</b><span class="sub">il ${Math.round(q)}% degli incassi, in media, per tasse e contributi</span></div>
         <div class="fc nob"><span class="lbl">Ti restano</span><b class="num">${eur(tot - parte, 0)}</b><span class="sub">${eur((tot - parte) / mesi, 0)} al mese, in media</span></div></div></section>`;
   }
@@ -6087,7 +6066,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   function heroTax() {
     const y = TODAY.getFullYear(), ps = prossTasse(), tot = sum(ps.map(x => x.c)), pag = sum(scad(y).filter(x => x.dt < TODAY).map(x => x.c));
     const t = fiscoY(y), t1 = fiscoY(y - 1), vers = t1.imp + .8 * t1.inps;
-    return `<section class="hero e"><div class="kpi tot"><span class="lbl">Nei prossimi 12 mesi</span><b class="num">≈ ${eur(tot, 0)}</b><span class="yr"><b class="num">${eur(tot / 12, 0)}</b>al mese, se li dividi</span></div>
+    return `<section class="hero e"><div class="kpi tot"><span class="lbl">Nei prossimi 12 mesi</span>${grande(`≈ ${eur(tot, 0)}`)}<span class="yr"><b class="num">${eur(tot / 12, 0)}</b>al mese, se li dividi</span></div>
       <div class="cards"><div class="fc nob"><span class="lbl">Già pagate nel ${y}</span><b class="num">${eur(pag, 0)}</b><span class="sub">saldo ${y - 1}, acconti ${y} e bolli</span></div>
         <div class="fc nob"><span class="lbl">Tasse sul ${y}</span><b class="num">≈ ${eur(t.tot, 0)}</b><span class="sub">ne restano ≈ ${eur(Math.max(0, t.tot - vers), 0)} da saldare a giugno ${y + 1}</span></div></div></section>`;
   }
@@ -6177,7 +6156,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     return `<div class="page">
     <div class="top"><h1>Resoconti</h1><span class="hmeta"><b>${y}${corso ? ", in corso" : ""}</b><span>com'è andato</span></span>
       ${AN.length > 1 ? `<span class="nav3"><div class="seg yseg">${AN.map(a => `<button data-anno="${a}" class="${a === y ? "on" : ""}">${a}</button>`).join("")}</div></span>` : ""}</div>
-    <section class="hero e"><div class="kpi tot"><span class="lbl">Ti è rimasto nel ${y}</span><b class="num">${eur(d.R, 0)}</b><span class="yr"><b class="num">${eur(d.R / 12, 0)}</b>al mese${p ? ` · ${pct(d.R, p.R)} sul ${y - 1}` : ""}</span></div>
+    <section class="hero e"><div class="kpi tot"><span class="lbl">Ti è rimasto nel ${y}</span>${grande(eur(d.R, 0))}<span class="yr"><b class="num">${eur(d.R / 12, 0)}</b>al mese${p ? ` · ${pct(d.R, p.R)} sul ${y - 1}` : ""}</span></div>
       <div class="cards"><div class="fc nob"><span class="lbl">Entrate</span><b class="num">${eur(d.E, 0)}</b><span class="sub">${d.es.length === 1 ? "1 incasso" : d.es.length + " incassi"}${p ? ` · ${pct(d.E, p.E)} sul ${y - 1}` : ""}</span></div>
         <div class="fc nob"><span class="lbl">Uscite</span><b class="num">${eur(d.Sp + d.T, 0)}</b><span class="sub">spese ${eur(d.Sp, 0)} · tasse ${eur(d.T, 0)}</span></div></div></section>
     <section class="blk mese m3">
@@ -6434,21 +6413,19 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
       <nav class="qbpan kmenu ${su("menu")}" id="fmenu" aria-label="Menu"><div class="kmcima"><span><b>${Cap(MESI[TODAY.getMonth()])} ${TODAY.getFullYear()}</b></span><button class="av ${qui === "prof" ? "on" : ""}" data-s="prof" aria-label="Profilo">${H.avatar(32)}</button><button class="${qui === "set" ? "on" : ""}" data-s="set" aria-label="Impostazioni">${IC.gear}</button></div>
         ${SEZ.map(([k, n]) => `<button class="qbcas ${k === "pan" ? "lar" : ""} ${onSez(k) ? "on" : ""}" data-s="${k}"><span class="qbic">${icT(k)}</span>${n}</button>`).join("")}</nav>
       <div class="qbpan kmenu duo dalpiu ${su("piu")}" id="fpiu" role="group" aria-label="Aggiungi"><button class="qbcas" data-nent><span class="qbic">${IC.ent}</span>Entrata</button><button class="qbcas" data-nsp><span class="qbic">${IC.spese}</span>Spesa ricorrente</button></div>`;
-    const sola = ["set", "prof"].includes(S.sez), pr = S.pr && !sola,
-      pl = sola ? (S.setBarra ??= {aperta: true}).aperta : (S.setBarra = null, S.pl);   // 26 dicembre 2026 (Francesco): lì la barra di sinistra è aperta, come nelle altre due app; uscendo torna com'era. 21 dicembre 2026 (Francesco): in Impostazioni e nel Profilo niente filtro né prossimi 30 giorni; S.pr non si tocca, uscendo torna com'era
-    const ps = prossimi(), fine = new Date(TODAY); fine.setDate(fine.getDate() + 29);
-    face.innerHTML = `<div class="fapp nb ${pl ? "ko" : ""} ${pr ? "withday" : ""}">
+    const sola = ["set", "prof"].includes(S.sez),
+      pl = sola ? (S.setBarra ??= {aperta: true}).aperta : (S.setBarra = null, S.pl);   // 26 dicembre 2026 (Francesco): lì la barra di sinistra è aperta, come nelle altre due app; uscendo torna com'era. 21 dicembre 2026 (Francesco): in Impostazioni e nel Profilo niente filtro
+    const ps = prossimi();
+    face.innerHTML = `<div class="fapp nb ${pl ? "ko" : ""}">
       <div class="ntb"><span class="ntl"></span>
         <button class="ibtn ntsb" data-fpin="l" title="${pl ? "Chiudi la barra" : "Tienila aperta"}" aria-label="Barra delle pagine">${H.PANEL(true, pl, 18)}</button>
         <button class="ibtn ntk" data-face="kai" title="Apri Kairos Goals" aria-label="Apri Kairos Goals">${H.KAI}</button>
         <button class="ibtn ntk ntc" data-face="cal" title="Apri Kairos Calendar" aria-label="Apri Kairos Calendar">${H.CAL31}</button>
-        <span class="sp"></span>${sola ? "" : `${fsel}
-        <button class="ibtn ntrs ${S.pr ? "on" : ""}" data-fpin="r" title="${S.pr ? "Chiudi i prossimi 30 giorni" : "I prossimi 30 giorni: passaci sopra per vederli, clicca per tenerli aperti"}" aria-label="I prossimi 30 giorni">${H.PANEL(false, S.pr, 18)}</button>`}
+        <span class="sp"></span>${sola ? "" : fsel}
       </div>
-      ${pl ? "" : `<span class="nbedge"></span>`}${S.pr || sola ? "" : `<span class="nbedge r"></span>`}
+      ${pl ? "" : `<span class="nbedge"></span>`}
       <nav class="rail"><div class="ncas vet">${SEZ.map(([k, n]) => nav(k, n, IC[k], k === "pan" ? "lar" : "")).join("")}</div>${barraSpese(ps)}<div class="rfon vet">${nav("set", "Impostazioni", IC.gear, "set")}${nav("prof", "Profilo", H.avatar(20), "av")}</div></nav>
       <main><div class="fscroll">${!loaded ? `<div class="page"><p class="note">Apro i dati di Finance…</p></div>` : ({pan: vPan, scad: vScad, ent: vEnt, spese: vSpese, arch: vArch, tasse: vTax, anni: vAnni, set: vSet, prof: vProf})[S.sez]()}</div></main>
-      ${sola ? "" : `<aside class="rsb"><h4>Prossimi 30 giorni<span class="num">${eur(sum(ps.map(x => x.r.c)))}</span></h4><div class="sub">Dal ${TODAY.getDate()} ${MESI[TODAY.getMonth()]} al ${fine.getDate()} ${MESI[fine.getMonth()]}</div>${listaProssimi()}</aside>`}
       <div class="kfabw" id="ffabw"><div class="kdial" id="ffdial"></div><button class="kfab" id="ffab" aria-label="Aggiungi" aria-haspopup="menu">${H.PLUS}</button></div>
       ${pann}
       <nav class="ftab">${quiB}<button class="mid ${S.mnu === "piu" ? "open" : ""}" data-fpan="piu" aria-expanded="${S.mnu === "piu"}" aria-controls="fpiu" aria-label="Aggiungi">${IC.plus}</button><button class="${inScad ? "on" : ""}" data-s="scad">${IC.scad}Scadenze</button></nav>
@@ -6467,8 +6444,8 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     $$("[data-go]").forEach(b => b.onclick = e => { e.stopPropagation(); S.da = S.sez; S.sez = b.dataset.go; top(); render(); });
     $$("[data-dom]").forEach(b => b.onclick = go(() => { S.dom = b.dataset.dom; b.blur(); }));
     $$("[data-face]").forEach(b => b.onclick = () => H.face(b.dataset.face));
-    $$("[data-fpin]").forEach(b => b.onclick = go(() => { const k = b.dataset.fpin === "l" ? "pl" : "pr"; if (k === "pl" && S.setBarra) { S.setBarra.aperta = !S.setBarra.aperta; return; } S[k] = !S[k];
-      try { localStorage.setItem(k === "pl" ? "fin-l" : "fin-r", S[k] ? "1" : "0"); } catch (e) {} }));
+    $$("[data-fpin]").forEach(b => b.onclick = go(() => { if (S.setBarra) { S.setBarra.aperta = !S.setBarra.aperta; return; } S.pl = !S.pl;
+      try { localStorage.setItem("fin-l", S.pl ? "1" : "0"); } catch (e) {} }));
     $$("[data-mese]").forEach(b => b.onclick = e => { e.stopPropagation(); const i = +b.dataset.mese;
       const c = face.querySelector(`.ymc[data-ym="${i}"]`); if (c) { c.scrollIntoView({behavior: "smooth", block: "center"}); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } });
     $$("[data-fpan]").forEach(b => b.onclick = e => { e.stopPropagation(); pannello(S.mnu === b.dataset.fpan ? null : b.dataset.fpan); });
@@ -6507,13 +6484,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
       FW.onmouseleave = () => { clearTimeout(fdT); fdT = setTimeout(() => FW.classList.remove("show"), 170); };
       $("#ffab").onclick = () => FW.classList.contains("show") && !hoverMQ.matches ? FW.classList.remove("show") : apriMenu(FW, FDl);
       FW.onkeydown = e => { if (e.key === "Escape") { FW.classList.remove("show"); $("#ffab").focus(); } };
-      placeFab(face, FW);
     }
-  }
-  // il + resta nella parte centrale: con i prossimi 30 giorni aperti si sposta alla loro sinistra
-  function placeFab(face, FW) {
-    const app = face.querySelector(".fapp"), side = face.querySelector(".rsb"); if (!app || !side) return;
-    FW.style.right = (S.pr && getComputedStyle(side).position !== "fixed" ? side.offsetWidth + 26 : 26) + "px";
   }
   function csv(k) {
     const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -8644,7 +8615,7 @@ function bindMini1(w){ const pop = w.querySelector(".mmpop");
    29 dicembre 2026 (Francesco: «si deve caricare la pagina giusta, ma la sidebar rimane dov'è»): anche in Goals e in Finance, per ogni ridisegno (render).
    E se la barra era fissa solo per la pagina da cui esci (Impostazioni, Profilo, Promemoria), non sparisce finché ci sei sopra */
 const BARRE = [[".capp.nb > .csb,:is(.kapp,.fapp).nb > .rail", ".capp.nb.min > .csb,:is(.kapp,.fapp).nb:not(.ko) > .rail", ".ntsb:hover,.nbedge:not(.r):hover"],
-  [".capp.nb > .rsb,.kapp.nb > #day.day,.fapp.nb > .rsb", ".capp.nb:not(.rs) > .rsb,.kapp.nb:not(.withday) > #day.day,.fapp.nb:not(.withday) > .rsb", ".ntrs:hover,.nbedge.r:hover"]];   // la barra, quando è a scomparsa, cosa la chiama
+  [".capp.nb > .rsb,.kapp.nb > #day.day", ".capp.nb:not(.rs) > .rsb,.kapp.nb:not(.withday) > #day.day", ".ntrs:hover,.nbedge.r:hover"]];   // la barra, quando è a scomparsa, cosa la chiama
 const VELO = [1, 2, 3, 4].map(n => `<i class="velo v${n}" aria-hidden="true"></i>`).join("");   // la sfocatura a gradini dietro la barra a scomparsa, nelle tre app
 function barreAperte(){
   return BARRE.filter(([b, via, da]) => { const el = $(b); return el && (el.matches(":hover") || el.matches(via) && (el.matches(".resta") || !!$("#face").querySelector(da))); });
