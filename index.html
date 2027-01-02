@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "fin"; window.KAIROS_OTHER = "https://goals.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "c07ee5845de2";</script>
+<script>window.KAIROS_VER = "4f86eb753d22";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -896,19 +896,8 @@ body.light .azm > *{box-shadow:0 0 0 1px rgba(20,20,30,.08),0 14px 34px rgba(20,
 /* la pagina non cambia misura durante il passaggio (il Piano è più stretto per la giornata accanto: allargarlo sembrava uno zoom) */
 ::view-transition-group(kmain){animation:none}
 ::view-transition-old(kmain),::view-transition-new(kmain){inline-size:auto;block-size:auto;max-inline-size:none}
-/* la barra delle sezioni a scomparsa sta sopra la pagina anche durante il passaggio (29 dicembre 2026) */
-html.kvt .kapp.nb > .rail{view-transition-name:kbarra}   /* dal 1 gennaio 2027 anche bloccata (il Piano le passa sotto), ma solo mentre si cambia pagina: con un nome il vetro non sfoca più quello che ha dietro */
-html.kvt .kapp.nb:not(.ko) > .rail{--vetro:var(--float)}   /* e in quel momento, sopra la pagina, è pieno: se no si leggevano le scritte sotto */
-/* e la sfocatura si spegne finché dura il passaggio: nell'app del Mac (WebKit), se restava accesa col nome, alla fine non tornava più e sotto i pulsanti
-   si leggeva la pagina (1 gennaio 2027, segnalato da Francesco) */
-html.kvt .kapp.nb > .rail{--sfoca:none} html.kvt .kapp.nb > .rail::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-::view-transition-group(kbarra),::view-transition-new(kbarra){animation:none} ::view-transition-old(kbarra){display:none}
-/* la giornata accanto al Piano entra ed esce in dissolvenza, invece di sparire di colpo */
-.kapp.withday #day{view-transition-name:kday}
-::view-transition-group(kday){animation:none}
-::view-transition-old(kday){animation:kd-out var(--vt-out,150ms) cubic-bezier(.55,0,.9,.35) both}
-::view-transition-new(kday){animation:kd-in var(--vt-in,190ms) cubic-bezier(.1,.75,.15,1) var(--vt-delay,110ms) both}
-@keyframes kd-out{to{opacity:0}} @keyframes kd-in{from{opacity:0}}
+/* sul Mac la barra delle sezioni e quella dei calendari restano vive, col loro vetro: dal 2 gennaio 2027 lì si muove solo la pagina (vtMac) e non c'è più la
+   fotografia di tutta la finestra (kbarra), in cui il vetro non può sfocare: si spegneva a ogni cambio pagina e poi tornava (Francesco: «si ricarica») */
 ::view-transition-old(kmain){animation:km-vt-out var(--vt-out,150ms) cubic-bezier(.55,0,.9,.35) both}
 ::view-transition-new(kmain){animation:km-vt-in var(--vt-in,190ms) cubic-bezier(.1,.75,.15,1) var(--vt-delay,110ms) both}
 @keyframes km-vt-out{to{opacity:0;transform:translate(calc(var(--vtx,0) * -10px),calc(var(--vty,0) * -10px))}}
@@ -2149,7 +2138,7 @@ body.light .qbcas:not(.avv,.vuo){box-shadow:inset 0 0 0 1px var(--line)}   /* co
 @keyframes km-menu-out{to{opacity:0;transform:translateY(14px) scale(.96)}} @keyframes km-velo-out{to{opacity:0}}
 .kmcima{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding-left:6px} .kmcima > span:first-child{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;font-size:12.5px;color:var(--muted)} .kmcima > span:first-child b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--fd,"K Eiko"),serif;font-size:20px;line-height:24px;font-weight:600;color:var(--ink)}
 .kmcima button{position:relative;flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ql);color:var(--muted);transition:transform 120ms} .kmcima button:active{transform:scale(.94)} .kmcima button.on{background:var(--acc);color:var(--bg)}
-.kmcima button::after{content:"";position:absolute;inset:-6px -4px}   /* si toccano bene anche a 36 px */
+.kmcima button.av{width:32px;height:32px;margin:0 2px} .kmcima button::after{content:"";position:absolute;inset:-6px -4px} .kmcima button.av::after{inset:-8px -6px}   /* si toccano bene anche così. La foto è un disco pieno e a 36 px sembrava più grande dell'ingranaggio: 32 lei, 21 il segno (Francesco, 2 gennaio 2027; prima 36 e 17) */
 .kmcima .avt b{font-size:inherit;color:inherit} .kmcima button.av.on{background:none;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--acc)}
 .kmliste{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:max(96px,min(286px,calc(100dvh - 490px)));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;border-radius:16px} .kmliste::-webkit-scrollbar{display:none}
 .kmliste.giu{-webkit-mask:linear-gradient(transparent,#1C1C21 26px);mask:linear-gradient(transparent,#1C1C21 26px)}
@@ -2610,7 +2599,8 @@ body[data-ptr=scuro] :is(.act[draggable="true"],.ev.k[draggable="true"],.rsi){cu
     background:var(--qv);backdrop-filter:var(--qs);-webkit-backdrop-filter:var(--qs);box-shadow:var(--qo)}   /* il vetro della barra di Goals, coi nomi da 11 px (1 gennaio 2027; prima grigio al 78 % e 10 px) */
   html.kvt .ctab{view-transition-name:kctab}   /* solo mentre si cambia pagina: con un nome il vetro non sfoca */
   .ctb{flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:500;color:var(--muted);padding:4px 0;border-radius:999px}
-  .ctb.on{color:var(--ink);background:var(--ql2)} .ctb svg{color:var(--ink);width:23px;height:23px}
+  .ctb{transition:background-color 160ms} .ctb.on,.ibtn.todayic.on{color:var(--ink);background:var(--ql2)} .ctab:has([aria-expanded=true]) .ctb.qui0{background:none}   /* Oggi acceso finché sei dove ti ha portato (Francesco, 2 gennaio 2027); con un pannello aperto si accende solo il tasto che lo ha aperto */
+  .ctb svg{color:var(--ink);width:23px;height:23px}
   .todayic2.sem b{top:0;bottom:0;display:grid;place-items:center;font-size:10px;letter-spacing:-.02em}
   .cfab2{flex:0 0 66px;height:66px;margin:-16px 9px;border-radius:50%;background:var(--cal);color:#17171B;display:grid;place-items:center;transition:transform 160ms cubic-bezier(.1,.75,.15,1)}
   .cfab2 svg{width:26px;height:26px;transition:transform 240ms cubic-bezier(.1,.75,.15,1)} .cfab2.open svg{transform:rotate(45deg)} .cfab2:active{transform:scale(.92)}
@@ -3541,7 +3531,14 @@ body.light{--vetro:color-mix(in srgb,var(--bg) 70%,transparent);--lastra:rgba(25
    (1 gennaio 2027, Francesco, A di mockup/sfocatura-uscita.html). Prende i tempi della barra (inherit), anche quando lo script le toglie il movimento */
 :root body :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb){position:fixed;left:0;top:56px;bottom:0;z-index:90;pointer-events:auto;transform:translateX(calc(-100% - 40px));transition:transform .2s ease .3s,opacity .2s ease .3s,visibility .2s ease .3s;--vx:322px;--vo:0;--vv:hidden}
 :root body :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb):is(:hover,.resta),:root body :is(.kapp,.fapp).nb:not(.ko):has(.ntsb:hover,.nbedge:not(.r):hover) > .rail,:root body .capp.nb.min:has(.ntsb:hover,.nbedge:not(.r):hover) > .csb{transform:none;transition-delay:0s;--vx:0px;--vo:1;--vv:visible}
-:is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb)::before{content:"";position:absolute;left:0;top:0;bottom:0;width:320px;pointer-events:none;transform:translateX(var(--vx));opacity:var(--vo);visibility:var(--vv);transition:inherit;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 46%,transparent) 70%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(90deg,#000 78%,transparent);mask:linear-gradient(90deg,#000 78%,transparent)}
+/* 2 gennaio 2027 (Francesco: «si vede una riga netta di effetto glass e poi parte la sfocatura. Cerchiamo di rendere tutto più sfumato»): era una sfocatura sola, di 16 px,
+   che si scioglieva in 70 px proprio dove finiscono i moduli, e le lettere nitide spuntavano di colpo sopra quelle sfocate. Ora sono quattro (.velo, li mette render),
+   16, 7, 3 e 1 px, ognuna più larga e più leggera di quella sopra: dal bordo dei moduli (258 px) la pagina torna nitida in 170 px. ::before è solo la tinta, che sfuma
+   con la stessa curva e anche in alto. Mai metterli in un contenitore con un'opacità o una maschera: smettono di sfocare */
+:is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb)::before,:is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb) > .velo{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;pointer-events:none;transform:translateX(var(--vx));opacity:var(--vo);visibility:var(--vv);transition:inherit}
+:is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb)::before{width:428px;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 46%,transparent) 54%,color-mix(in srgb,var(--bg) 40%,transparent) 62%,color-mix(in srgb,var(--bg) 24%,transparent) 74%,color-mix(in srgb,var(--bg) 8%,transparent) 88%,transparent);-webkit-mask:linear-gradient(transparent,#000 40px);mask:linear-gradient(transparent,#000 40px)}
+.velo{display:none} :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb) > .velo{display:block;left:var(--da);width:calc(var(--a) - var(--da));-webkit-backdrop-filter:blur(var(--r));backdrop-filter:blur(var(--r));-webkit-mask:linear-gradient(90deg,#000 calc(var(--pieno) - var(--da)),transparent);mask:linear-gradient(90deg,#000 calc(var(--pieno) - var(--da)),transparent)}
+.velo.v1{--r:1px;--da:300px;--pieno:380px;--a:428px} .velo.v2{--r:3px;--da:260px;--pieno:325px;--a:385px} .velo.v3{--r:7px;--da:215px;--pieno:280px;--a:340px} .velo.v4{--r:16px;--da:0px;--pieno:235px;--a:295px}
 /* le righe: progetti, rotte, spese, Impostazioni e Profilo. Come le caselle: a 8 px dal bordo del vetro, angoli 14 (22 - 8), 6 px tra l'una e l'altra
    (1 gennaio 2027, Francesco, A di mockup/angoli-righe-barra.html; erano 11, a 5 px in fondo, e quella accesa toccava quella sotto il mouse).
    Sotto il mouse --sopra: in chiaro un grigio al 5 %, perché il bianco di --lastra sul vetro chiaro non si vedeva (Francesco: «Sì, grigia») */
@@ -5630,9 +5627,9 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   .ftab button.mid{flex:0 0 66px;height:66px;margin:-16px 9px;padding:0;border-radius:50%;background:var(--fin-g);color:var(--fin-on);   /* il + di Goals, in oro (1 gennaio 2027; prima 58 px) */
     box-shadow:0 0 0 5px var(--bg),0 10px 22px color-mix(in srgb,var(--fin) 30%,transparent),inset 0 1px 0 rgba(255,255,255,var(--fin-hi));transition:transform 160ms cubic-bezier(.1,.75,.15,1)}
   .ftab button.mid svg{width:26px;height:26px;transition:transform 240ms cubic-bezier(.1,.75,.15,1)} .ftab button.mid.open svg{transform:rotate(45deg)} .ftab button.mid:active{transform:scale(.92)}
-  /* il menu e il + (Francesco, A di mockup/pannelli-telefono.html): i segni nei colori della barra del Mac */
-  .kmenu .qbic svg{width:18px;height:18px} #fmenu .qbic{background:color-mix(in srgb,var(--c) 24%,transparent);color:color-mix(in srgb,var(--c) 78%,var(--ink))} #fmenu .qbcas.on .qbic{background:var(--c);color:var(--bg)}
-  #fmenu .kmcima .av{background:none} #fmenu .kmcima button:not(.av) svg{width:17px;height:17px}
+  /* il menu e il + (Francesco, A di mockup/pannelli-telefono.html). I segni sono grigi e d'oro solo nella pagina scelta, come in Goals e in Calendar (Francesco, 2 gennaio 2027, A di mockup/colore-icone-telefono.html; prima ogni pagina col colore della barra del Mac) */
+  .kmenu .qbic svg{width:18px;height:18px} #fmenu :is(.qbcas.on .qbic,.kmcima button.on:not(.av)){background:var(--fin-g);color:var(--fin-on)}
+  #fmenu .kmcima .av{background:none} #fmenu .kmcima button:not(.av) svg{width:21px;height:21px} #fmenu .kmcima b{font-size:24px;line-height:28px} #fmenu .kmcima{padding-bottom:2px}   /* senza divisore sotto, mese più grande (Francesco, 2 gennaio 2027; prima 20 px) */
   .solomac{display:none}
 }
 @keyframes fymf{0%,30%{box-shadow:0 0 0 2px var(--fin)}100%{box-shadow:0 0 0 2px transparent}}
@@ -6430,7 +6427,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     const quiB = inScad ? `<button data-s="${qui}" aria-label="${quiV[1]}">${quiV[0]}<span class="qnm">${quiV[1]}</span></button>`
       : `<button class="on" data-fpan="menu" aria-haspopup="true" aria-expanded="${S.mnu === "menu"}" aria-controls="fmenu" aria-label="Menu: ${quiV[1]}">${quiV[0]}<span class="qnm">${quiV[1]}</span></button>`;
     const pann = `<div class="qbvelo kmvelo ${S.mnu || S.esce ? "su" : ""}" data-fvia></div>
-      <nav class="qbpan kmenu ${su("menu")}" id="fmenu" aria-label="Menu"><div class="kmcima"><span><b>${Cap(MESI[TODAY.getMonth()])} ${TODAY.getFullYear()}</b></span><button class="av ${qui === "prof" ? "on" : ""}" data-s="prof" aria-label="Profilo">${H.avatar(36)}</button><button class="${qui === "set" ? "on" : ""}" data-s="set" aria-label="Impostazioni">${IC.gear}</button></div><hr>
+      <nav class="qbpan kmenu ${su("menu")}" id="fmenu" aria-label="Menu"><div class="kmcima"><span><b>${Cap(MESI[TODAY.getMonth()])} ${TODAY.getFullYear()}</b></span><button class="av ${qui === "prof" ? "on" : ""}" data-s="prof" aria-label="Profilo">${H.avatar(32)}</button><button class="${qui === "set" ? "on" : ""}" data-s="set" aria-label="Impostazioni">${IC.gear}</button></div>
         ${SEZ.map(([k, n]) => `<button class="qbcas ${k === "pan" ? "lar" : ""} ${onSez(k) ? "on" : ""}" data-s="${k}"><span class="qbic">${icT(k)}</span>${n}</button>`).join("")}</nav>
       <div class="qbpan kmenu duo dalpiu ${su("piu")}" id="fpiu" role="group" aria-label="Aggiungi"><button class="qbcas" data-nent><span class="qbic">${IC.ent}</span>Entrata</button><button class="qbcas" data-nsp><span class="qbic">${IC.spese}</span>Spesa ricorrente</button></div>`;
     const sola = ["set", "prof"].includes(S.sez), pr = S.pr && !sola,
@@ -7691,13 +7688,25 @@ function vt(dir, axis, fn, seq){
   /* 3 dicembre 2026: la pagina che esce sparisce del tutto prima che entri la nuova (prima si sovrapponevano per un attimo),
      e il passaggio è più corto: 110 ms di uscita, poi 190 ms di entrata */
   const r = document.documentElement.style, out = Math.round(110 * K.lento), inn = Math.round(190 * K.lento);
+  if (!phoneMQ.matches) return vtMac(axis === "x" ? dir : 0, axis === "y" ? dir : 0, out, inn, fn);
   r.setProperty("--vtx", axis === "x" ? dir : 0); r.setProperty("--vty", axis === "y" ? dir : 0);
   r.setProperty("--vt-in", inn + "ms"); r.setProperty("--vt-out", out + "ms"); r.setProperty("--vt-delay", out + "ms");
-  // la barra aperta si guarda adesso: durante il passaggio il browser non sa più dov'è il mouse (29 dicembre 2026, barreAperte)
-  BARRE.prima = phoneMQ.matches ? null : barreAperte(); BARRE.passa = true;
   document.documentElement.classList.add("kvt");
   const t = document.startViewTransition(fn); [t.ready, t.finished, t.updateCallbackDone].forEach(p => p && p.catch(() => {}));
-  const fine = () => { if (BARRE.t === t) { BARRE.passa = false; document.documentElement.classList.remove("kvt"); } }; BARRE.t = t; t.finished.then(fine, fine);
+  const fine = () => { if (vt.t === t) { document.documentElement.classList.remove("kvt"); } }; vt.t = t; t.finished.then(fine, fine);
+}
+/* 2 gennaio 2027: sul Mac lo stesso passaggio, con gli stessi tempi, lo fa la pagina vera e non una fotografia: esce, si ridisegna, entra. Le barre non
+   c'entrano, quindi il vetro non si spegne più. Nel Calendario si muove la griglia (#cbody), in Goals la pagina; la giornata accanto al Piano sfuma e basta.
+   Un altro clic mentre la pagina esce: il cambio in attesa si fa subito, poi parte quello nuovo */
+function vtMac(x, y, out, inn, fn){
+  if (vtMac.ora) vtMac.ora();
+  const cal = state.face === "cal", chi = () => [[$("#face " + (cal ? "#cbody" : "#main")), 1], [cal ? null : $(".kapp.withday > #day"), 0]].filter(e => e[0]);
+  const fuori = (k, l) => k ? cal ? `translate(${x * (l ? 56 : -40)}px,${y * (l ? 18 : -14)}px) scale(${1 + y * (l ? .02 : -.015)})` : `translate(${x * (l ? 18 : -10)}px,${y * (l ? 18 : -10)}px)` : "none";
+  const esce = chi().map(([e, k]) => { e.style.pointerEvents = "none"; return [e, e.animate([{opacity: 1, transform: "none"}, {opacity: 0, transform: fuori(k, 0)}], {duration: out, easing: "cubic-bezier(.55,0,.9,.35)", fill: "forwards"})]; });
+  const ora = () => { if (vtMac.ora !== ora) return; clearTimeout(t); vtMac.ora = null;
+    try { fn(); } finally { esce.forEach(([e, a]) => { a.cancel(); e.style.pointerEvents = ""; }); }   // se il ridisegno non arriva, la pagina di prima torna com'era
+    chi().forEach(([e, k]) => e.animate([{opacity: 0, transform: fuori(k, 1)}, {opacity: 1, transform: "none"}], {duration: inn, easing: "cubic-bezier(.1,.75,.15,1)"})); };
+  const t = setTimeout(ora, out); vtMac.ora = ora;
 }
 const navKey = () => state.screen === "obiettivi" ? (state.projOpen ? "progetto" : state.gtab) : state.screen;
 const NAVORD = () => phoneMQ.matches ? ["ripianifica","dapian","obiettivi","progetti","rotte","progetto","piano","azioni","revisione","impostazioni","profilo","promemoria","scadenze"] : ["piano","revisione","obiettivi","azioni","promemoria","rotte","progetti","progetto","impostazioni","profilo"];
@@ -7753,7 +7762,7 @@ function bindRail(){
     RAIL.on = id;   // 29 dicembre 2026 (Francesco: «la sidebar rimane dov'è»): l'hai cliccata qui, quindi la vedi già; se era tagliata dal bordo l'elenco scorreva sotto il dito
     clearPops(); state.dueArch = false; state.addTo = null; state.msSel = null; state.planScroll = null;
     const ord = inBarra(), dir = from === "progetto" ? Math.sign(ord.indexOf(id) - ord.indexOf(state.projOpen)) : navDir(from, "progetto");
-    vt(dir, "y", () => { state.screen = "obiettivi"; state.gtab = "obiettivi"; state.gopen = false; state.projOpen = id; render(); }); }));
+    accendi(b); vt(dir, "y", () => { state.screen = "obiettivi"; state.gtab = "obiettivi"; state.gopen = false; state.projOpen = id; render(); }); }));
 }
 /* La barra delle schede delle Impostazioni quando scorre di lato, sul telefono (25 dicembre 2026), nelle tre app: le sfumature ai lati e il posto.
    La pagina si ridisegna a ogni tocco e la barra è nuova ogni volta: m ricorda dov'era (x), dove stava andando (va) e la scheda scelta (k).
@@ -7846,8 +7855,9 @@ function render(rebuild){
   $("#lg").title = state.face === "cal" ? T("Gira: Obiettivi", "Flip: Goals") : T("Gira: Calendario", "Flip: Calendar");
   // 16 dicembre 2026: in Goals un ridisegno sulla stessa pagina (una spunta, i dati di un altro dispositivo, Google) non riporta più in cima le colonne e gli elenchi
   const _qui = state.face === "kai" ? [navKey(), state.projOpen, state.pv, state.dueArch, state.rview, phoneMQ.matches].join("|") : "", _sc = _qui && _qui === render.qui ? scrPrendi() : null; render.qui = _qui;
-  const aperte = phoneMQ.matches ? [] : BARRE.prima || barreAperte(); BARRE.prima = null;
+  const aperte = phoneMQ.matches ? [] : barreAperte();
   if (state.face === "cal") renderCalFace(); else if (state.face === "fin") renderFinFace(); else renderKaiFace();
+  { const b = phoneMQ.matches ? null : $(BARRE[0][0]); if (b) b.insertAdjacentHTML("beforeend", VELO); }
   barreRestano(aperte);
   scrRimetti(_sc);
   renderDelAsk();
@@ -7991,6 +8001,12 @@ function panelOut(cb){
   document.addEventListener("pointerleave", () => { if (cur) { leave(cur); cur = null; } });
 })();
 const NAVPREV = {};
+/* 2 gennaio 2027: nella barra del Mac la pagina scelta si accende al clic, mentre quella di prima esce, senza aspettare il ridisegno */
+function accendi(b){
+  const r = b.closest(".rail"); if (!r || phoneMQ.matches) return;
+  r.querySelectorAll(".nav.on,.rtit.on").forEach(x => x.classList.remove("on")); r.querySelectorAll(".navind").forEach(x => x.remove());
+  b.classList.add("on"); navInd();
+}
 function navInd(){
   [["rail", ".rail", ".nav.on,.rtit.on", .7], ["tab", ".tabbar", "button.on", .7]].forEach(([k, sel, onSel, w]) => {
     const c = $(sel); if (!c || getComputedStyle(c).display === "none") { delete NAVPREV[k]; return; }
@@ -8070,7 +8086,7 @@ function bindCommon(){
       render(); };
     const to = k;
     if (from === to) return eraMenu && !state.gopen ? menuTel(false) : go();   // la pagina in cui sei già: il menu del telefono si chiude e basta
-    vt(navDir(from, to), phoneMQ.matches ? "x" : "y", go, !barraN() && ["obiettivi","progetti"].includes(from) && ["obiettivi","progetti"].includes(to)); }); });
+    accendi(b); vt(navDir(from, to), phoneMQ.matches ? "x" : "y", go, !barraN() && ["obiettivi","progetti"].includes(from) && ["obiettivi","progetti"].includes(to)); }); });
   bindMenuTel();
   const tr = $("#tr"); if (tr) tr.onclick = () => { state.right = !state.right; render(); };
   $$("[data-dayx]").forEach(b => b.onclick = () => { state.right = false; render(); });
@@ -8368,6 +8384,15 @@ function bindNtsq(){
 const sunHome = a => !phoneMQ.matches && TD.getDay() === 0 && sameD(a, TD);
 const wkStart = a => sunHome(a) ? new Date(TD) : monday(a);
 const homeAnchor = () => new Date(TD);
+/* 2 gennaio 2027 (Francesco: «se sono su oggi voglio che questa cosa venga considerata»): sul telefono Oggi è acceso finché lo schermo è dove Oggi ti porta: stesso giorno e stessa ora
+   (mese o anno: il periodo di adesso). Cambi giorno o scorri le ore e si spegne; se ci torni si riaccende. Non è una cosa da ricordare: si legge ogni volta da dove sei */
+function oggiLuce(hr = state.tlHr){ if (!phoneMQ.matches) return;
+  const a = state.anchor, v = state.calView; let su;
+  if (v === "mese") su = a.getFullYear() === TD.getFullYear() && a.getMonth() === TD.getMonth();
+  else if (v === "anno") { const yg = $(".ygrid.yinf"), c = yg && yg.querySelector(".ym.cur");
+    su = !!c && Math.abs(Math.max(0, Math.min(c.getBoundingClientRect().top - yg.getBoundingClientRect().top + yg.scrollTop - 6, yg.scrollHeight - yg.clientHeight)) - yg.scrollTop) < 24; }
+  else su = sameD(a, TD) && state.oggiHr != null && Math.abs(hr - state.oggiHr) < .25;   // un quarto d'ora di gioco: il dito che si appoggia non lo spegne
+  $$(".ctb.qui0,.ibtn.todayic").forEach(b => { b.classList.toggle("on", su); if (su) b.setAttribute("aria-current", "date"); else b.removeAttribute("aria-current"); }); }
 function calGo(n){ const dir = n === 0 ? Math.sign(homeAnchor(state.calView) - state.anchor) : n;
   if (n === 0) K.suono.premi(); else K.suono.volo(320, 1.3);
   vt(dir || 0, "x", () => calMove(n)); }
@@ -8616,12 +8641,13 @@ function bindMini1(w){ const pop = w.querySelector(".mmpop");
    E se la barra era fissa solo per la pagina da cui esci (Impostazioni, Profilo, Promemoria), non sparisce finché ci sei sopra */
 const BARRE = [[".capp.nb > .csb,:is(.kapp,.fapp).nb > .rail", ".capp.nb.min > .csb,:is(.kapp,.fapp).nb:not(.ko) > .rail", ".ntsb:hover,.nbedge:not(.r):hover"],
   [".capp.nb > .rsb,.kapp.nb > #day.day,.fapp.nb > .rsb", ".capp.nb:not(.rs) > .rsb,.kapp.nb:not(.withday) > #day.day,.fapp.nb:not(.withday) > .rsb", ".ntrs:hover,.nbedge.r:hover"]];   // la barra, quando è a scomparsa, cosa la chiama
+const VELO = [1, 2, 3, 4].map(n => `<i class="velo v${n}" aria-hidden="true"></i>`).join("");   // la sfocatura a gradini dietro la barra a scomparsa, nelle tre app
 function barreAperte(){
   return BARRE.filter(([b, via, da]) => { const el = $(b); return el && (el.matches(":hover") || el.matches(via) && (el.matches(".resta") || !!$("#face").querySelector(da))); });
 }
 function barreRestano(quali){
   const els = quali.map(([, via]) => $(via)).filter(Boolean); if (!els.length) return;
-  const lascia = () => { if (BARRE.passa) return; els.forEach(el => el.classList.remove("resta")); removeEventListener("pointermove", lascia, true); document.documentElement.removeEventListener("mouseleave", lascia); };
+  const lascia = () => { els.forEach(el => el.classList.remove("resta")); removeEventListener("pointermove", lascia, true); document.documentElement.removeEventListener("mouseleave", lascia); };
   els.forEach(el => { el.style.transition = "none"; el.classList.add("resta"); el.offsetWidth; el.style.transition = ""; });   // c'è già: non deve rientrare scivolando
   addEventListener("pointermove", lascia, true); document.documentElement.addEventListener("mouseleave", lascia);
 }
@@ -8667,7 +8693,7 @@ function renderCalFace(){
         <div class="qbpan kmenu duo dalpiu ${state.cfab ? "su" : ""}" id="cpiu" role="group" aria-label="${T("Nuovo", "New")}"><button class="qbcas" data-cfnew="ad"><span class="qbic">${ICO("calchk", 18, 1.9)}</span>${T("Tutto il giorno", "All day")}</button><button class="qbcas" data-cfnew="ev"><span class="qbic">${ICO("clock", 18, 1.9)}</span>${T("Evento", "Event")}</button></div>
         <div class="qbpan kmenu quat ${state.cbar === "c" ? "" : "daldx"} ${state.cvSheet ? "su" : ""}" id="cvista" role="group" aria-label="${T("Vista", "View")}">${CVORD.map(k => `<button class="qbcas ${v === k ? "on" : ""}" data-cvpick2="${k}" aria-pressed="${v === k}"><span class="qbic">${CVIC(k, 18)}</span>${CVLAB[k]}</button>`).join("")}</div>${(() => { const vbtn = `<button class="ctb ${state.cvSheet ? "on" : ""}" data-cvsheet aria-expanded="${!!state.cvSheet}" aria-controls="cvista" aria-label="${T("Vista", "View")}: ${CVLAB[v]}">${CVIC(v, 21)}${CVLAB[v]}</button>`;
         const plus = `<button class="cfab2 ${state.cfab ? "open" : ""}" data-cfab aria-expanded="${!!state.cfab}" aria-controls="cpiu" aria-label="${T("Nuovo", "New")}">${ICO("plus", 24, 2.4)}</button>`;
-        const left = state.cbar === "c" ? vbtn : `<button class="ctb" data-nav="0" aria-label="${T("Torna a oggi", "Back to today")}">${OGGIC()}${T("Oggi", "Today")}</button>`;
+        const left = state.cbar === "c" ? vbtn : `<button class="ctb qui0" data-nav="0" aria-label="${T("Torna a oggi", "Back to today")}">${OGGIC()}${T("Oggi", "Today")}</button>`;
         const right = state.cbar === "c" ? `<button class="ctb ${state.ripSheet ? "on" : ""}" data-ripsheet aria-label="${T("Da ripianificare", "To reschedule")}: ${rip.length}">${ICO("rep", 21, 1.8)}${T("Da ripianificare", "To reschedule")}${rip.length ? `<i class="bdg">${rip.length}</i>` : ""}</button>` : vbtn;
         return `<nav class="ctab">${left}${plus}${right}</nav>`; })()}
         ${state.ripSheet ? `<div class="cfback" data-ripx></div><div class="cvsheet ripsheet"><div class="cvsh">${T("Da ripianificare", "To reschedule")} <b>${rip.length}</b></div><p class="riph">${T("Il blocco è passato e non le hai fatte. Scegli uno spazio libero.", "The block has passed and you didn't do them. Pick a free slot.")}</p>
@@ -8703,11 +8729,11 @@ function renderCalFace(){
   [$("#wkb"), $("#dv"), $("#ptl")].forEach(el => { if (!el) return; const tl = el.querySelector(".tl"); if (!tl) return;
     const h = tl.offsetHeight / (TL1 - TL0), off = tl.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop;
     if (state.tlNow) { const nw = new Date(), hr = nw.getHours() + nw.getMinutes() / 60;   // l'ora di adesso a un terzo dall'alto
-      state.tlHr = Math.max(TL0, Math.min(hr - el.clientHeight / h / 3, TL1 - el.clientHeight / h)); state.tlAuto = false; }
+      state.tlHr = Math.max(TL0, Math.min(hr - el.clientHeight / h / 3, TL1 - el.clientHeight / h)); state.oggiHr = state.tlHr; state.tlAuto = false; }
     else if (state.tlAuto || state.tlHr == null) { const tops = [...el.querySelectorAll(".tl:not(.bf) .ev:not(.nev):not(.tail)")].map(e => e.getBoundingClientRect().top - tl.getBoundingClientRect().top).filter(t => t >= 0);
       state.tlHr = tops.length ? Math.max(TL0, TL0 + Math.min(...tops) / h - .5) : 7; }
-    el.scrollTop = off + (state.tlHr - TL0) * h; const set = el.scrollTop; el.classList.toggle("scr", el.scrollTop > 2);
-    el.onscroll = () => { if (!el.isConnected) return; el.classList.toggle("scr", el.scrollTop > 2); if (Math.abs(el.scrollTop - set) < 2) return; state.tlAuto = false; state.tlHr = TL0 + (el.scrollTop - off) / h; }; });
+    el.scrollTop = off + (state.tlHr - TL0) * h; const set = el.scrollTop; let mosso = false; el.classList.toggle("scr", el.scrollTop > 2);
+    el.onscroll = () => { if (!el.isConnected) return; el.classList.toggle("scr", el.scrollTop > 2); oggiLuce(TL0 + (el.scrollTop - off) / h); if (!mosso && Math.abs(el.scrollTop - set) < 2) return; mosso = true; state.tlAuto = false; state.tlHr = TL0 + (el.scrollTop - off) / h; }; });
   state.tlNow = false;
   bindCommon();
   $$("[data-cv]").forEach(b => { b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); } };
@@ -8797,7 +8823,8 @@ function renderCalFace(){
     const more = () => { if (yg.scrollTop + yg.clientHeight > yg.scrollHeight - 700) { state.yrTo++; yg.insertAdjacentHTML("beforeend", yearBlock(state.yrTo, true)); bindYm(); }
       if (yg.scrollTop < 700) { const h0 = yg.scrollHeight, st = yg.scrollTop; state.yrFrom--;   // l'anno prima, sopra: la vista resta dov'era
         yg.insertAdjacentHTML("afterbegin", `${yearMonths(state.yrFrom)}<div class="yhd">${state.yrFrom + 1}</div>`); bindYm(); yg.scrollTop = st + (yg.scrollHeight - h0); state.yrY = yg.scrollTop; } };
-    head(); more(); yg.onscroll = () => { state.yrY = yg.scrollTop; head(); more(); }; } }
+    head(); more(); yg.onscroll = () => { state.yrY = yg.scrollTop; head(); more(); oggiLuce(); }; } }
+  oggiLuce();
   $$("[data-cm]").forEach(b => b.onclick = () => { const [yy, mm] = b.dataset.cm.split("-").map(Number); state.anchor = new Date(yy, mm, 1); syncDay(); state.calView = "mese"; render(); });
   if (state.sel != null) renderSel();
   bindCreate();
@@ -11441,7 +11468,7 @@ function menuPan(){
   const el = (k, t, tipo, l) => `<button class="kmtit ${qui === k ? "on" : ""}" data-s="${k}">${t}</button>${l.join("") || `<button class="qbcas bas tut vuo" data-qnew="${tipo}"><span class="ric">${QDIAL.find(x => x[0] === tipo)[3]}</span><span>${creaPR[tipo]}</span></button>`}`;
   const avv = (k, cls, ic, l, n) => n ? `<button class="qbcas bas tut avv ${cls} ${qui === k ? "on" : ""}" data-s="${k}"><span class="qbic">${ic}</span><span>${l}</span><small>${az(n)}</small></button>` : "";
   return `<div class="qbvelo kmvelo ${su}" data-mvia></div><nav class="qbpan kmenu ${su}" id="kmenu" aria-label="Menu">
-    <div class="kmcima"><span><b>${esc(SEASON.nome)}</b>${T(`Settimana ${seasonWeek(TD)} di ${SN}`, `Week ${seasonWeek(TD)} of ${SN}`)}</span><button class="av ${qui === "profilo" ? "on" : ""}" data-s="profilo" aria-label="${T("Profilo", "Profile")}">${AVATAR(36)}</button><button class="${qui === "impostazioni" ? "on" : ""}" data-s="impostazioni" aria-label="${T("Impostazioni", "Settings")}">${ICO("gear", 17, 2.1)}</button></div><hr>
+    <div class="kmcima"><span><b>${esc(SEASON.nome)}</b>${T(`Settimana ${seasonWeek(TD)} di ${SN}`, `Week ${seasonWeek(TD)} of ${SN}`)}</span><button class="av ${qui === "profilo" ? "on" : ""}" data-s="profilo" aria-label="${T("Profilo", "Profile")}">${AVATAR(32)}</button><button class="${qui === "impostazioni" ? "on" : ""}" data-s="impostazioni" aria-label="${T("Impostazioni", "Settings")}">${ICO("gear", 21, 1.9)}</button></div><hr>
     <div class="kmliste">${el("rotte", T("Rotte Maggiori", "Journeys"), "journey", rotteVive().map(j => cosa(j.id, areaJ(j), rottaIco(j), j.nome)))}${el("progetti", T("Progetti", "Projects"), "progetto", progVivi().map(m => cosa(m.id, m.area, ICO_AREA[m.area] || "germoglio", m.breve || m.titolo)))}</div><hr>
     ${avv("ripianifica", "", I.calIn, T("Da ripianificare", "To reschedule"), rip)}${avv("dapian", "gia", I.target, DP_LBL, dp)}${["piano", "revisione", "obiettivi", "azioni"].map(pag).join("")}</nav>`;
 }
@@ -11676,7 +11703,7 @@ const invito = (tipo, nuovo, frase) => { const [, , cosa, ico] = QDIAL.find(x =>
 const qIco = k => `<span class="qbic">${{obiettivo: I.target, azione: I.list}[k] || QDIAL.find(x => x[0] === k)[3]}</span>`;   // Obiettivo e Azione con l'icona che hanno nel menu del telefono e nella barra del Mac
 /* in ordine per il pollice (1 gennaio 2027): in basso quelli che crei di più. Progetto e Rotta Maggiore insieme, tra due divisori (Francesco: «metti insieme progetti e rotte
    maggiori e separale dal resto con un divisore»), come nel menu del "+" del Mac */
-const QPOLL = ["cliente", "-", "progetto", "journey", "-", "obiettivo", "azione", "-", "promemoria"];   // Obiettivo e Azione sulla stessa riga, Promemoria da solo (Francesco, 1 gennaio 2027): i gruppi del + del Mac
+const QPOLL = ["cliente", "-", "progetto", "journey", "-", "obiettivo", "azione", "promemoria"];   // Obiettivo e Azione sulla stessa riga, Promemoria da solo (Francesco, 1 gennaio 2027); tra loro niente divisore (Francesco, 2 gennaio 2027)
 const qBarra = (q, pronti) => `<div class="qbsu">${pronti}<div class="qbvelo ${q.tipi ? "su" : ""}" data-qbvia></div>
   <div class="qbpan ${q.tipi ? "su" : ""}" id="qbpan" role="menu" aria-label="${T("Cosa vuoi creare?", "What do you want to create?")}">${QPOLL.map(k => k === "-" ? k : QTYPES.find(x => x[0] === k)).map(x => x === "-" ? `<hr>` : `<button role="menuitemradio" aria-checked="${q.type === x[0]}" data-qtype="${x[0]}" class="qbcas ${["promemoria", "cliente"].includes(x[0]) ? "lar" : ""} ${q.type === x[0] ? "on" : ""}">${qIco(x[0])}${x[1]}</button>`).join("")}</div>
   <div class="qbbar"><button class="qbtip" data-qbtip aria-haspopup="menu" aria-expanded="${!!q.tipi}" aria-controls="qbpan" aria-label="${T("Tipo", "Type")}: ${QTYPES.find(x => x[0] === q.type)[1]}">${qIco(q.type)}${QTYPES.find(x => x[0] === q.type)[1]}</button><button class="btn main" data-qsave>${T("Aggiungi", "Add")}</button></div></div>`;
